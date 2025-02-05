@@ -9,6 +9,7 @@ import {
 //icons
 import RightArrowSvg from "../../assets/generic/right-arrow.svg";
 import { useId, useMemo } from "react";
+import SkeletonLoader from "../SkeletonLoader/SkeletonLoader";
 
 type LivePreviewProps = {
   links: Link[];
@@ -52,9 +53,13 @@ const PreviewedLink = ({ link }: { link: Link }) => {
 const LivePreview = ({ links }: LivePreviewProps) => {
   return (
     <div className="flex flex-col items-center justify-center gap-4">
-      <div className=" h-28 w-28 rounded-full bg-gray-300" />
+      {/* <div className=" h-28 w-28 rounded-full bg-gray-300" />
       <div className="w-44 h-7 bg-gray-300 rounded-3xl" />
-      <div className="w-24 h-6 bg-gray-300 rounded-3xl" />
+      <div className="w-24 h-6 bg-gray-300 rounded-3xl" /> */}
+
+      <SkeletonLoader className="w-28 h-28 rounded-full " />
+      <SkeletonLoader className="w-44 h-7 rounded-3xl" />
+      <SkeletonLoader className="w-24 h-6 rounded-3xl" />
 
       <ul className="grid gap-4 mt-6">
         {links.map((link: Link) => (

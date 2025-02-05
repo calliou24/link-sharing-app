@@ -28,7 +28,6 @@ const handleGetCurrentRouteStyles = (
   route: RoutesEnum,
   currentRoute: CurrentRouteType
 ): string => {
-  console.log(currentRoute, route);
   return currentRoute === route
     ? "underline underline-offset-5 text-purple-500"
     : "text-neutral-400";
