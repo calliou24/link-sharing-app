@@ -37,16 +37,27 @@ const CustomizableLink = ({ link, listNumber }: CustomizableLinkProps) => {
         </button>
       </header>
       <form onSubmit={(e) => e.preventDefault()} className="grid gap-1">
-        <div className="flex items-center w-full relative gap-1">
+        <div className="flex w-full relative gap-1">
           <LinkTypeSelector link={link} />
 
-          <input
-            value={link.url}
-            className="bg-white w-full border-1 border-violet-100 rounded-md px-2 h-10 "
-            onChange={(e) =>
-              handleModifyLinkProperty("url", e.target.value, link.id)
-            }
-          />
+          <div className="w-full grid gap-4">
+            <input
+              value={link.url}
+              className="bg-white w-full border-1 border-violet-100 rounded-md px-2 h-10 "
+              onChange={(e) =>
+                handleModifyLinkProperty("url", e.target.value, link.id)
+              }
+              placeholder="Url"
+            />
+            <input
+              value={link.title}
+              className="bg-white w-full border-1 border-violet-100 rounded-md px-2 h-10"
+              onChange={(e) =>
+                handleModifyLinkProperty("title", e.target.value, link.id)
+              }
+              placeholder="Title"
+            />
+          </div>
         </div>
       </form>
       <DraggableHandleFloating />

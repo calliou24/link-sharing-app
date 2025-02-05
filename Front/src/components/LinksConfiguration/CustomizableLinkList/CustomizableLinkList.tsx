@@ -21,7 +21,7 @@ const CustomizableLinkList = () => {
       as="ul"
       values={configurationLinks}
       onReorder={handleSetConfigurationLinks}
-      className="grid gap-4 py-2"
+      className="grid gap-4 py-2 px-10"
     >
       {configurationLinks.map((link: Link, index: number) => (
         <Reorder.Item value={link} key={link?.id}>
