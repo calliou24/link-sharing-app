@@ -51,7 +51,7 @@ const NavButton = ({
       className={`
              flex items-center gap-1
              ${handleGetCurrentRouteStyles(route, currentRoute)} 
-             p-2 cursor-pointer rounded font-semibold hover:bg-purple-100 hover:text-purple-800 
+             p-2 cursor-pointer rounded font-semibold hover:bg-purple-50 hover:text-purple-800 
         `}
     >
       <NavIcon className="w-5 h-5" />
@@ -72,7 +72,7 @@ const Navbar = () => {
       className="bg-white flex justify-between items-center p-2 px-6 rounded-xl col-span-2 min-h-16 max-h-16"
       style={{ height: "10vh" }}
     >
-      <Logo />
+      <Logo className="w-40 h-40" />
       {/* Routes */}
       <div className="flex gap-6 ">
         {/* <NavButton route={RoutesEnum.ROOT} text="Home" currentRoute={currentRoute}/> */}
