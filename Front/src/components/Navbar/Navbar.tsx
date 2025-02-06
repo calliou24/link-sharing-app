@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { NavLink, useLocation, useParams } from "react-router";
+import { NavLink, useLocation } from "react-router";
 
 //logo?
 import Logo from "../Logo/Logo";
@@ -46,7 +46,7 @@ const NavButton = ({
 
   return (
     <NavLink
-      to={"/" + route}
+      to={route}
       className={`
              flex items-center gap-1
              ${handleGetCurrentRouteStyles(route, currentRoute)} 
@@ -72,20 +72,7 @@ const Navbar = () => {
       style={{ height: "10vh" }}
     >
       <Logo className="w-40 h-40" />
-      {/* Routes */}
-      <div className="flex gap-6 ">
-        {/* <NavButton route={RoutesEnum.ROOT} text="Home" currentRoute={currentRoute}/> */}
-        <NavButton
-          route={RoutesEnum.LINKS}
-          text="Links"
-          currentRoute={currentRoute}
-        />
-        <NavButton
-          route={RoutesEnum.USER_CONFIG}
-          text="Profile Details"
-          currentRoute={currentRoute}
-        />
-      </div>
+
       {/* Live preview */}
       <button className=" text-purple-500 border-1 w-30 rounded py-2 font-semibold cursor-pointer ">
         Preview
