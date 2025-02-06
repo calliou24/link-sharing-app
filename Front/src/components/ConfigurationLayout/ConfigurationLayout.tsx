@@ -1,13 +1,24 @@
+//react
+import { useRef } from "react";
+
+//context
 import LinkConfigurationContextProvider from "../../context/LinkConfigurationContext";
-import Navbar from "../Navbar/Navbar";
-import { Outlet } from "react-router";
+
+//components
+import LinksConfiguration from "../LinksConfiguration/LinksConfiguration";
+import FloatingMenu from "../FloatingMenu/FloatingMenu";
 
 const ConfigurationLayout = () => {
+  const containerRef = useRef(null);
   return (
-    <section className="grid grid-cols-2 bg-neutral-50 w-screen h-screen p-10">
+    <section
+      ref={containerRef}
+      className="grid grid-cols-2 bg-neutral-50 w-screen h-screen p-10"
+    >
       <LinkConfigurationContextProvider>
-        {/* <Navbar /> */}
-        <Outlet />
+        <LinksConfiguration />
+
+        <FloatingMenu />
       </LinkConfigurationContextProvider>
     </section>
   );
