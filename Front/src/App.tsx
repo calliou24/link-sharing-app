@@ -1,22 +1,17 @@
-
 //routes
-import { Route, Routes } from "react-router"
+import { Route, Routes } from "react-router";
 
 //components
-import LinksConfiguration from "./components/LinksConfiguration/LinksConfiguration"
-import ConfigurationLayout from "./components/ConfigurationLayout/ConfigurationLayout"
+import ConfigurationLayout from "./components/ConfigurationLayout/ConfigurationLayout";
 
 function App() {
-
   return (
     <>
       <Routes>
-        <Route path={'config'} element={<ConfigurationLayout />} >
-          <Route path={'links'} element={<LinksConfiguration />} />
-        </Route>
+        <Route path={"config"} element={<ConfigurationLayout />} />
       </Routes>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
