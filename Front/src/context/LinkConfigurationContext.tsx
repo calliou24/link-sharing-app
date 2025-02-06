@@ -55,8 +55,8 @@ const LinkConfigurationContextProvider = ({
   const handleAddLink = useCallback(() => {
     const linksWithNewLink: Link[] = [...configurationLinks];
 
-    linksWithNewLink.push(handleGenerateDefaultLink());
-    setConfigurationLinks(linksWithNewLink);
+    const structuredNewLink: Link = handleGenerateDefaultLink();
+    setConfigurationLinks([structuredNewLink, ...linksWithNewLink]);
   }, [configurationLinks]);
 
   const handleDeleteLink = useCallback(
