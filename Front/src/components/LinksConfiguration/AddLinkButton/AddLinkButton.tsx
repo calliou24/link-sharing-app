@@ -1,12 +1,15 @@
 import { useContext } from "react";
 import { LinkConfigurationContext } from "../../../context/LinkConfigurationContext";
 
-const AddLinkButton = () => {
+const AddLinkButton = (
+  buttonHTMLProps: React.ComponentPropsWithoutRef<"button">
+) => {
   const { handleAddLink } = useContext(LinkConfigurationContext);
   return (
     <button
       onClick={() => handleAddLink()}
-      className=" text-purple-500 border-1 w-full mt-8 rounded py-2 font-semibold cursor-pointer "
+      className=" text-purple-500 border-1 w-full rounded py-2 font-semibold cursor-pointer h-11 "
+      {...buttonHTMLProps}
     >
       + Add new link
     </button>
