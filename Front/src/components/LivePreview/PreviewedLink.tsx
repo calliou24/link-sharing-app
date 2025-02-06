@@ -16,7 +16,7 @@ const PreviewedLink = ({ link }: { link: Link }) => {
     <div
       key={keyGenerated}
       style={{ background: socialMediaColors?.[link?.type] }}
-      className="rounded-md h-11 w-[90%] text-white font-semibold absolute top-0 left-[10%] flex items-center gap-2 px-3"
+      className=" cursor-default rounded-md h-11 w-[90%] text-white font-semibold absolute top-0 left-[10%] flex items-center gap-2 px-3"
     >
       <img className="h-6 w-6" src={socialMediaIcons?.[link?.type]} />
       <input

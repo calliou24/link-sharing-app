@@ -10,8 +10,9 @@ import DragHandleIcon from "../../assets/component-icons/DragHandleIcon";
 import AddLinkButton from "../LinksConfiguration/AddLinkButton/AddLinkButton";
 
 const LivePreview = () => {
-  const { configurationLinks, handleSetConfigurationLinks, handleAddLink } =
-    useContext(LinkConfigurationContext);
+  const { configurationLinks, handleSetConfigurationLinks } = useContext(
+    LinkConfigurationContext
+  );
 
   return (
     <div className="flex flex-col items-center justify-center gap-4">
@@ -26,10 +27,6 @@ const LivePreview = () => {
         onReorder={handleSetConfigurationLinks}
         className="grid gap-4 mt-6"
       >
-        <AddLinkButton
-          onClick={() => handleAddLink()}
-          style={{ position: "relative", left: "5%", width: "90%" }}
-        />
         {configurationLinks.map((link: Link) => (
           <Reorder.Item
             className={
