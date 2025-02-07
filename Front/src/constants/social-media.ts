@@ -28,7 +28,7 @@ export const socialMediaIcons: { [key: string]: string } = {
   [LinkType.GITHUB]: GithubSVG,
   [LinkType.FACEBOOK]: FacebookSVG,
   [LinkType.TIKTOK]: TiktokSVG,
-  //   [LinkType.SNAPCHAT]: SnapchatSVG,
+  // [LinkType.SNAPCHAT]: SnapchatSVG,
   [LinkType.REDDIT]: RedditSVG,
   [LinkType.DISCORD]: DiscordSVG,
   [LinkType.TELEGRAM]: TelegramSVG,
@@ -41,7 +41,7 @@ export const socialMediaIcons: { [key: string]: string } = {
 };
 
 export const socialMediaColors = {
-  [LinkType.INSTAGRAM]: "#E1306C",
+  [LinkType.INSTAGRAM]: "linear-gradient(to top left, #E1306C, #FF4500)",
   [LinkType.YOUTUBE]: "#FF0000",
   [LinkType.LINKEDIN]: "#0077B5",
   [LinkType.X]: "#000000",

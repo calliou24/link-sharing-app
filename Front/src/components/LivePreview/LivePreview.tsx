@@ -7,7 +7,7 @@ import PreviewedLink from "./PreviewedLink";
 import { useContext } from "react";
 import { LinkConfigurationContext } from "../../context/LinkConfigurationContext";
 import DragHandleIcon from "../../assets/component-icons/DragHandleIcon";
-import AddLinkButton from "../LinksConfiguration/AddLinkButton/AddLinkButton";
+import ConfigurationLinkScreen from "../ConfigurationLinkScreen/ConfigurationLinkScreen";
 
 const LivePreview = () => {
   const { configurationLinks, handleSetConfigurationLinks } = useContext(
@@ -16,6 +16,7 @@ const LivePreview = () => {
 
   return (
     <div className="flex flex-col items-center justify-center gap-4">
+      <ConfigurationLinkScreen />
       <SkeletonLoader className="w-28 h-28 rounded-full " />
       <SkeletonLoader className="w-44 h-7 rounded-3xl" />
       <SkeletonLoader className="w-24 h-6 rounded-3xl" />
