@@ -21,6 +21,24 @@ const stepVariants = {
   exit: { opacity: 0, x: -50, transition: { duration: 0.3 } },
 };
 
+const TransitonWrapper = ({
+  key,
+  children,
+}: {
+  key: string;
+  children: React.ReactNode;
+}) => (
+  <motion.div
+    key={key}
+    variants={stepVariants}
+    initial="initial"
+    animate="animate"
+    exit="exit"
+  >
+    {children}
+  </motion.div>
+);
+
 const ConfigurationLinkScreen = () => {
   const { step } = useContext(ConfigurationLinkScreenContext);
 
@@ -30,37 +48,19 @@ const ConfigurationLinkScreen = () => {
 
       <AnimatePresence mode="wait">
         {step === StepsEnum.CONTENT_TYPE_SCREEN && (
-          <motion.div
-            key="content"
-            variants={stepVariants}
-            initial="initial"
-            animate="animate"
-            exit="exit"
-          >
+          <TransitonWrapper key="content">
             <ContentTypeScreen />
-          </motion.div>
+          </TransitonWrapper>
         )}
         {step === StepsEnum.SETUP_LINK_SCREEN && (
-          <motion.div
-            key="setup"
-            variants={stepVariants}
-            initial="initial"
-            animate="animate"
-            exit="exit"
-          >
+          <TransitonWrapper key="setup">
             <SetupLinkScreen />
-          </motion.div>
+          </TransitonWrapper>
         )}
         {step === StepsEnum.ICON_TYPE_SCREEN && (
-          <motion.div
-            key="icon"
-            variants={stepVariants}
-            initial="initial"
-            animate="animate"
-            exit="exit"
-          >
+          <TransitonWrapper key="icon">
             <IconTypeScreen />
-          </motion.div>
+          </TransitonWrapper>
         )}
       </AnimatePresence>
     </div>,
