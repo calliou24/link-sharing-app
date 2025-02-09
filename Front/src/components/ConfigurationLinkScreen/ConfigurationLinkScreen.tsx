@@ -13,6 +13,7 @@ import { ConfigurationLinkScreenContext } from "../../context/ConfigurationLinkS
 
 //types
 import { StepsEnum } from "../../types/configuration-link";
+import LinkConfigurationPreview from "./Steps/LinkConfigurationPreview";
 
 // Animations for step transitions
 const stepVariants = {
@@ -25,7 +26,7 @@ const TransitonWrapper = ({
   key,
   children,
 }: {
-  key: string;
+  key: StepsEnum;
   children: React.ReactNode;
 }) => (
   <motion.div
@@ -39,6 +40,39 @@ const TransitonWrapper = ({
   </motion.div>
 );
 
+const ScreenByStep = () => {
+  const { step } = useContext(ConfigurationLinkScreenContext);
+
+  switch (step) {
+    case StepsEnum.CONTENT_TYPE_SCREEN:
+      return (
+        <TransitonWrapper key={step}>
+          <ContentTypeScreen />;
+        </TransitonWrapper>
+      );
+    case StepsEnum.SETUP_LINK_SCREEN:
+      return (
+        <TransitonWrapper key={step}>
+          <SetupLinkScreen />;
+        </TransitonWrapper>
+      );
+    case StepsEnum.ICON_TYPE_SCREEN:
+      return (
+        <TransitonWrapper key={step}>
+          <IconTypeScreen />;
+        </TransitonWrapper>
+      );
+    case StepsEnum.LINK_CONFIGURATION_PREVIEW:
+      return (
+        <TransitonWrapper key={step}>
+          <LinkConfigurationPreview />;
+        </TransitonWrapper>
+      );
+    default:
+      return <></>;
+  }
+};
+
 const ConfigurationLinkScreen = () => {
   const { step } = useContext(ConfigurationLinkScreenContext);
 
@@ -47,21 +81,7 @@ const ConfigurationLinkScreen = () => {
       {step !== StepsEnum.CONTENT_TYPE_SCREEN && <GoBackButton />}
 
       <AnimatePresence mode="wait">
-        {step === StepsEnum.CONTENT_TYPE_SCREEN && (
-          <TransitonWrapper key="content">
-            <ContentTypeScreen />
-          </TransitonWrapper>
-        )}
-        {step === StepsEnum.SETUP_LINK_SCREEN && (
-          <TransitonWrapper key="setup">
-            <SetupLinkScreen />
-          </TransitonWrapper>
-        )}
-        {step === StepsEnum.ICON_TYPE_SCREEN && (
-          <TransitonWrapper key="icon">
-            <IconTypeScreen />
-          </TransitonWrapper>
-        )}
+        <ScreenByStep />
       </AnimatePresence>
     </div>,
     document.body

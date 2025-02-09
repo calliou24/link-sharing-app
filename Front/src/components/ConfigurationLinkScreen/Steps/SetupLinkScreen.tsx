@@ -32,7 +32,7 @@ const SetupLinkScreen = () => {
           className="rounded border border-neutral-200 p-2 w-full"
         />
       </form>
-      <footer className=" flex justify-end gap-4 w-10/12 max-w-lg">
+      <footer className=" flex justify-center gap-4 w-10/12 max-w-lg">
         <button
           className={`${purpleGradientButton} w-40 h-10 cursor-pointer font-semibold`}
           onClick={handleClickOnNext}

@@ -5,7 +5,6 @@ import {
   STREAMING_CATEGORIE_KEY,
   WORK_CATEGORIE_KEY,
 } from "../../../constants/categories";
-import { purpleGradientButton } from "../../../constants/styles";
 
 const IconTypeScreen = () => {
   return (
