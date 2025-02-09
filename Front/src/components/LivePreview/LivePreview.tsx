@@ -4,17 +4,19 @@ import { useContext } from "react";
 import { LinkType } from "../../types/link";
 
 //icons
-import DragHandleIcon from "../../assets/component-icons/DragHandleIcon";
 
 //components
-import { Reorder } from "motion/react";
-import PreviewedLink from "./PreviewedLink";
+import { Reorder, motion } from "motion/react";
 import SkeletonLoader from "../SkeletonLoader/SkeletonLoader";
 import ConfigurationLinkScreen from "../ConfigurationLinkScreen/ConfigurationLinkScreen";
 
 //context
 import { LinkConfigurationContext } from "../../context/LinkConfigurationContext";
 import ConfigurationLinkScreenContextProvider from "../../context/ConfigurationLinkScreenContext";
+import PreviewedLinkConfiguration from "./PreviewedLinkConfiguration";
+
+//icons
+import TrashIcon from "../../assets/component-icons/TrashIcon";
 
 const LivePreview = () => {
   const {
@@ -22,6 +24,8 @@ const LivePreview = () => {
 
     configurationLinks,
     handleSetConfigurationLinks,
+
+    handleDeleteLink,
   } = useContext(LinkConfigurationContext);
 
   return (
@@ -41,18 +45,38 @@ const LivePreview = () => {
         axis="y"
         values={configurationLinks}
         onReorder={handleSetConfigurationLinks}
-        className="grid gap-4 mt-6"
+        className="flex flex-col gap-4 items-center mt-6 w-full "
       >
         {configurationLinks.map((link: LinkType) => (
           <Reorder.Item
             className={
-              "h-11 w-96 relative left-[-5%] cursor-grabbing flex items-center text-neutral-500"
+              "h-11 w-10/12 max-w-96 relative flex items-center text-neutral-500 cursor-grab"
             }
             key={link.id}
             value={link}
+            whileTap={{ cursor: "grabbing" }}
+            whileHover="hover"
           >
-            <DragHandleIcon className="w-6 h-6 left-2 relative" />
-            <PreviewedLink link={link} />
+            <PreviewedLinkConfiguration link={link} />
+            <motion.div
+              className=" relative flex items-center"
+              initial={{
+                opacity: 0,
+                right: "0px",
+              }}
+              transition={{
+                duration: 0.05,
+              }}
+              variants={{
+                hover: {
+                  opacity: 1,
+                  right: "-0.5em",
+                },
+              }}
+              onClick={() => handleDeleteLink(link.id)}
+            >
+              <TrashIcon className="w-5 h-5 cursor-pointer " />
+            </motion.div>
           </Reorder.Item>
         ))}
       </Reorder.Group>
