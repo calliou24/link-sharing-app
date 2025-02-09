@@ -17,15 +17,20 @@ import { LinkConfigurationContext } from "../../context/LinkConfigurationContext
 import ConfigurationLinkScreenContextProvider from "../../context/ConfigurationLinkScreenContext";
 
 const LivePreview = () => {
-  const { configurationLinks, handleSetConfigurationLinks } = useContext(
-    LinkConfigurationContext
-  );
+  const {
+    showConfigurationLinkScreen,
+
+    configurationLinks,
+    handleSetConfigurationLinks,
+  } = useContext(LinkConfigurationContext);
 
   return (
     <div className="flex flex-col items-center justify-center gap-4">
-      <ConfigurationLinkScreenContextProvider>
-        <ConfigurationLinkScreen />
-      </ConfigurationLinkScreenContextProvider>
+      {showConfigurationLinkScreen && (
+        <ConfigurationLinkScreenContextProvider>
+          <ConfigurationLinkScreen />
+        </ConfigurationLinkScreenContextProvider>
+      )}
 
       <SkeletonLoader className="w-28 h-28 rounded-full " />
       <SkeletonLoader className="w-44 h-7 rounded-3xl" />

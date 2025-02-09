@@ -2,13 +2,15 @@
 import { createContext, useCallback, useState } from "react";
 
 //links
-import { customizableLinksHardData, LinkType, LinkEnum } from "../types/link";
+import { customizableLinksHardData, LinkType } from "../types/link";
 
 //utils
-import { generateUniqueId } from "../utils/unique_id";
 import { handleGenerateDefaultLink } from "../utils/link_functions";
 
 export type LinkConfigurationContextType = {
+  showConfigurationLinkScreen: boolean;
+  handleShowConfigurationLinkScreen: () => void;
+  handleCloseConfigurationLinkScreen: () => void;
   configurationLinks: LinkType[];
   handleSetConfigurationLinks: (links: any) => void;
   handleAddLink: () => void;
@@ -21,6 +23,10 @@ export type LinkConfigurationContextType = {
 };
 
 const defaultLinkContextValues: LinkConfigurationContextType = {
+  showConfigurationLinkScreen: false,
+  handleShowConfigurationLinkScreen: () => {},
+  handleCloseConfigurationLinkScreen: () => {},
+
   configurationLinks: [],
   handleSetConfigurationLinks: () => {},
   handleAddLink: () => {},
@@ -35,6 +41,8 @@ export const LinkConfigurationContext =
 const LinkConfigurationContextProvider = ({
   children,
 }: React.PropsWithChildren) => {
+  const [showConfigurationLinkScreen, setShowConfigurationLinkScreen] =
+    useState<boolean>(false);
   const [configurationLinks, setConfigurationLinks] = useState<LinkType[]>(
     customizableLinksHardData
   );
@@ -89,9 +97,21 @@ const LinkConfigurationContextProvider = ({
     [configurationLinks]
   );
 
+  const handleShowConfigurationLinkScreen = useCallback(() => {
+    setShowConfigurationLinkScreen(true);
+  }, []);
+
+  const handleCloseConfigurationLinkScreen = useCallback(() => {
+    setShowConfigurationLinkScreen(false);
+  }, []);
+
   return (
     <LinkConfigurationContext.Provider
       value={{
+        showConfigurationLinkScreen,
+        handleShowConfigurationLinkScreen,
+        handleCloseConfigurationLinkScreen,
+
         configurationLinks,
         handleSetConfigurationLinks,
         handleAddLink,

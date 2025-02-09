@@ -29,7 +29,9 @@ const floatingMenuShadow =
 const iconClassName = "h-5 w-5 hover:text-purple-700 cursor-pointer";
 
 const FloatingMenu = () => {
-  const { handleAddLink } = useContext(LinkConfigurationContext);
+  const { handleShowConfigurationLinkScreen } = useContext(
+    LinkConfigurationContext
+  );
 
   return (
     <motion.div
@@ -52,7 +54,7 @@ const FloatingMenu = () => {
         </li>
         <li className="relative">
           <button
-            onClick={() => handleAddLink()}
+            onClick={() => handleShowConfigurationLinkScreen()}
             className={`relative ${purpleGradientButton} cursor-pointer w-8 h-8 text-white grid place-items-center relative z-10`}
           >
             <PlusIcon className="w-4 h-4" />
