@@ -50,7 +50,7 @@ const ConfigurationLinkScreenContextProvider = ({
 
   const handleUpdateLinkConfiguration = useCallback(
     ({ property, value }: handleUpdateLinkConfigurationType) => {
-      let updatedLinkConfiguration = linkConfiguration;
+      let updatedLinkConfiguration = { ...linkConfiguration };
 
       switch (property) {
         case "title":
@@ -61,6 +61,9 @@ const ConfigurationLinkScreenContextProvider = ({
           break;
         case "type":
           updatedLinkConfiguration.type = value as LinkEnum;
+          break;
+        case "backgroundColor":
+          updatedLinkConfiguration.backgroundColor = value;
           break;
         default:
           break;
@@ -81,7 +84,6 @@ const ConfigurationLinkScreenContextProvider = ({
       return;
     }
 
-    //its in icon type screen
     handleChangeStep(StepsEnum.SETUP_LINK_SCREEN);
   }, [step]);
 
