@@ -1,13 +1,20 @@
-import { Link } from "../../types/link";
+import { useContext } from "react";
+
+//types
+import { LinkType } from "../../types/link";
 
 //icons
-import SkeletonLoader from "../SkeletonLoader/SkeletonLoader";
+import DragHandleIcon from "../../assets/component-icons/DragHandleIcon";
+
+//components
 import { Reorder } from "motion/react";
 import PreviewedLink from "./PreviewedLink";
-import { useContext } from "react";
-import { LinkConfigurationContext } from "../../context/LinkConfigurationContext";
-import DragHandleIcon from "../../assets/component-icons/DragHandleIcon";
+import SkeletonLoader from "../SkeletonLoader/SkeletonLoader";
 import ConfigurationLinkScreen from "../ConfigurationLinkScreen/ConfigurationLinkScreen";
+
+//context
+import { LinkConfigurationContext } from "../../context/LinkConfigurationContext";
+import ConfigurationLinkScreenContextProvider from "../../context/ConfigurationLinkScreenContext";
 
 const LivePreview = () => {
   const { configurationLinks, handleSetConfigurationLinks } = useContext(
@@ -16,7 +23,10 @@ const LivePreview = () => {
 
   return (
     <div className="flex flex-col items-center justify-center gap-4">
-      <ConfigurationLinkScreen />
+      <ConfigurationLinkScreenContextProvider>
+        <ConfigurationLinkScreen />
+      </ConfigurationLinkScreenContextProvider>
+
       <SkeletonLoader className="w-28 h-28 rounded-full " />
       <SkeletonLoader className="w-44 h-7 rounded-3xl" />
       <SkeletonLoader className="w-24 h-6 rounded-3xl" />
@@ -28,7 +38,7 @@ const LivePreview = () => {
         onReorder={handleSetConfigurationLinks}
         className="grid gap-4 mt-6"
       >
-        {configurationLinks.map((link: Link) => (
+        {configurationLinks.map((link: LinkType) => (
           <Reorder.Item
             className={
               "h-11 w-96 relative left-[-5%] cursor-grabbing flex items-center text-neutral-500"

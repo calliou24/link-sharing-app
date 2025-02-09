@@ -2,13 +2,14 @@
 import { createContext, useCallback, useState } from "react";
 
 //links
-import { customizableLinksHardData, Link, LinkType } from "../types/link";
+import { customizableLinksHardData, LinkType, LinkEnum } from "../types/link";
 
 //utils
 import { generateUniqueId } from "../utils/unique_id";
+import { handleGenerateDefaultLink } from "../utils/link_functions";
 
 export type LinkConfigurationContextType = {
-  configurationLinks: Link[];
+  configurationLinks: LinkType[];
   handleSetConfigurationLinks: (links: any) => void;
   handleAddLink: () => void;
   handleDeleteLink: (linkId: number) => void;
@@ -27,16 +28,6 @@ const defaultLinkContextValues: LinkConfigurationContextType = {
   handleModifyLinkProperty: () => {},
 };
 
-const handleGenerateDefaultLink = (): Link => {
-  const generatedLink: Link = {
-    id: generateUniqueId(),
-    title: "",
-    url: "",
-    type: LinkType.OTHER,
-  };
-  return generatedLink;
-};
-
 // Create the context outside the component
 export const LinkConfigurationContext =
   createContext<LinkConfigurationContextType>(defaultLinkContextValues);
@@ -44,7 +35,7 @@ export const LinkConfigurationContext =
 const LinkConfigurationContextProvider = ({
   children,
 }: React.PropsWithChildren) => {
-  const [configurationLinks, setConfigurationLinks] = useState<Link[]>(
+  const [configurationLinks, setConfigurationLinks] = useState<LinkType[]>(
     customizableLinksHardData
   );
 
@@ -53,9 +44,9 @@ const LinkConfigurationContextProvider = ({
   }, []);
 
   const handleAddLink = useCallback(() => {
-    const linksWithNewLink: Link[] = [...configurationLinks];
+    const linksWithNewLink: LinkType[] = [...configurationLinks];
 
-    const structuredNewLink: Link = handleGenerateDefaultLink();
+    const structuredNewLink: LinkType = handleGenerateDefaultLink();
     setConfigurationLinks([structuredNewLink, ...linksWithNewLink]);
   }, [configurationLinks]);
 
@@ -63,8 +54,8 @@ const LinkConfigurationContextProvider = ({
     (linkId: number) => {
       if (linkId === undefined) return;
 
-      const linksWithoutDeletedLink: Link[] = configurationLinks?.filter(
-        (link: Link) => link?.id !== linkId
+      const linksWithoutDeletedLink: LinkType[] = configurationLinks?.filter(
+        (link: LinkType) => link?.id !== linkId
       );
 
       setConfigurationLinks(linksWithoutDeletedLink);
@@ -77,7 +68,7 @@ const LinkConfigurationContextProvider = ({
       if (linkId === undefined || property === undefined || value === undefined)
         return;
 
-      const linksWithModifiedLink: Link[] = [];
+      const linksWithModifiedLink: LinkType[] = [];
 
       for (const link of configurationLinks) {
         if (link?.id != linkId) {

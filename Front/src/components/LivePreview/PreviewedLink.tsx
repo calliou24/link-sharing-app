@@ -1,13 +1,13 @@
 import { useContext, useId } from "react";
 //constants
-import {
-  socialMediaIcons,
-  socialMediaColors,
-} from "../../constants/social-media";
-import { Link } from "../../types/link";
+// import {
+//   socialMediaIcons,
+//   socialMediaColors,
+// } from "../../constants/social-media";
+import { LinkType } from "../../types/link";
 import { LinkConfigurationContext } from "../../context/LinkConfigurationContext";
 
-const PreviewedLink = ({ link }: { link: Link }) => {
+const PreviewedLink = ({ link }: { link: LinkType }) => {
   const keyGenerated = useId();
 
   const { handleModifyLinkProperty } = useContext(LinkConfigurationContext);
@@ -15,10 +15,10 @@ const PreviewedLink = ({ link }: { link: Link }) => {
   return (
     <div
       key={keyGenerated}
-      style={{ background: socialMediaColors?.[link?.type] }}
+      // style={{ background: socialMediaColors?.[link?.type] }}
       className=" cursor-default rounded-md h-11 w-[90%] text-white font-semibold absolute top-0 left-[10%] flex items-center gap-2 px-3"
     >
-      <img className="h-6 w-6" src={socialMediaIcons?.[link?.type]} />
+      {/* <img className="h-6 w-6" src={socialMediaIcons?.[link?.type]} /> */}
       <input
         type="text"
         className="w-full h-full outline-0  "

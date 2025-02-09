@@ -1,14 +1,18 @@
-export enum LinkType {
+export enum LinkEnum {
   INSTAGRAM = "INSTAGRAM",
   YOUTUBE = "YOUTUBE",
   LINKEDIN = "LINKEDIN",
   X = "X",
   ONLYFANS = "ONLYFANS",
+  PATREON = "PATREON",
+  KOFI = "KOFI",
+  FANSLY = "FANSLY",
+  KICK = "KICK",
   GITHUB = "GITHUB",
+  DRIBBBLE = "DRIBBBLE",
   FACEBOOK = "FACEBOOK",
   TIKTOK = "TIKTOK",
   SNAPCHAT = "SNAPCHAT",
-  REDDIT = "REDDIT",
   DISCORD = "DISCORD",
   TELEGRAM = "TELEGRAM",
   WHATSAPP = "WHATSAPP",
@@ -16,55 +20,68 @@ export enum LinkType {
   TWITCH = "TWITCH",
   // MEDIUM = 'MEDIUM',
   SPOTIFY = "SPOTIFY",
+  APPLE_MUSIC = "APPLE_MUSIC",
   SOUNDCLOUD = "SOUNDCLOUD",
   OTHER = "OTHER",
 }
 
-export type Link = {
+export type LinkType = {
   id: number;
   title: string;
   // description: string,
   url: string;
-  type: LinkType;
+  type: LinkEnum;
 };
 
-export const linkTiyleByType: { [key: string]: string } = {
-  [LinkType.INSTAGRAM]: "Instagram",
-  [LinkType.YOUTUBE]: "Youtube",
-  [LinkType.LINKEDIN]: "LinkedIn",
-  [LinkType.X]: "X",
-  [LinkType.ONLYFANS]: "OnlyFans",
-  [LinkType.GITHUB]: "Github",
-  [LinkType.FACEBOOK]: "Facebook",
-  [LinkType.TIKTOK]: "TikTok",
-  [LinkType.SNAPCHAT]: "Snapchat",
-  [LinkType.REDDIT]: "Reddit",
-  [LinkType.DISCORD]: "Discord",
-  [LinkType.TELEGRAM]: "Telegram",
-  [LinkType.WHATSAPP]: "Whatsapp",
-  [LinkType.PINTEREST]: "Pinterest",
-  [LinkType.TWITCH]: "Twitch",
-  [LinkType.SPOTIFY]: "Spotify",
-  [LinkType.SOUNDCLOUD]: "Soundcloud",
+export const linksIdentifiedWithTag: { [key: string]: LinkEnum[] } = {
+  social: [
+    LinkEnum.INSTAGRAM,
+    LinkEnum.X,
+    // LinkType.FACEBOOK,
+    LinkEnum.TIKTOK,
+    LinkEnum.SNAPCHAT,
+    LinkEnum.PINTEREST,
+    LinkEnum.DISCORD,
+    LinkEnum.TELEGRAM,
+    LinkEnum.WHATSAPP,
+    LinkEnum.PATREON,
+    LinkEnum.KOFI,
+    LinkEnum.FANSLY,
+    LinkEnum.ONLYFANS,
+  ],
+  streaming: [
+    LinkEnum.TWITCH,
+    LinkEnum.SPOTIFY,
+    LinkEnum.SOUNDCLOUD,
+    LinkEnum.YOUTUBE,
+    LinkEnum.APPLE_MUSIC,
+    LinkEnum.KICK,
+  ],
+
+  work: [
+    LinkEnum.GITHUB,
+    // LinkType.REDDIT,
+    LinkEnum.LINKEDIN,
+  ],
 };
 
-export const customizableLinksHardData: Link[] = [
+export const customizableLinksHardData: LinkType[] = [
   {
     id: 1,
     title: "Instagram",
     url: "https://www.instagram.com/",
-    type: LinkType.INSTAGRAM,
+    type: LinkEnum.INSTAGRAM,
   },
   {
     id: 2,
     title: "Youtube",
     url: "https://www.youtube.com/",
-    type: LinkType.YOUTUBE,
+    type: LinkEnum.YOUTUBE,
   },
   {
     id: 3,
     title: "LinkedIn",
     url: "https://www.linkedin.com/",
-    type: LinkType.LINKEDIN,
+    type: LinkEnum.LINKEDIN,
   },
 ];

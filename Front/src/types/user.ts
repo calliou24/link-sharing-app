@@ -1,8 +1,8 @@
-import { Link } from "./link";
+import { LinkType } from "./link";
 
-export type User = { 
-    firstName: string, 
-    lastName: string, 
-    email: string,
-    links?: Link[]
-}
+export type User = {
+  firstName: string;
+  lastName: string;
+  email: string;
+  links?: LinkType[];
+};
