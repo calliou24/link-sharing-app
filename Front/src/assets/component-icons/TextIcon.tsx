@@ -13,9 +13,9 @@ const TextIcon = (JSXProps: React.SVGProps<SVGSVGElement>) => {
       <path
         d="M12 3V21M9 21H15M19 6V3H5V6"
         stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
