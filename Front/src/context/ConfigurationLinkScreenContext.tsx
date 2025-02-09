@@ -21,6 +21,7 @@ type ConfigurationLinkScreenContextType = {
     property,
     value,
   }: handleUpdateLinkConfigurationType) => void;
+  handleGoback: () => void;
 };
 
 type ConfigurationLinkScreenContextProviderPropsType = {
@@ -35,6 +36,7 @@ export const ConfigurationLinkScreenContext =
     handleChangeStep: () => {},
     linkConfiguration: defaultLinkConfiguration,
     handleUpdateLinkConfiguration: () => {},
+    handleGoback: () => {},
   });
 
 const ConfigurationLinkScreenContextProvider = ({
@@ -73,6 +75,16 @@ const ConfigurationLinkScreenContextProvider = ({
     setStep(newStep);
   }, []);
 
+  const handleGoback = useCallback(() => {
+    if (step === StepsEnum.SETUP_LINK_SCREEN) {
+      handleChangeStep(StepsEnum.CONTENT_TYPE_SCREEN);
+      return;
+    }
+
+    //its in icon type screen
+    handleChangeStep(StepsEnum.SETUP_LINK_SCREEN);
+  }, [step]);
+
   return (
     <ConfigurationLinkScreenContext.Provider
       value={{
@@ -80,6 +92,7 @@ const ConfigurationLinkScreenContextProvider = ({
         handleChangeStep,
         linkConfiguration,
         handleUpdateLinkConfiguration,
+        handleGoback,
       }}
     >
       {children}

@@ -30,7 +30,7 @@ const ContentTypeScreen = () => {
     <section className="flex flex-col items-center justify-center gap-10 min-h-screen">
       <header>
         <h1 className="text-center text-4xl font-bold">
-          What type of content are you sharing? 🍁
+          What type of content are you sharing?
         </h1>
       </header>
       <article className="flex items-center gap-6">
