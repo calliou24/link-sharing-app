@@ -6,7 +6,7 @@ import { LinkType } from "../../types/link";
 //icons
 
 //components
-import { Reorder, motion } from "motion/react";
+import { Reorder } from "motion/react";
 import SkeletonLoader from "../SkeletonLoader/SkeletonLoader";
 import ConfigurationLinkScreen from "../ConfigurationLinkScreen/ConfigurationLinkScreen";
 
@@ -14,9 +14,9 @@ import ConfigurationLinkScreen from "../ConfigurationLinkScreen/ConfigurationLin
 import { LinkConfigurationContext } from "../../context/LinkConfigurationContext";
 import ConfigurationLinkScreenContextProvider from "../../context/ConfigurationLinkScreenContext";
 import PreviewedLinkConfiguration from "./PreviewedLinkConfiguration";
+import DeleteLink from "./DeleteLink";
 
 //icons
-import TrashIcon from "../../assets/component-icons/TrashIcon";
 
 const LivePreview = () => {
   const {
@@ -24,8 +24,6 @@ const LivePreview = () => {
 
     configurationLinks,
     handleSetConfigurationLinks,
-
-    handleDeleteLink,
   } = useContext(LinkConfigurationContext);
 
   return (
@@ -55,28 +53,9 @@ const LivePreview = () => {
             key={link.id}
             value={link}
             whileTap={{ cursor: "grabbing" }}
-            whileHover="hover"
           >
             <PreviewedLinkConfiguration link={link} />
-            <motion.div
-              className=" relative flex items-center"
-              initial={{
-                opacity: 0,
-                right: "0px",
-              }}
-              transition={{
-                duration: 0.05,
-              }}
-              variants={{
-                hover: {
-                  opacity: 1,
-                  right: "-0.5em",
-                },
-              }}
-              onClick={() => handleDeleteLink(link.id)}
-            >
-              <TrashIcon className="w-5 h-5 cursor-pointer " />
-            </motion.div>
+            <DeleteLink linkId={link.id} />
           </Reorder.Item>
         ))}
       </Reorder.Group>
