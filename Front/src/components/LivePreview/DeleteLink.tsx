@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import TrashIcon from "../../assets/component-icons/TrashIcon";
 import { LinkConfigurationContext } from "../../context/LinkConfigurationContext";
 import { useContext, useState } from "react";
