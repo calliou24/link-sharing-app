@@ -1,10 +1,13 @@
+import { useContext, useMemo } from "react";
+
 //Types
 import { LinkEnum } from "../../../types/link";
 
 //Components
 import { motion } from "framer-motion";
 import RenderIconByType from "../RenderIconByType";
-import { useContext, useMemo } from "react";
+
+//constants
 import {
   SOCIAL_CATEGORIE_KEY,
   STREAMING_CATEGORIE_KEY,
@@ -50,7 +53,9 @@ const LinksCategoriesList = ({
   categorie,
   categorieType,
 }: LinksCategoriesListPropsType) => {
-  const { handleChangeStep } = useContext(ConfigurationLinkScreenContext);
+  const { handleChangeStep, handleUpdateLinkConfiguration } = useContext(
+    ConfigurationLinkScreenContext
+  );
 
   const categorieTitle = useMemo(() => {
     if (!categorieType) return titleByCategorie.SOCIAL_CATEGORIE_KEY;
@@ -78,9 +83,13 @@ const LinksCategoriesList = ({
             <li
               key={"social-app-categorie-item-" + index}
               className="flex flex-col gap-4 aspect-square"
-              onClick={() =>
-                handleChangeStep(StepsEnum.LINK_CONFIGURATION_PREVIEW)
-              }
+              onClick={() => {
+                handleUpdateLinkConfiguration({
+                  property: "type",
+                  value: type,
+                });
+                handleChangeStep(StepsEnum.LINK_CONFIGURATION_PREVIEW);
+              }}
             >
               <LinkTypeCategorie linkType={type} />
             </li>

@@ -1,5 +1,10 @@
+//components
 import LinksCategoriesList from "../LinkTypeCategorie/LinkTypeCategorie";
-import { linksIdentifiedWithTag, LinkEnum } from "../../../types/link";
+
+//types
+import { linksIdentifiedWithTag } from "../../../types/link";
+
+//constants
 import {
   SOCIAL_CATEGORIE_KEY,
   STREAMING_CATEGORIE_KEY,

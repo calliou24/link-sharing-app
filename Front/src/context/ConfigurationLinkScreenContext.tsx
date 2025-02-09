@@ -42,7 +42,7 @@ export const ConfigurationLinkScreenContext =
 const ConfigurationLinkScreenContextProvider = ({
   children,
 }: ConfigurationLinkScreenContextProviderPropsType) => {
-  const [step, setStep] = useState<StepsEnum>(StepsEnum.CONTENT_TYPE_SCREEN);
+  const [step, setStep] = useState<StepsEnum>(StepsEnum.SETUP_LINK_SCREEN);
 
   const [linkConfiguration, setLinkConfiguration] = useState<LinkType>(
     defaultLinkConfiguration
@@ -79,12 +79,16 @@ const ConfigurationLinkScreenContextProvider = ({
   }, []);
 
   const handleGoback = useCallback(() => {
-    if (step === StepsEnum.SETUP_LINK_SCREEN) {
-      handleChangeStep(StepsEnum.CONTENT_TYPE_SCREEN);
-      return;
+    switch (step) {
+      case StepsEnum.ICON_TYPE_SCREEN:
+        handleChangeStep(StepsEnum.SETUP_LINK_SCREEN);
+        break;
+      case StepsEnum.LINK_CONFIGURATION_PREVIEW:
+        handleChangeStep(StepsEnum.ICON_TYPE_SCREEN);
+        break;
+      default:
+        break;
     }
-
-    handleChangeStep(StepsEnum.SETUP_LINK_SCREEN);
   }, [step]);
 
   return (

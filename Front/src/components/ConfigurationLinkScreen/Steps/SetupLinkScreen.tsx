@@ -8,7 +8,8 @@ import { ConfigurationLinkScreenContext } from "../../../context/ConfigurationLi
 import { purpleGradientButton } from "../../../constants/styles";
 
 const SetupLinkScreen = () => {
-  const { handleChangeStep } = useContext(ConfigurationLinkScreenContext);
+  const { linkConfiguration, handleUpdateLinkConfiguration, handleChangeStep } =
+    useContext(ConfigurationLinkScreenContext);
 
   const handleClickOnNext = useCallback(() => {
     handleChangeStep(StepsEnum.ICON_TYPE_SCREEN);
@@ -22,11 +23,25 @@ const SetupLinkScreen = () => {
         onSubmit={(e) => e.preventDefault()}
       >
         <input
+          value={linkConfiguration.title}
+          onChange={(e) =>
+            handleUpdateLinkConfiguration({
+              property: "title",
+              value: e.target.value,
+            })
+          }
           type="text"
           placeholder="Link Title"
           className="rounded border border-neutral-200 p-2 w-full"
         />
         <input
+          value={linkConfiguration.url}
+          onChange={(e) =>
+            handleUpdateLinkConfiguration({
+              property: "url",
+              value: e.target.value,
+            })
+          }
           type="text"
           placeholder="Link URL"
           className="rounded border border-neutral-200 p-2 w-full"

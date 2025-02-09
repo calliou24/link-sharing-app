@@ -44,12 +44,12 @@ const ScreenByStep = () => {
   const { step } = useContext(ConfigurationLinkScreenContext);
 
   switch (step) {
-    case StepsEnum.CONTENT_TYPE_SCREEN:
-      return (
-        <TransitonWrapper keyValue={step}>
-          <ContentTypeScreen />;
-        </TransitonWrapper>
-      );
+    // case StepsEnum.CONTENT_TYPE_SCREEN:
+    //   return (
+    //     <TransitonWrapper keyValue={step}>
+    //       <ContentTypeScreen />;
+    //     </TransitonWrapper>
+    //   );
     case StepsEnum.SETUP_LINK_SCREEN:
       return (
         <TransitonWrapper keyValue={step}>
