@@ -13,7 +13,7 @@ const ConfigurationLayout = () => {
   return (
     <section
       ref={containerRef}
-      className="grid grid-cols-2 bg-neutral-50 w-screen h-screen p-10"
+      className="grid grid-cols-2 bg-neutral-50 w-screen h-screen "
     >
       <LinkConfigurationContextProvider>
         <LinksConfiguration />
