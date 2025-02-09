@@ -3,6 +3,7 @@ import { createContext, useCallback, useState } from "react";
 
 //links
 import { customizableLinksHardData, LinkType } from "../types/link";
+import { generateUniqueId } from "../utils/unique_id";
 
 //utils
 
@@ -54,7 +55,10 @@ const LinkConfigurationContextProvider = ({
     (link: LinkType) => {
       const linksWithNewLink: LinkType[] = [...configurationLinks];
 
-      const structuredNewLink: LinkType = link;
+      const structuredNewLink: LinkType = {
+        ...link,
+        id: generateUniqueId(),
+      };
 
       setConfigurationLinks([structuredNewLink, ...linksWithNewLink]);
     },
