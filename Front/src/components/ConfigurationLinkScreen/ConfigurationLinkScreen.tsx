@@ -23,14 +23,14 @@ const stepVariants = {
 };
 
 const TransitonWrapper = ({
-  key,
+  keyValue,
   children,
 }: {
-  key: StepsEnum;
+  keyValue: StepsEnum;
   children: React.ReactNode;
 }) => (
   <motion.div
-    key={key}
+    key={keyValue}
     variants={stepVariants}
     initial="initial"
     animate="animate"
@@ -46,25 +46,25 @@ const ScreenByStep = () => {
   switch (step) {
     case StepsEnum.CONTENT_TYPE_SCREEN:
       return (
-        <TransitonWrapper key={step}>
+        <TransitonWrapper keyValue={step}>
           <ContentTypeScreen />;
         </TransitonWrapper>
       );
     case StepsEnum.SETUP_LINK_SCREEN:
       return (
-        <TransitonWrapper key={step}>
+        <TransitonWrapper keyValue={step}>
           <SetupLinkScreen />;
         </TransitonWrapper>
       );
     case StepsEnum.ICON_TYPE_SCREEN:
       return (
-        <TransitonWrapper key={step}>
+        <TransitonWrapper keyValue={step}>
           <IconTypeScreen />;
         </TransitonWrapper>
       );
     case StepsEnum.LINK_CONFIGURATION_PREVIEW:
       return (
-        <TransitonWrapper key={step}>
+        <TransitonWrapper keyValue={step}>
           <LinkConfigurationPreview />;
         </TransitonWrapper>
       );
