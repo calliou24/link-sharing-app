@@ -6,15 +6,15 @@ const SkeletonLoader = (componentProps: HTMLMotionProps<"div">) => {
       initial={{
         backgroundColor: "#f3f3f3",
       }}
-      animate={{
-        backgroundColor: "#e2e2e2",
-      }}
-      transition={{
-        duration: 0.7,
-        repeat: Infinity,
-        repeatType: "reverse",
-        ease: "easeInOut",
-      }}
+      // animate={{
+      //   backgroundColor: "#e2e2e2",
+      // }}
+      // transition={{
+      //   duration: 3,
+      //   repeat: Infinity,
+      //   repeatType: "reverse",
+      //   ease: "easeInOut",
+      // }}
       {...componentProps}
     />
   );
