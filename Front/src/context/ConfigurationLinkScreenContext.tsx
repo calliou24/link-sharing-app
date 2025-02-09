@@ -1,4 +1,4 @@
-import { createContext, useCallback, useState } from "react";
+import { createContext, useCallback, useContext, useState } from "react";
 
 //types
 import { LinkEnum, LinkType } from "../types/link";
@@ -6,6 +6,7 @@ import { StepsEnum } from "../types/configuration-link";
 
 //utils
 import { handleGenerateDefaultLink } from "../utils/link_functions";
+import { LinkConfigurationContext } from "./LinkConfigurationContext";
 
 type handleUpdateLinkConfigurationType = {
   property: string;
@@ -48,6 +49,10 @@ const ConfigurationLinkScreenContextProvider = ({
     defaultLinkConfiguration
   );
 
+  const { handleCloseConfigurationLinkScreen } = useContext(
+    LinkConfigurationContext
+  );
+
   const handleUpdateLinkConfiguration = useCallback(
     ({ property, value }: handleUpdateLinkConfigurationType) => {
       let updatedLinkConfiguration = { ...linkConfiguration };
@@ -80,6 +85,9 @@ const ConfigurationLinkScreenContextProvider = ({
 
   const handleGoback = useCallback(() => {
     switch (step) {
+      case StepsEnum.SETUP_LINK_SCREEN:
+        handleCloseConfigurationLinkScreen();
+        break;
       case StepsEnum.ICON_TYPE_SCREEN:
         handleChangeStep(StepsEnum.SETUP_LINK_SCREEN);
         break;

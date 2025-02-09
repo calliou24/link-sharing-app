@@ -15,7 +15,7 @@ import { getContrastColor } from "../../utils/colours";
 const PreviewedLinkConfiguration = ({ link }: { link: LinkType }) => {
   return (
     <motion.div
-      className="  cursor-default rounded-md h-11 w-full font-semibold flex items-center gap-2 px-3 border border-neutral-200"
+      className="rounded-md h-11 w-full font-semibold flex items-center gap-2 px-3 border border-neutral-200 z-10"
       style={{ background: link?.backgroundColor }}
     >
       <RenderIconByType

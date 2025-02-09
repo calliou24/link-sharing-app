@@ -72,20 +72,20 @@ export const customizableLinksHardData: LinkType[] = [
     title: "Instagram",
     url: "https://www.instagram.com/",
     type: LinkEnum.INSTAGRAM,
-    backgroundColor: "linear-gradient(to right, #00acee, #cc00ff)",
+    backgroundColor: "rgba(255, 255, 255, 1)",
   },
   {
     id: 2,
     title: "Youtube",
     url: "https://www.youtube.com/",
     type: LinkEnum.YOUTUBE,
-    backgroundColor: "#00acee",
+    backgroundColor: "rgba(255, 255, 255, 1)",
   },
   {
     id: 3,
     title: "LinkedIn",
     url: "https://www.linkedin.com/",
     type: LinkEnum.LINKEDIN,
-    backgroundColor: "#00acee",
+    backgroundColor: "rgba(255, 255, 255, 1)",
   },
 ];

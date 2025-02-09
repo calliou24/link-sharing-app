@@ -77,7 +77,7 @@ const ConfigurationLinkScreen = () => {
   const { step } = useContext(ConfigurationLinkScreenContext);
 
   return createPortal(
-    <div className="fixed w-screen h-screen bg-white top-0 left-0 overflow-auto">
+    <div className="fixed w-screen h-screen bg-white top-0 left-0 overflow-auto z-100">
       {step !== StepsEnum.CONTENT_TYPE_SCREEN && <GoBackButton />}
 
       <AnimatePresence mode="wait">
