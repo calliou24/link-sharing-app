@@ -5,7 +5,6 @@ import { createContext, useCallback, useState } from "react";
 import { customizableLinksHardData, LinkType } from "../types/link";
 
 //utils
-import { handleGenerateDefaultLink } from "../utils/link_functions";
 
 export type LinkConfigurationContextType = {
   showConfigurationLinkScreen: boolean;
@@ -13,7 +12,7 @@ export type LinkConfigurationContextType = {
   handleCloseConfigurationLinkScreen: () => void;
   configurationLinks: LinkType[];
   handleSetConfigurationLinks: (links: any) => void;
-  handleAddLink: () => void;
+  handleAddLink: (link: LinkType) => void;
   handleDeleteLink: (linkId: number) => void;
   handleModifyLinkProperty: (
     property: string,
@@ -51,12 +50,16 @@ const LinkConfigurationContextProvider = ({
     setConfigurationLinks(links);
   }, []);
 
-  const handleAddLink = useCallback(() => {
-    const linksWithNewLink: LinkType[] = [...configurationLinks];
+  const handleAddLink = useCallback(
+    (link: LinkType) => {
+      const linksWithNewLink: LinkType[] = [...configurationLinks];
 
-    const structuredNewLink: LinkType = handleGenerateDefaultLink();
-    setConfigurationLinks([structuredNewLink, ...linksWithNewLink]);
-  }, [configurationLinks]);
+      const structuredNewLink: LinkType = link;
+
+      setConfigurationLinks([structuredNewLink, ...linksWithNewLink]);
+    },
+    [configurationLinks]
+  );
 
   const handleDeleteLink = useCallback(
     (linkId: number) => {
