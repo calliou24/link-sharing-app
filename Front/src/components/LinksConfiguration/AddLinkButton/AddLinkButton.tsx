@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { LinkConfigurationContext } from "../../../context/LinkConfigurationContext";
+import { LinkConfigurationContext } from "../../../context/LinkConfigurationContext/LinkConfigurationContext";
 
 const AddLinkButton = (
   buttonHTMLProps: React.ComponentPropsWithoutRef<"button">

@@ -1,5 +1,5 @@
 import TrashIcon from "../../assets/component-icons/TrashIcon";
-import { LinkConfigurationContext } from "../../context/LinkConfigurationContext";
+import { LinkConfigurationContext } from "../../context/LinkConfigurationContext/LinkConfigurationContext";
 import { useContext, useState } from "react";
 import { purpleGradientButton } from "../../constants/styles";
 
@@ -13,7 +13,7 @@ const DeleteLink = ({ linkId }: DeleteLinkPropsType) => {
   const { handleDeleteLink } = useContext(LinkConfigurationContext);
 
   return (
-    <div className=" relative flex items-center justify-center right-[-0.5rem]">
+    <div className="absolute flex items-center justify-center right-[-3rem]">
       <TrashIcon
         onClick={() => setShowConfirmation(true)}
         className="w-5 h-5 cursor-pointer "

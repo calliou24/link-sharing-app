@@ -15,7 +15,7 @@ import {
 } from "../../../constants/categories";
 
 //context
-import { ConfigurationLinkScreenContext } from "../../../context/ConfigurationLinkScreenContext";
+import { ConfigurationLinkScreenContext } from "../../../context/ConfigurationLinkScreenContext/ConfigurationLinkScreenContext";
 import { StepsEnum } from "../../../types/configuration-link";
 
 type LinkTypeCategoriePropsType = {

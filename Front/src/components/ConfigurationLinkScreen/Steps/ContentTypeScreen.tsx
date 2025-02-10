@@ -5,7 +5,7 @@ import LinkIcon from "../../../assets/component-icons/LinkIcon";
 import TextIcon from "../../../assets/component-icons/TextIcon";
 
 //context
-import { ConfigurationLinkScreenContext } from "../../../context/ConfigurationLinkScreenContext";
+import { ConfigurationLinkScreenContext } from "../../../context/ConfigurationLinkScreenContext/ConfigurationLinkScreenContext";
 
 //types
 import {

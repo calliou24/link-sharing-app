@@ -2,7 +2,7 @@
 import { useRef } from "react";
 
 //context
-import LinkConfigurationContextProvider from "../../context/LinkConfigurationContext";
+import LinkConfigurationContextProvider from "../../context/LinkConfigurationContext/LinkConfigurationContext";
 
 //components
 import LinksConfiguration from "../LinksConfiguration/LinksConfiguration";

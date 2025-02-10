@@ -9,7 +9,7 @@ import SetupLinkScreen from "./Steps/SetupLinkScreen";
 import IconTypeScreen from "./Steps/IconTypeScreen";
 
 //context
-import { ConfigurationLinkScreenContext } from "../../context/ConfigurationLinkScreenContext";
+import { ConfigurationLinkScreenContext } from "../../context/ConfigurationLinkScreenContext/ConfigurationLinkScreenContext";
 
 //types
 import { StepsEnum } from "../../types/configuration-link";

@@ -3,24 +3,23 @@ import { useContext } from "react";
 //types
 import { LinkType } from "../../types/link";
 
-//icons
-
 //components
 import { Reorder } from "motion/react";
 import SkeletonLoader from "../SkeletonLoader/SkeletonLoader";
 import ConfigurationLinkScreen from "../ConfigurationLinkScreen/ConfigurationLinkScreen";
+import DeleteLink from "./DeleteLink";
+import EditLink from "./EditLink";
 
 //context
-import { LinkConfigurationContext } from "../../context/LinkConfigurationContext";
-import ConfigurationLinkScreenContextProvider from "../../context/ConfigurationLinkScreenContext";
+import { LinkConfigurationContext } from "../../context/LinkConfigurationContext/LinkConfigurationContext";
+import ConfigurationLinkScreenContextProvider from "../../context/ConfigurationLinkScreenContext/ConfigurationLinkScreenContext";
 import PreviewedLinkConfiguration from "./PreviewedLinkConfiguration";
-import DeleteLink from "./DeleteLink";
-
-//icons
 
 const LivePreview = () => {
   const {
     showConfigurationLinkScreen,
+
+    linkToEdit,
 
     configurationLinks,
     handleSetConfigurationLinks,
@@ -29,7 +28,7 @@ const LivePreview = () => {
   return (
     <div className="flex flex-col items-center justify-center gap-4">
       {showConfigurationLinkScreen && (
-        <ConfigurationLinkScreenContextProvider>
+        <ConfigurationLinkScreenContextProvider linkToEdit={linkToEdit}>
           <ConfigurationLinkScreen />
         </ConfigurationLinkScreenContextProvider>
       )}
@@ -55,6 +54,7 @@ const LivePreview = () => {
             whileTap={{ cursor: "grabbing" }}
           >
             <PreviewedLinkConfiguration link={link} />
+            <EditLink link={link} />
             <DeleteLink linkId={link.id} />
           </Reorder.Item>
         ))}

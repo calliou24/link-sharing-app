@@ -4,7 +4,7 @@ import { useCallback, useContext } from "react";
 import { StepsEnum } from "../../../types/configuration-link";
 
 //context
-import { ConfigurationLinkScreenContext } from "../../../context/ConfigurationLinkScreenContext";
+import { ConfigurationLinkScreenContext } from "../../../context/ConfigurationLinkScreenContext/ConfigurationLinkScreenContext";
 import { purpleGradientButton } from "../../../constants/styles";
 
 const SetupLinkScreen = () => {

@@ -4,7 +4,7 @@ import { useContext } from "react";
 import { purpleGradientButton } from "../../../constants/styles";
 
 //context
-import { ConfigurationLinkScreenContext } from "../../../context/ConfigurationLinkScreenContext";
+import { ConfigurationLinkScreenContext } from "../../../context/ConfigurationLinkScreenContext/ConfigurationLinkScreenContext";
 
 //component
 import { motion } from "framer-motion";

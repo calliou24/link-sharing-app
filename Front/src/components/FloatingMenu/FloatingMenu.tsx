@@ -12,7 +12,7 @@ import ShareIcon from "../../assets/component-icons/ShareIcon";
 import SettingsIcon from "../../assets/component-icons/SettingsIcon";
 
 //context
-import { LinkConfigurationContext } from "../../context/LinkConfigurationContext";
+import { LinkConfigurationContext } from "../../context/LinkConfigurationContext/LinkConfigurationContext";
 import PlusIcon from "../../assets/component-icons/PlusIcon";
 import LinkIcon from "../../assets/component-icons/LinkIcon";
 import TextIcon from "../../assets/component-icons/TextIcon";
