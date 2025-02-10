@@ -1,7 +1,8 @@
-import { useContext, useMemo } from "react";
+import { useCallback, useContext, useMemo } from "react";
 
 //Types
 import { LinkEnum } from "../../../types/link";
+import { StepsEnum } from "../../../types/configuration-link";
 
 //Components
 import { motion } from "framer-motion";
@@ -16,7 +17,6 @@ import {
 
 //context
 import { ConfigurationLinkScreenContext } from "../../../context/ConfigurationLinkScreenContext/ConfigurationLinkScreenContext";
-import { StepsEnum } from "../../../types/configuration-link";
 
 type LinkTypeCategoriePropsType = {
   linkType: LinkEnum;
@@ -53,15 +53,22 @@ const LinksCategoriesList = ({
   categorie,
   categorieType,
 }: LinksCategoriesListPropsType) => {
-  const { handleChangeStep, handleUpdateLinkConfiguration } = useContext(
-    ConfigurationLinkScreenContext
-  );
+  const { linkConfiguration, handleChangeStep, handleUpdateLinkConfiguration } =
+    useContext(ConfigurationLinkScreenContext);
 
   const categorieTitle = useMemo(() => {
     if (!categorieType) return titleByCategorie.SOCIAL_CATEGORIE_KEY;
 
     return titleByCategorie[categorieType];
   }, [categorieType]);
+
+  const handleSelectLinkIconType = useCallback((type: LinkEnum) => {
+    handleUpdateLinkConfiguration({
+      property: "type",
+      value: type,
+    });
+    handleChangeStep(StepsEnum.LINK_CONFIGURATION_PREVIEW);
+  }, []);
 
   return (
     <div>
@@ -82,14 +89,23 @@ const LinksCategoriesList = ({
           return (
             <li
               key={"social-app-categorie-item-" + index}
-              className="flex flex-col gap-4 aspect-square"
-              onClick={() => {
-                handleUpdateLinkConfiguration({
-                  property: "type",
-                  value: type,
-                });
-                handleChangeStep(StepsEnum.LINK_CONFIGURATION_PREVIEW);
-              }}
+              className={`
+                flex flex-col gap-4 
+                aspect-square
+                transition-all
+                hover:rotate-6
+                ${
+                  type === linkConfiguration?.type
+                    ? "p-1 rotate-6 bg-gradient-to-r from-purple-500 via-purple-600 to-purple-700 rounded-lg shadow-purple-500/50 "
+                    : ""
+                }`}
+              onClick={() => handleSelectLinkIconType(type)}
+              // style={{
+              //   border:
+              //     type === linkConfiguration.type
+              //       ? "2px solid #ff0000"
+              //       : "2px solid transparent",
+              // }}
             >
               <LinkTypeCategorie linkType={type} />
             </li>
