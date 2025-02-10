@@ -5,7 +5,6 @@ import { LinkType } from "../../types/link";
 
 //components
 import { Reorder } from "motion/react";
-import SkeletonLoader from "../SkeletonLoader/SkeletonLoader";
 import ConfigurationLinkScreen from "../ConfigurationLinkScreen/ConfigurationLinkScreen";
 import DeleteLink from "./DeleteLink";
 import EditLink from "./EditLink";
@@ -14,16 +13,18 @@ import EditLink from "./EditLink";
 import { LinkConfigurationContext } from "../../context/LinkConfigurationContext/LinkConfigurationContext";
 import ConfigurationLinkScreenContextProvider from "../../context/ConfigurationLinkScreenContext/ConfigurationLinkScreenContext";
 import PreviewedLinkConfiguration from "./PreviewedLinkConfiguration";
+import UserDataConfiguration from "./UserDataConfiguration/UserDataConfiguration";
+import { ScreenStateContext } from "../../context/ScreensStateContext/ScreenStateContext";
 
 const LivePreview = () => {
   const {
-    showConfigurationLinkScreen,
-
     linkToEdit,
 
     configurationLinks,
     handleSetConfigurationLinks,
   } = useContext(LinkConfigurationContext);
+
+  const { showConfigurationLinkScreen } = useContext(ScreenStateContext);
 
   return (
     <div className="flex flex-col items-center justify-center gap-4">
@@ -33,9 +34,7 @@ const LivePreview = () => {
         </ConfigurationLinkScreenContextProvider>
       )}
 
-      <SkeletonLoader className="w-28 h-28 rounded-full " />
-      <SkeletonLoader className="w-44 h-7 rounded-3xl" />
-      <SkeletonLoader className="w-24 h-6 rounded-3xl" />
+      <UserDataConfiguration />
 
       <Reorder.Group
         as="ul"

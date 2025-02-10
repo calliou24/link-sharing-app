@@ -1,10 +1,6 @@
 import { LinkType } from "../../types/link";
 
 export type LinkConfigurationContextType = {
-  showConfigurationLinkScreen: boolean;
-  handleShowConfigurationLinkScreen: () => void;
-  handleCloseConfigurationLinkScreen: () => void;
-
   //
   configurationLinks: LinkType[];
   handleSetConfigurationLinks: (links: any) => void;

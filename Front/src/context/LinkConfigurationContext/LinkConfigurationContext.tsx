@@ -1,5 +1,5 @@
 //context
-import { createContext, useCallback, useState } from "react";
+import { createContext } from "react";
 
 //links
 import { LinkConfigurationContextType } from "./types";
@@ -14,9 +14,6 @@ export const LinkConfigurationContext = createContext(
 const LinkConfigurationContextProvider = ({
   children,
 }: React.PropsWithChildren) => {
-  const [showConfigurationLinkScreen, setShowConfigurationLinkScreen] =
-    useState<boolean>(false);
-
   const {
     linkToEdit,
     handleSetEditLink,
@@ -31,21 +28,9 @@ const LinkConfigurationContextProvider = ({
     handleUpdateAllLinkData,
   } = useHandleLinksEvents();
 
-  const handleShowConfigurationLinkScreen = useCallback(() => {
-    setShowConfigurationLinkScreen(true);
-  }, []);
-
-  const handleCloseConfigurationLinkScreen = useCallback(() => {
-    setShowConfigurationLinkScreen(false);
-  }, []);
-
   return (
     <LinkConfigurationContext.Provider
       value={{
-        showConfigurationLinkScreen,
-        handleShowConfigurationLinkScreen,
-        handleCloseConfigurationLinkScreen,
-
         linkToEdit,
         handleSetEditLink,
 

@@ -8,14 +8,12 @@ import { motion } from "framer-motion";
 import { purpleGradientButton } from "../../constants/styles";
 
 //icons
+import PlusIcon from "../../assets/component-icons/PlusIcon";
 import ShareIcon from "../../assets/component-icons/ShareIcon";
 import SettingsIcon from "../../assets/component-icons/SettingsIcon";
 
 //context
-import { LinkConfigurationContext } from "../../context/LinkConfigurationContext/LinkConfigurationContext";
-import PlusIcon from "../../assets/component-icons/PlusIcon";
-import LinkIcon from "../../assets/component-icons/LinkIcon";
-import TextIcon from "../../assets/component-icons/TextIcon";
+import { ScreenStateContext } from "../../context/ScreensStateContext/ScreenStateContext";
 
 const VerticalDivider = () => {
   return (
@@ -29,9 +27,7 @@ const floatingMenuShadow =
 const iconClassName = "h-5 w-5 hover:text-purple-700 cursor-pointer";
 
 const FloatingMenu = () => {
-  const { handleShowConfigurationLinkScreen } = useContext(
-    LinkConfigurationContext
-  );
+  const { handleShowConfigurationLinkScreen } = useContext(ScreenStateContext);
 
   return (
     <motion.div

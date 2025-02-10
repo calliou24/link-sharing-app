@@ -4,6 +4,7 @@ import { useCallback, useContext } from "react";
 import PencilIcon from "../../assets/component-icons/PencilIcon";
 
 //context
+import { ScreenStateContext } from "../../context/ScreensStateContext/ScreenStateContext";
 import { LinkConfigurationContext } from "../../context/LinkConfigurationContext/LinkConfigurationContext";
 
 //types
@@ -14,9 +15,8 @@ type EditLinkPropsType = {
 };
 
 const EditLink = ({ link }: EditLinkPropsType) => {
-  const { handleSetEditLink, handleShowConfigurationLinkScreen } = useContext(
-    LinkConfigurationContext
-  );
+  const { handleSetEditLink } = useContext(LinkConfigurationContext);
+  const { handleShowConfigurationLinkScreen } = useContext(ScreenStateContext);
 
   const handleEditLink = useCallback(
     (link: LinkType) => {
