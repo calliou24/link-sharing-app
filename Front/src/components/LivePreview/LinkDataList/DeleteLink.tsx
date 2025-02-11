@@ -13,7 +13,7 @@ const DeleteLink = ({ linkId }: DeleteLinkPropsType) => {
   const { handleDeleteLink } = useContext(LinkConfigurationContext);
 
   return (
-    <div className="absolute flex items-center justify-center right-[-3rem]">
+    <div className="relative flex items-center justify-center ">
       <TrashIcon
         onClick={() => setShowConfirmation(true)}
         className="w-5 h-5 cursor-pointer "

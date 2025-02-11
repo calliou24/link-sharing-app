@@ -22,6 +22,7 @@ const LivePreview = () => {
           <ConfigurationLinkScreen />
         </ConfigurationLinkScreenContextProvider>
       )}
+
       <LinkDataList />
     </article>
   );
