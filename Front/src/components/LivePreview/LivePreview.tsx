@@ -1,44 +1,29 @@
 import { useContext } from "react";
 
 //types
-import { LinkType } from "../../types/link";
 
 //components
-import { Reorder } from "motion/react";
+import LinkDataList from "./LinkDataList/LinkDataList";
 import ConfigurationLinkScreen from "../ConfigurationLinkScreen/ConfigurationLinkScreen";
-import DeleteLink from "./LinkDataList/DeleteLink";
-import EditLink from "./LinkDataList/EditLink";
 
 //context
 import { LinkConfigurationContext } from "../../context/LinkConfigurationContext/LinkConfigurationContext";
-import ConfigurationLinkScreenContextProvider from "../../context/ConfigurationLinkScreenContext/ConfigurationLinkScreenContext";
-import PreviewedLinkConfiguration from "./LinkDataList/PreviewedLinkConfiguration";
-import UserDataConfiguration from "./UserDataConfiguration/UserDataConfiguration";
 import { ScreenStateContext } from "../../context/ScreensStateContext/ScreenStateContext";
-import LinkDataList from "./LinkDataList/LinkDataList";
+import ConfigurationLinkScreenContextProvider from "../../context/ConfigurationLinkScreenContext/ConfigurationLinkScreenContext";
 
 const LivePreview = () => {
-  const {
-    linkToEdit,
-
-    configurationLinks,
-    handleSetConfigurationLinks,
-  } = useContext(LinkConfigurationContext);
-
+  const { linkToEdit } = useContext(LinkConfigurationContext);
   const { showConfigurationLinkScreen } = useContext(ScreenStateContext);
 
   return (
-    <div className="flex flex-col items-center justify-center gap-4">
+    <article className="flex flex-col justify-center gap-4 w-full">
       {showConfigurationLinkScreen && (
         <ConfigurationLinkScreenContextProvider linkToEdit={linkToEdit}>
           <ConfigurationLinkScreen />
         </ConfigurationLinkScreenContextProvider>
       )}
-
-      <UserDataConfiguration />
-
       <LinkDataList />
-    </div>
+    </article>
   );
 };
 
