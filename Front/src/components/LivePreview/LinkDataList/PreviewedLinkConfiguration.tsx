@@ -4,13 +4,13 @@ import { motion } from "framer-motion";
 //constants
 
 //types
-import { LinkType } from "../../types/link";
+import { LinkType } from "../../../types/link";
 
 //context
 
 //components
-import RenderIconByType from "../ConfigurationLinkScreen/RenderIconByType";
-import { getContrastColor } from "../../utils/colours";
+import RenderIconByType from "../../ConfigurationLinkScreen/RenderIconByType";
+import { getContrastColor } from "../../../utils/colours";
 
 const PreviewedLinkConfiguration = ({ link }: { link: LinkType }) => {
   return (

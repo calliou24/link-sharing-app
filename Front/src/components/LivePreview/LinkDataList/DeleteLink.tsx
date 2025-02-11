@@ -1,7 +1,7 @@
-import TrashIcon from "../../assets/component-icons/TrashIcon";
-import { LinkConfigurationContext } from "../../context/LinkConfigurationContext/LinkConfigurationContext";
+import TrashIcon from "../../../assets/component-icons/TrashIcon";
+import { LinkConfigurationContext } from "../../../context/LinkConfigurationContext/LinkConfigurationContext";
 import { useContext, useState } from "react";
-import { purpleGradientButton } from "../../constants/styles";
+import { purpleGradientButton } from "../../../constants/styles";
 
 type DeleteLinkPropsType = {
   linkId: number;

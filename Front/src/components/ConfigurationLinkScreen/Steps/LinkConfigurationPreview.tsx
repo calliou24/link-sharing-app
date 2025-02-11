@@ -9,7 +9,7 @@ import { ConfigurationLinkScreenContext } from "../../../context/ConfigurationLi
 
 //components
 import RGBAColorPicker from "../../GenericComponents/RGBAColorPicker";
-import PreviewedLinkConfiguration from "../../LivePreview/PreviewedLinkConfiguration";
+import PreviewedLinkConfiguration from "../../LivePreview/LinkDataList/PreviewedLinkConfiguration";
 
 const LinkConfigurationPreview = () => {
   const {

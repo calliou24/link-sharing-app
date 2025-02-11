@@ -1,14 +1,14 @@
 import { useCallback, useContext } from "react";
 
 //icons
-import PencilIcon from "../../assets/component-icons/PencilIcon";
+import PencilIcon from "../../../assets/component-icons/PencilIcon";
 
 //context
-import { ScreenStateContext } from "../../context/ScreensStateContext/ScreenStateContext";
-import { LinkConfigurationContext } from "../../context/LinkConfigurationContext/LinkConfigurationContext";
+import { ScreenStateContext } from "../../../context/ScreensStateContext/ScreenStateContext";
+import { LinkConfigurationContext } from "../../../context/LinkConfigurationContext/LinkConfigurationContext";
 
 //types
-import { LinkType } from "../../types/link";
+import { LinkType } from "../../../types/link";
 
 type EditLinkPropsType = {
   link: LinkType;
