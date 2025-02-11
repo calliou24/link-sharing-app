@@ -2,10 +2,12 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
   useState,
 } from "react";
+
+//hooks
+import { useHandleConfigurationScreen } from "./useHandleConfigurationScreen";
 
 //types
 import { LinkEnum, LinkType } from "../../types/link";
@@ -22,8 +24,7 @@ import {
   ConfigurationLinkScreenContextType,
   handleUpdateLinkConfigurationType,
 } from "./types";
-import { useHandleConfigurationScreen } from "./useHandleConfigurationScreen";
-import { useUnmountEffect } from "motion/react";
+import { LinkConfigurationContext } from "../LinkConfigurationContext/LinkConfigurationContext";
 
 const defaultLinkConfiguration: LinkType = handleGenerateDefaultLink();
 
@@ -40,15 +41,22 @@ const ConfigurationLinkScreenContextProvider = ({
     linkToEdit ?? defaultLinkConfiguration
   );
 
+  const { handleSetEditLink } = useContext(LinkConfigurationContext);
   const { handleCloseConfigurationLinkScreen } = useContext(ScreenStateContext);
+
+  const handleCloseAndClearConfigurationLinkScreen = useCallback(() => {
+    handleCloseConfigurationLinkScreen();
+    handleSetEditLink(defaultLinkConfiguration);
+    setLinkConfiguration(defaultLinkConfiguration);
+  }, []);
 
   const { step, handleChangeStep, handleGoback } = useHandleConfigurationScreen(
     {
-      handleClose: handleCloseConfigurationLinkScreen,
+      handleClose: handleCloseAndClearConfigurationLinkScreen,
     }
   );
 
-  const isEditingMode = useMemo(() => linkToEdit !== undefined, [linkToEdit]);
+  const isEditingMode = useMemo(() => linkToEdit?.id !== 0, [linkToEdit]);
 
   const handleUpdateLinkConfiguration = useCallback(
     ({ property, value }: handleUpdateLinkConfigurationType) => {
@@ -86,6 +94,7 @@ const ConfigurationLinkScreenContextProvider = ({
         linkConfiguration,
         handleGoback,
         handleUpdateLinkConfiguration,
+        handleCloseAndClearConfigurationLinkScreen,
       }}
     >
       {children}

@@ -4,7 +4,6 @@ import { useCallback, useContext } from "react";
 import { purpleGradientButton } from "../../../constants/styles";
 
 //context
-import { ScreenStateContext } from "../../../context/ScreensStateContext/ScreenStateContext";
 import { LinkConfigurationContext } from "../../../context/LinkConfigurationContext/LinkConfigurationContext";
 import { ConfigurationLinkScreenContext } from "../../../context/ConfigurationLinkScreenContext/ConfigurationLinkScreenContext";
 
@@ -13,24 +12,26 @@ import RGBAColorPicker from "../../GenericComponents/RGBAColorPicker";
 import PreviewedLinkConfiguration from "../../LivePreview/PreviewedLinkConfiguration";
 
 const LinkConfigurationPreview = () => {
-  const { linkConfiguration, handleUpdateLinkConfiguration, isEditingMode } =
-    useContext(ConfigurationLinkScreenContext);
+  const {
+    linkConfiguration,
+    handleUpdateLinkConfiguration,
+    isEditingMode,
+    handleCloseAndClearConfigurationLinkScreen,
+  } = useContext(ConfigurationLinkScreenContext);
 
   const { handleAddLink, handleUpdateAllLinkData } = useContext(
     LinkConfigurationContext
   );
 
-  const { handleCloseConfigurationLinkScreen } = useContext(ScreenStateContext);
-
   const handleUpdateOrCreateLink = useCallback(() => {
     if (isEditingMode) {
       handleUpdateAllLinkData(linkConfiguration);
-      handleCloseConfigurationLinkScreen();
+      handleCloseAndClearConfigurationLinkScreen();
       return;
     }
 
     handleAddLink(linkConfiguration);
-    handleCloseConfigurationLinkScreen();
+    handleCloseAndClearConfigurationLinkScreen();
   }, [linkConfiguration]);
 
   return (

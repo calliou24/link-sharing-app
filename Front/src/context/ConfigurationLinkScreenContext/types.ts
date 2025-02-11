@@ -18,6 +18,7 @@ export type ConfigurationLinkScreenContextType = {
     property,
     value,
   }: handleUpdateLinkConfigurationType) => void;
+  handleCloseAndClearConfigurationLinkScreen: () => void;
 };
 
 export type ConfigurationLinkScreenContextProviderPropsType = {
