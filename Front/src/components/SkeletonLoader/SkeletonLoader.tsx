@@ -16,7 +16,9 @@ const SkeletonLoader = (componentProps: HTMLMotionProps<"div">) => {
       //   ease: "easeInOut",
       // }}
       {...componentProps}
-    />
+    >
+      {componentProps.children}
+    </motion.div>
   );
 };
 

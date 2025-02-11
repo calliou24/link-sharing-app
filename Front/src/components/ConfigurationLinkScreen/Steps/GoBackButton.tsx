@@ -12,23 +12,21 @@ import { motion } from "framer-motion";
 const GoBackButton = () => {
   const { handleGoback } = useContext(ConfigurationLinkScreenContext);
   return (
-    <div>
-      <motion.button
-        whileHover={{ width: "90px" }}
-        transition={{ duration: 0.1 }}
-        className={`fixed ${purpleGradientButton} h-15 w-15 cursor-poiner rounded-br-3xl  cursor-pointer flex items-center justify-center top-0 z-1`}
-        onClick={handleGoback}
+    <motion.button
+      whileHover={{ width: "90px" }}
+      transition={{ duration: 0.1 }}
+      className={`fixed ${purpleGradientButton} h-15 w-15 cursor-poiner rounded-br-3xl  cursor-pointer flex items-center justify-center top-0 left-0 z-1`}
+      onClick={handleGoback}
+    >
+      <svg
+        viewBox="0 0 448 512"
+        xmlns="http://www.w3.org/2000/svg"
+        className="w-6 h-6"
+        fill="currentColor"
       >
-        <svg
-          viewBox="0 0 448 512"
-          xmlns="http://www.w3.org/2000/svg"
-          className="w-6 h-6"
-          fill="currentColor"
-        >
-          <path d="M447.1 256C447.1 273.7 433.7 288 416 288H109.3l105.4 105.4c12.5 12.5 12.5 32.75 0 45.25C208.4 444.9 200.2 448 192 448s-16.38-3.125-22.62-9.375l-160-160c-12.5-12.5-12.5-32.75 0-45.25l160-160c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25L109.3 224H416C433.7 224 447.1 238.3 447.1 256z" />
-        </svg>
-      </motion.button>
-    </div>
+        <path d="M447.1 256C447.1 273.7 433.7 288 416 288H109.3l105.4 105.4c12.5 12.5 12.5 32.75 0 45.25C208.4 444.9 200.2 448 192 448s-16.38-3.125-22.62-9.375l-160-160c-12.5-12.5-12.5-32.75 0-45.25l160-160c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25L109.3 224H416C433.7 224 447.1 238.3 447.1 256z" />
+      </svg>
+    </motion.button>
   );
 };
 
