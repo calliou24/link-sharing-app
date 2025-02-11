@@ -1,8 +1,9 @@
 import { LinkType } from "./link";
 
 export type User = {
-  firstName: string;
-  lastName: string;
+  name: string;
   email: string;
+  bio: string;
+  profilePicture: string;
   links?: LinkType[];
 };
