@@ -1,11 +1,20 @@
-import { motion } from "framer-motion";
-import PencilIcon from "../../../assets/component-icons/PencilIcon";
 import { useCallback, useMemo } from "react";
 
+//motion
+import { motion } from "framer-motion";
+
+//icons
+import PencilIcon from "../../../assets/component-icons/PencilIcon";
+
+//zustand
+import { useUserStore } from "../../../store/store";
+
 const ProfilePictureEditor = () => {
+  const { user } = useUserStore();
+
   const currentUserProfilePicture = useMemo(() => {
-    return "";
-  }, []);
+    return user.profilePicture;
+  }, [user.profilePicture]);
 
   const handleUploadImage = useCallback(
     (event: React.ChangeEvent<HTMLInputElement>) => {
