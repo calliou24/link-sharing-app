@@ -27,7 +27,10 @@ const floatingMenuShadow =
 const iconClassName = "h-5 w-5 hover:text-purple-700 cursor-pointer";
 
 const FloatingMenu = () => {
-  const { handleShowConfigurationLinkScreen } = useContext(ScreenStateContext);
+  const {
+    handleShowConfigurationLinkScreen,
+    handleShowConfigurationUserScreen,
+  } = useContext(ScreenStateContext);
 
   return (
     <motion.div
@@ -45,7 +48,10 @@ const FloatingMenu = () => {
     >
       <ul className="flex items-center gap-4">
         <li className="flex items-center gap-2">
-          <SettingsIcon className={iconClassName} />
+          <SettingsIcon
+            className={iconClassName}
+            onClick={handleShowConfigurationUserScreen}
+          />
           <VerticalDivider />
         </li>
         <li className="relative">

@@ -3,8 +3,8 @@ import { createPortal } from "react-dom";
 //components
 import GoBackButton from "../ConfigurationLinkScreen/Steps/GoBackButton";
 
-import ProfilePictureEditor from "./ProfilePicture/ProfilePictureEditor";
-import ProfileDetailsEditor from "./ProfilePicture/ProfileDetailsEditor";
+import ProfilePictureEditor from "./ProfileEditor/ProfilePictureEditor";
+import ProfileDetailsEditor from "./ProfileEditor/ProfileDetailsEditor";
 
 const ConfigurationUserScreen = () => {
   return createPortal(
