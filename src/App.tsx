@@ -2,13 +2,14 @@
 import { Route, Routes } from "react-router";
 
 //components
-import ConfigurationLayout from "./components/ConfigurationLayout/ConfigurationLayout";
+import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
 
 function App() {
   return (
     <>
       <Routes>
-        <Route path={"config"} element={<ConfigurationLayout />} />
+        <Route path="/" element={<ProtectedRoute />} />
+        <Route path={"/config"} element={<ProtectedRoute />} />
       </Routes>
     </>
   );
