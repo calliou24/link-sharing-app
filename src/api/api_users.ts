@@ -1,16 +1,15 @@
-import { User } from "../types/user";
-import { BACKEND_URL } from "./api_constants";
+import { UserType } from "../types/user";
+import { BACKEND_URL, PROTECTED_ROUTE } from "./api_constants";
 
-export async function api_createUser({ user }: { user: User }) {
-  const url = BACKEND_URL + "/";
+export async function api_getUser(id: Number): Promise<UserType> {
+  const url = BACKEND_URL + PROTECTED_ROUTE + "/user/" + id;
 
-  const params: RequestInit = {  
+  const params: RequestInit = {
     method: "GET",
-    // headers: {
-    //   "Content-Type": "application/json",
-    // },
-    // body: JSON.stringify(user),
+    credentials: "include",
   };
 
-  return await fetch(url, params); 
+  const responseUser = await fetch(url, params);
+
+  return await responseUser.json();
 }
