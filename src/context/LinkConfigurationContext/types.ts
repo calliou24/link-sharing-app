@@ -3,7 +3,7 @@ import { LinkType } from "../../types/link";
 export type LinkConfigurationContextType = {
   //
   configurationLinks: LinkType[];
-  handleSetConfigurationLinks: (links: any) => void;
+  handleSetConfigurationLinks: (links: LinkType[]) => void;
 
   //link to edit
   linkToEdit?: LinkType;

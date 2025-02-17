@@ -6,7 +6,7 @@ import { UserType } from "../types/user";
 import { BACKEND_URL, PROTECTED_ROUTE } from "./api_constants";
 
 export async function api_getUser(
-  id: Number
+  id: number
 ): Promise<UserType | GenericResponse> {
   const url = BACKEND_URL + PROTECTED_ROUTE + "/user/" + id;
 
@@ -35,7 +35,7 @@ export async function api_updateUser({
 }): Promise<GenericResponse> {
   const url = BACKEND_URL + PROTECTED_ROUTE + "/user/" + id;
 
-  let body: UserType = {} as UserType;
+  const body: UserType = {} as UserType;
 
   if (name) {
     body.name = name;

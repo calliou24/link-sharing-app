@@ -13,7 +13,7 @@ export const useHandleLinksEvents = () => {
     setLinkToEdit(link);
   }, []);
 
-  const handleSetConfigurationLinks = useCallback((links: any) => {
+  const handleSetConfigurationLinks = useCallback((links: LinkType[]) => {
     setConfigurationLinks(links);
   }, []);
 

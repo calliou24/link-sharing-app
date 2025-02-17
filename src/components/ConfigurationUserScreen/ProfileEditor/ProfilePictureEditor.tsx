@@ -20,7 +20,6 @@ const ProfilePictureEditor = () => {
 
   const handleUploadImage = useCallback(
     async (event: React.ChangeEvent<HTMLInputElement>) => {
-      debugger;
       const file = event.target.files?.[0];
 
       if (!(file instanceof Blob)) return;

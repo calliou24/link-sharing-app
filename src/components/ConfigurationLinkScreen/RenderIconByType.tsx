@@ -8,7 +8,7 @@ import LinkedinIcon from "../../assets/component-icons/AppsIcons.tsx/LinkedinIco
 import XSVG from "../../assets/component-icons/AppsIcons.tsx/XIcon";
 import OnlyFansIcon from "../../assets/component-icons/AppsIcons.tsx/OnlyFansIcon";
 import GithubIcon from "../../assets/component-icons/AppsIcons.tsx/GithubIcon";
-import FacebookIcon from "../../assets/component-icons/AppsIcons.tsx/FacebookIcon";
+// import FacebookIcon from "../../assets/component-icons/AppsIcons.tsx/FacebookIcon";
 import TiktokIcon from "../../assets/component-icons/AppsIcons.tsx/TiktokIcon";
 import SnapchatIcon from "../../assets/component-icons/AppsIcons.tsx/SnapchatIcon";
 import DiscordIcon from "../../assets/component-icons/AppsIcons.tsx/DiscordIcon";
@@ -23,7 +23,7 @@ import KofiIcon from "../../assets/component-icons/AppsIcons.tsx/KofiIcon";
 import FanslyIcon from "../../assets/component-icons/AppsIcons.tsx/FanslyIcon";
 import KickIcon from "../../assets/component-icons/AppsIcons.tsx/KickIcon";
 import DribbleIcon from "../../assets/component-icons/AppsIcons.tsx/DribbleIcon";
-import AppleMusicIcon from "../../assets/component-icons/AppsIcons.tsx/AppleMusicIcon";
+// import AppleMusicIcon from "../../assets/component-icons/AppsIcons.tsx/AppleMusicIcon";
 
 type RenderIconByTypePropsType = {
   type: LinkEnum;
@@ -47,8 +47,8 @@ const RenderIconByType = ({
       return <OnlyFansIcon {...JSXElementProps} />;
     case LinkEnum.GITHUB:
       return <GithubIcon {...JSXElementProps} />;
-    case LinkEnum.FACEBOOK:
-      return <FacebookIcon {...JSXElementProps} />;
+    // case LinkEnum.FACEBOOK:
+    //   return <FacebookIcon {...JSXElementProps} />;
     case LinkEnum.TIKTOK:
       return <TiktokIcon {...JSXElementProps} />;
     case LinkEnum.SNAPCHAT:
@@ -79,8 +79,8 @@ const RenderIconByType = ({
       return <KickIcon {...JSXElementProps} />;
     case LinkEnum.DRIBBBLE:
       return <DribbleIcon {...JSXElementProps} />;
-    case LinkEnum.APPLE_MUSIC:
-      return <AppleMusicIcon {...JSXElementProps} />;
+    // case LinkEnum.APPLE_MUSIC:
+    //   return <AppleMusicIcon {...JSXElementProps} />;
     default:
       return <></>;
   }

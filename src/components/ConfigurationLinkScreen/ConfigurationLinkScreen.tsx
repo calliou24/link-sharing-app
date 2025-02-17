@@ -4,7 +4,6 @@ import { useContext } from "react";
 
 //components
 import GoBackButton from "./Steps/GoBackButton";
-import ContentTypeScreen from "./Steps/ContentTypeScreen";
 import SetupLinkScreen from "./Steps/SetupLinkScreen";
 import IconTypeScreen from "./Steps/IconTypeScreen";
 
@@ -44,12 +43,6 @@ const ScreenByStep = () => {
   const { step } = useContext(ConfigurationLinkScreenContext);
 
   switch (step) {
-    // case StepsEnum.CONTENT_TYPE_SCREEN:
-    //   return (
-    //     <TransitonWrapper keyValue={step}>
-    //       <ContentTypeScreen />;
-    //     </TransitonWrapper>
-    //   );
     case StepsEnum.SETUP_LINK_SCREEN:
       return (
         <TransitonWrapper keyValue={step}>
@@ -74,11 +67,9 @@ const ScreenByStep = () => {
 };
 
 const ConfigurationLinkScreen = () => {
-  const { step } = useContext(ConfigurationLinkScreenContext);
-
   return createPortal(
     <div className="fixed w-screen h-screen bg-white top-0 left-0 overflow-auto z-100">
-      {step !== StepsEnum.CONTENT_TYPE_SCREEN && <GoBackButton />}
+      <GoBackButton />
 
       <AnimatePresence mode="wait">
         <ScreenByStep />

@@ -60,7 +60,7 @@ const ConfigurationLinkScreenContextProvider = ({
 
   const handleUpdateLinkConfiguration = useCallback(
     ({ property, value }: handleUpdateLinkConfigurationType) => {
-      let updatedLinkConfiguration = { ...linkConfiguration };
+      const updatedLinkConfiguration = { ...linkConfiguration };
 
       switch (property) {
         case "title":
