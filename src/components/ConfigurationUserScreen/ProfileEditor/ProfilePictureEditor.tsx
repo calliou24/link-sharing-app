@@ -32,9 +32,11 @@ const ProfilePictureEditor = () => {
         profilePicture: b64File,
       });
 
+      if ("success" in updatePFPRequest) return;
+
       handleUpdateUser({
         ...user,
-        profilePicture: updatePFPRequest.profilePicture,
+        profilePicture: b64File,
       });
     },
     []

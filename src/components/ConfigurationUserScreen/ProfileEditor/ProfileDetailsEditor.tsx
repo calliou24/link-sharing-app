@@ -1,4 +1,3 @@
-import { useCallback, useContext } from "react";
 //styles
 import { purpleGradientButton } from "../../../constants/styles";
 
@@ -7,32 +6,21 @@ import { useUserStore } from "../../../store/store";
 
 //hooks
 import useHandleDetailsEditor from "./useHandleDetailsEditor";
-import { UserType } from "../../../types/user";
-import { ScreenStateContext } from "../../../context/ScreensStateContext/ScreenStateContext";
 
 const inputStyles = "text-center outline-none w-full";
 
 const ProfileDetailsEditor = () => {
-  const { user, handleUpdateUser } = useUserStore();
-
-  const { handleCloseConfigurationUserScreen } = useContext(ScreenStateContext);
-
-  const handleUpdateAndUploadUserData = useCallback((updatedUser: UserType) => {
-    handleUpdateUser(updatedUser);
-    handleCloseConfigurationUserScreen();
-  }, []);
+  const { user } = useUserStore();
 
   const { updatedUserData, handleChangeUserData, handleUpdateUserUpdatedData } =
     useHandleDetailsEditor({
       user,
-      handleUpdate: handleUpdateAndUploadUserData,
     });
 
   return (
     <form
       onSubmit={(e) => {
         e.preventDefault();
-        handleUpdateUserUpdatedData();
       }}
       className="w-full flex flex-col items-center gap-4"
     >

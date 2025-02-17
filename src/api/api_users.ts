@@ -1,5 +1,8 @@
+//types
 import { GenericResponse } from "../types/api_responses";
 import { UserType } from "../types/user";
+
+//constants
 import { BACKEND_URL, PROTECTED_ROUTE } from "./api_constants";
 
 export async function api_getUser(
@@ -29,7 +32,7 @@ export async function api_updateUser({
   email?: string;
   bio?: string;
   profilePicture?: string;
-}) {
+}): Promise<GenericResponse> {
   const url = BACKEND_URL + PROTECTED_ROUTE + "/user/" + id;
 
   let body: UserType = {} as UserType;

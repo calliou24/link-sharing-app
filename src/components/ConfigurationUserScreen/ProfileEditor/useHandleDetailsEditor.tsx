@@ -1,15 +1,14 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { UserType } from "../../../types/user";
+import { api_updateUser } from "../../../api/api_users";
+import { useUserStore } from "../../../store/store";
 
 type useHandleDetailsEditorProps = {
   user: UserType;
-  handleUpdate: (user: UserType) => void;
 };
 
-const useHandleDetailsEditor = ({
-  user,
-  handleUpdate,
-}: useHandleDetailsEditorProps) => {
+const useHandleDetailsEditor = ({ user }: useHandleDetailsEditorProps) => {
+  const { handleUpdateUser } = useUserStore();
   const [updatedUserData, setUpdatedUserData] = useState<UserType>(
     {} as UserType
   );
@@ -26,8 +25,17 @@ const useHandleDetailsEditor = ({
     [updatedUserData]
   );
 
-  const handleUpdateUserUpdatedData = useCallback(() => {
-    handleUpdate(updatedUserData);
+  const handleUpdateUserUpdatedData = useCallback(async () => {
+    const updateUserDataRequest = await api_updateUser({
+      id: user.id,
+      name: updatedUserData.name,
+      email: updatedUserData.email,
+      bio: updatedUserData.bio,
+    });
+
+    if (!updateUserDataRequest.success) return;
+
+    handleUpdateUser(updatedUserData);
   }, [updatedUserData]);
 
   useEffect(() => {

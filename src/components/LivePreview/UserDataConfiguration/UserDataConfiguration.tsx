@@ -1,10 +1,9 @@
-import { useCallback, useContext, useEffect, useMemo } from "react";
+import { useContext, useMemo } from "react";
 
 //components
 import SkeletonLoader from "../../SkeletonLoader/SkeletonLoader";
 
 //zustand
-import { useUserStore } from "../../../store/store";
 
 //context
 import { ScreenStateContext } from "../../../context/ScreensStateContext/ScreenStateContext";
