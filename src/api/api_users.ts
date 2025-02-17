@@ -1,7 +1,10 @@
+import { GenericResponse } from "../types/api_responses";
 import { UserType } from "../types/user";
 import { BACKEND_URL, PROTECTED_ROUTE } from "./api_constants";
 
-export async function api_getUser(id: Number): Promise<UserType> {
+export async function api_getUser(
+  id: Number
+): Promise<UserType | GenericResponse> {
   const url = BACKEND_URL + PROTECTED_ROUTE + "/user/" + id;
 
   const params: RequestInit = {
