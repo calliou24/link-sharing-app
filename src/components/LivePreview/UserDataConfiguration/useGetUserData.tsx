@@ -8,12 +8,7 @@ const useGetUserData = () => {
   const handleLoadUserData = useCallback(async () => {
     const getUserRequest = await api_getUser(1);
 
-    handleUpdateUser({
-      name: getUserRequest.name,
-      email: getUserRequest.email,
-      bio: "See all my links, and visit my profiles",
-      profilePicture: "",
-    });
+    handleUpdateUser(getUserRequest);
   }, []);
 
   useEffect(() => {

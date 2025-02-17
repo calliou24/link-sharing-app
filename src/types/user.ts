@@ -1,6 +1,7 @@
 import { LinkType } from "./link";
 
 export type UserType = {
+  id: number;
   name: string;
   email: string;
   bio: string;

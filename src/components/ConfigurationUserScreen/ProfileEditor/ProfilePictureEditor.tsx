@@ -8,17 +8,34 @@ import PencilIcon from "../../../assets/component-icons/PencilIcon";
 
 //zustand
 import { useUserStore } from "../../../store/store";
+import { blobToBase64 } from "../../../utils/file";
+import { api_updateUser } from "../../../api/api_users";
 
 const ProfilePictureEditor = () => {
-  const { user } = useUserStore();
+  const { user, handleUpdateUser } = useUserStore();
 
   const currentUserProfilePicture = useMemo(() => {
     return user.profilePicture;
   }, [user.profilePicture]);
 
   const handleUploadImage = useCallback(
-    (event: React.ChangeEvent<HTMLInputElement>) => {
+    async (event: React.ChangeEvent<HTMLInputElement>) => {
+      debugger;
       const file = event.target.files?.[0];
+
+      if (!(file instanceof Blob)) return;
+
+      const b64File = await blobToBase64(file);
+
+      const updatePFPRequest = await api_updateUser({
+        id: user.id,
+        profilePicture: b64File,
+      });
+
+      handleUpdateUser({
+        ...user,
+        profilePicture: updatePFPRequest.profilePicture,
+      });
     },
     []
   );

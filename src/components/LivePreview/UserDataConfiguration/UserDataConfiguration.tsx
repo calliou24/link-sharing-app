@@ -1,4 +1,4 @@
-import { useCallback, useContext, useEffect } from "react";
+import { useCallback, useContext, useEffect, useMemo } from "react";
 
 //components
 import SkeletonLoader from "../../SkeletonLoader/SkeletonLoader";
@@ -19,11 +19,23 @@ const UserDataConfiguration = () => {
   const { showConfigurationUserScreen } = useContext(ScreenStateContext);
   const user = useGetUserData();
 
+  const profilePicture = useMemo(() => {
+    return user.profilePicture;
+  }, [user.profilePicture]);
+
   return (
     <div className="w-full flex flex-col items-center justify-center gap-4">
       {showConfigurationUserScreen && <ConfigurationUserScreen />}
 
-      <SkeletonLoader className="w-38 h-38 rounded-full " />
+      {profilePicture ? (
+        <img
+          src={profilePicture}
+          alt="profile-picture"
+          className="w-38 h-38 rounded-full object-cover"
+        />
+      ) : (
+        <SkeletonLoader className="w-38 h-38 rounded-full " />
+      )}
       <h1 className="text-center text-5xl font-bold">{user?.name} </h1>
       <p className="text-neutral-600">{user?.email}</p>
       <p className="text-neutral-600">{user.bio}</p>

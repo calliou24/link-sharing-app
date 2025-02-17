@@ -13,3 +13,47 @@ export async function api_getUser(id: Number): Promise<UserType> {
 
   return await responseUser.json();
 }
+
+export async function api_updateUser({
+  id,
+  name,
+  email,
+  bio,
+  profilePicture,
+}: {
+  id?: number;
+  name?: string;
+  email?: string;
+  bio?: string;
+  profilePicture?: string;
+}) {
+  const url = BACKEND_URL + PROTECTED_ROUTE + "/user/" + id;
+
+  let body: UserType = {} as UserType;
+
+  if (name) {
+    body.name = name;
+  }
+  if (email) {
+    body.email = email;
+  }
+  if (bio) {
+    body.bio = bio;
+  }
+  if (profilePicture) {
+    body.profilePicture = profilePicture;
+  }
+
+  const params: RequestInit = {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    credentials: "include",
+    body: JSON.stringify(body),
+  };
+
+  const responseUser = await fetch(url, params);
+
+  return await responseUser.json();
+}
