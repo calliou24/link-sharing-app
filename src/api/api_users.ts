@@ -33,7 +33,7 @@ export async function api_updateUser({
   email?: string;
   bio?: string;
   profilePicture?: string;
-}): Promise<GenericResponse> {
+}): Promise<GenericResponse | UserType> {
   const url = BACKEND_URL + PROTECTED_ROUTE + "/user/" + id;
 
   const body: UserType = {} as UserType;

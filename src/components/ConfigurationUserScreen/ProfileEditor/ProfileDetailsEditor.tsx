@@ -13,9 +13,7 @@ const ProfileDetailsEditor = () => {
   const { user } = useUserStore();
 
   const { updatedUserData, handleChangeUserData, handleUpdateUserUpdatedData } =
-    useHandleDetailsEditor({
-      user,
-    });
+    useHandleDetailsEditor();
 
   return (
     <form

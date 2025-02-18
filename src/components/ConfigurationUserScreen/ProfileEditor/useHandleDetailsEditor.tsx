@@ -3,12 +3,8 @@ import { UserType } from "../../../types/user";
 import { api_updateUser } from "../../../api/api_users";
 import { useUserStore } from "../../../store/useUserStore";
 
-type useHandleDetailsEditorProps = {
-  user: UserType;
-};
-
-const useHandleDetailsEditor = ({ user }: useHandleDetailsEditorProps) => {
-  const { handleUpdateUser } = useUserStore();
+const useHandleDetailsEditor = () => {
+  const { handleUpdateUser, user } = useUserStore();
   const [updatedUserData, setUpdatedUserData] = useState<UserType>(
     {} as UserType
   );
@@ -34,8 +30,7 @@ const useHandleDetailsEditor = ({ user }: useHandleDetailsEditorProps) => {
     });
 
     if ("success" in updateUserDataRequest) return;
-
-    handleUpdateUser(updatedUserData);
+    handleUpdateUser(updateUserDataRequest);
   }, [updatedUserData]);
 
   useEffect(() => {
