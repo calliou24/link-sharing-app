@@ -33,7 +33,7 @@ const useHandleDetailsEditor = ({ user }: useHandleDetailsEditorProps) => {
       bio: updatedUserData.bio,
     });
 
-    if (!updateUserDataRequest.success) return;
+    if ("success" in updateUserDataRequest) return;
 
     handleUpdateUser(updatedUserData);
   }, [updatedUserData]);
