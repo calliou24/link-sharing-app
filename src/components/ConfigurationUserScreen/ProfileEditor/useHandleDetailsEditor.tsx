@@ -1,10 +1,13 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useContext, useEffect, useState } from "react";
 import { UserType } from "../../../types/user";
 import { api_updateUser } from "../../../api/api_users";
 import { useUserStore } from "../../../store/useUserStore";
+import { ScreenStateContext } from "../../../context/ScreensStateContext/ScreenStateContext";
 
 const useHandleDetailsEditor = () => {
   const { handleUpdateUser, user } = useUserStore();
+  const { handleCloseConfigurationUserScreen } = useContext(ScreenStateContext);
+
   const [updatedUserData, setUpdatedUserData] = useState<UserType>(
     {} as UserType
   );
@@ -30,7 +33,9 @@ const useHandleDetailsEditor = () => {
     });
 
     if ("success" in updateUserDataRequest) return;
+
     handleUpdateUser(updateUserDataRequest);
+    handleCloseConfigurationUserScreen();
   }, [updatedUserData]);
 
   useEffect(() => {
