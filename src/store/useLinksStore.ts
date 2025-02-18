@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { customizableLinksHardData, LinkType } from "../types/link";
+import { LinkType } from "../types/link";
 
 type LinkStore = {
   configurationLinks: LinkType[];
@@ -12,7 +12,7 @@ type LinkStore = {
 };
 
 export const useLinksStore = create<LinkStore>((set) => ({
-  configurationLinks: customizableLinksHardData,
+  configurationLinks: [],
   linkToEdit: undefined,
   handleSetEditLink: (link: LinkType | undefined) => set({ linkToEdit: link }),
   handleUpdateConfigurationLinks: (configurationLinks: LinkType[]) =>

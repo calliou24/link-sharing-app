@@ -22,3 +22,29 @@ export async function api_getUserLinks(
 
   return await responseUser.json();
 }
+
+export async function api_createUserLink({
+  link,
+  userId,
+}: {
+  link: LinkType;
+  userId: Number;
+}): Promise<GenericResponse | LinkType> {
+  const url = BACKEND_URL + PROTECTED_ROUTE + "/user/" + userId + "/links";
+
+  const params: RequestInit = {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    credentials: "include",
+    body: JSON.stringify(link),
+  };
+
+  const responseCreateUserLink = await config_middleware({
+    url,
+    params,
+  });
+
+  return await responseCreateUserLink.json();
+}

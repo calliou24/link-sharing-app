@@ -12,6 +12,8 @@ import PreviewedLinkConfiguration from "../../LivePreview/LinkDataList/Previewed
 
 //zustand
 import { useLinksStore } from "../../../store/useLinksStore";
+import { api_createUserLink } from "../../../api/api_links";
+import { useUserStore } from "../../../store/useUserStore";
 
 const LinkConfigurationPreview = () => {
   const {
@@ -20,15 +22,21 @@ const LinkConfigurationPreview = () => {
     handleCloseAndClearConfigurationLinkScreen,
   } = useContext(ConfigurationLinkScreenContext);
 
+  const { user } = useUserStore();
   const { handleAddLink, linkToEdit, handleUpdateAllLinkData } =
     useLinksStore();
 
-  const handleUpdateOrCreateLink = useCallback(() => {
+  const handleUpdateOrCreateLink = useCallback(async () => {
     if (linkToEdit && linkToEdit?.id !== 0) {
       handleUpdateAllLinkData(linkConfiguration);
       handleCloseAndClearConfigurationLinkScreen();
       return;
     }
+
+    const requestCreateUserLink = await api_createUserLink({
+      link: linkConfiguration,
+      userId: user.id,
+    });
 
     handleAddLink(linkConfiguration);
     handleCloseAndClearConfigurationLinkScreen();

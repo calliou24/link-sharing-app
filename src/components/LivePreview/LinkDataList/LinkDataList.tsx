@@ -8,11 +8,30 @@ import PreviewedLinkConfiguration from "./PreviewedLinkConfiguration";
 
 //type
 import { LinkType } from "../../../types/link";
+
+//zustand
 import { useLinksStore } from "../../../store/useLinksStore";
+import { useCallback, useEffect } from "react";
+import { api_getUserLinks } from "../../../api/api_links";
+import Cookies from "universal-cookie";
 
 const LinkDataList = () => {
   const { configurationLinks, handleUpdateConfigurationLinks } =
     useLinksStore();
+
+  const handleGetUserLinks = useCallback(async () => {
+    const cookies = new Cookies();
+    const userId = cookies.get("userId");
+    const getUserLinksRequest = await api_getUserLinks(userId);
+
+    if ("success" in getUserLinksRequest) return;
+
+    handleUpdateConfigurationLinks(getUserLinksRequest);
+  }, []);
+
+  useEffect(() => {
+    if (configurationLinks) handleGetUserLinks();
+  }, []);
 
   return (
     <Reorder.Group
