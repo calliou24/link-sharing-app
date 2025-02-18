@@ -1,7 +1,7 @@
 import TrashIcon from "../../../assets/component-icons/TrashIcon";
-import { LinkConfigurationContext } from "../../../context/LinkConfigurationContext/LinkConfigurationContext";
-import { useContext, useState } from "react";
+import { useState } from "react";
 import { purpleGradientButton } from "../../../constants/styles";
+import { useLinksStore } from "../../../store/useLinksStore";
 
 type DeleteLinkPropsType = {
   linkId: number;
@@ -10,7 +10,7 @@ type DeleteLinkPropsType = {
 const DeleteLink = ({ linkId }: DeleteLinkPropsType) => {
   const [showConfirmation, setShowConfirmation] = useState(false);
 
-  const { handleDeleteLink } = useContext(LinkConfigurationContext);
+  const { handleDeleteLink } = useLinksStore();
 
   return (
     <div className="relative flex items-center justify-center ">

@@ -1,8 +1,8 @@
 //styles
 import { purpleGradientButton } from "../../../constants/styles";
+import { useUserStore } from "../../../store/useUserStore";
 
 //zustand
-import { useUserStore } from "../../../store/store";
 
 //hooks
 import useHandleDetailsEditor from "./useHandleDetailsEditor";

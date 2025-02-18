@@ -1,8 +1,5 @@
-import { useContext } from "react";
-
 //components
 import { Reorder } from "motion/react";
-import { LinkConfigurationContext } from "../../../context/LinkConfigurationContext/LinkConfigurationContext";
 
 //
 import EditLink from "./EditLink";
@@ -11,18 +8,18 @@ import PreviewedLinkConfiguration from "./PreviewedLinkConfiguration";
 
 //type
 import { LinkType } from "../../../types/link";
+import { useLinksStore } from "../../../store/useLinksStore";
 
 const LinkDataList = () => {
-  const { configurationLinks, handleSetConfigurationLinks } = useContext(
-    LinkConfigurationContext
-  );
+  const { configurationLinks, handleUpdateConfigurationLinks } =
+    useLinksStore();
 
   return (
     <Reorder.Group
       as="ul"
       axis="y"
       values={configurationLinks}
-      onReorder={handleSetConfigurationLinks}
+      onReorder={handleUpdateConfigurationLinks}
       className="flex flex-col gap-4 items-center mt-6 w-full "
     >
       {configurationLinks.map((link: LinkType) => (

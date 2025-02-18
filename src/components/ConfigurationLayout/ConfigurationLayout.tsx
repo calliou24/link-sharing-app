@@ -2,7 +2,6 @@
 import { useRef } from "react";
 
 //context
-import LinkConfigurationContextProvider from "../../context/LinkConfigurationContext/LinkConfigurationContext";
 import ScreenStateContextProvider from "../../context/ScreensStateContext/ScreenStateContext";
 
 //components
@@ -19,10 +18,7 @@ const ConfigurationLayout = () => {
     >
       <ScreenStateContextProvider>
         <UserDataConfiguration />
-        <LinkConfigurationContextProvider>
-          <LivePreview />
-        </LinkConfigurationContextProvider>
-
+        <LivePreview />
         <FloatingMenu />
       </ScreenStateContextProvider>
     </section>

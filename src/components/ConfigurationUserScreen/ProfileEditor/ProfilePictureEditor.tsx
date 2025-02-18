@@ -7,9 +7,9 @@ import { motion } from "framer-motion";
 import PencilIcon from "../../../assets/component-icons/PencilIcon";
 
 //zustand
-import { useUserStore } from "../../../store/store";
 import { blobToBase64 } from "../../../utils/file";
 import { api_updateUser } from "../../../api/api_users";
+import { useUserStore } from "../../../store/useUserStore";
 
 const ProfilePictureEditor = () => {
   const { user, handleUpdateUser } = useUserStore();

@@ -1,5 +1,7 @@
 export function getContrastColor(rgba: string) {
-  const match = rgba.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+  if (!rgba) return "#000000";
+
+  const match = rgba?.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
   if (!match) return "#000000";
 
   const r = parseInt(match[1], 10);

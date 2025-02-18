@@ -100,12 +100,6 @@ const LinksCategoriesList = ({
                     : ""
                 }`}
               onClick={() => handleSelectLinkIconType(type)}
-              // style={{
-              //   border:
-              //     type === linkConfiguration.type
-              //       ? "2px solid #ff0000"
-              //       : "2px solid transparent",
-              // }}
             >
               <LinkTypeCategorie linkType={type} />
             </li>

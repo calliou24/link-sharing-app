@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { UserType } from "../../../types/user";
 import { api_updateUser } from "../../../api/api_users";
-import { useUserStore } from "../../../store/store";
+import { useUserStore } from "../../../store/useUserStore";
 
 type useHandleDetailsEditorProps = {
   user: UserType;

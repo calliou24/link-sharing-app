@@ -5,17 +5,17 @@ import PencilIcon from "../../../assets/component-icons/PencilIcon";
 
 //context
 import { ScreenStateContext } from "../../../context/ScreensStateContext/ScreenStateContext";
-import { LinkConfigurationContext } from "../../../context/LinkConfigurationContext/LinkConfigurationContext";
 
 //types
 import { LinkType } from "../../../types/link";
+import { useLinksStore } from "../../../store/useLinksStore";
 
 type EditLinkPropsType = {
   link: LinkType;
 };
 
 const EditLink = ({ link }: EditLinkPropsType) => {
-  const { handleSetEditLink } = useContext(LinkConfigurationContext);
+  const { handleSetEditLink } = useLinksStore();
   const { handleShowConfigurationLinkScreen } = useContext(ScreenStateContext);
 
   const handleEditLink = useCallback(

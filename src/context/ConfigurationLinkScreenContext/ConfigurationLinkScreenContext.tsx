@@ -24,7 +24,7 @@ import {
   ConfigurationLinkScreenContextType,
   handleUpdateLinkConfigurationType,
 } from "./types";
-import { LinkConfigurationContext } from "../LinkConfigurationContext/LinkConfigurationContext";
+import { useLinksStore } from "../../store/useLinksStore";
 
 const defaultLinkConfiguration: LinkType = handleGenerateDefaultLink();
 
@@ -41,12 +41,12 @@ const ConfigurationLinkScreenContextProvider = ({
     linkToEdit ?? defaultLinkConfiguration
   );
 
-  const { handleSetEditLink } = useContext(LinkConfigurationContext);
+  const { handleSetEditLink } = useLinksStore();
   const { handleCloseConfigurationLinkScreen } = useContext(ScreenStateContext);
 
   const handleCloseAndClearConfigurationLinkScreen = useCallback(() => {
     handleCloseConfigurationLinkScreen();
-    handleSetEditLink(defaultLinkConfiguration);
+    handleSetEditLink(undefined);
     setLinkConfiguration(defaultLinkConfiguration);
   }, []);
 

@@ -4,11 +4,11 @@ import { useCallback, useEffect } from "react";
 import { api_getUser } from "../../../api/api_users";
 
 //zustand
-import { useUserStore } from "../../../store/store";
 
 //cookies
 import Cookies from "universal-cookie";
 import { api_logout } from "../../../api/api_logout";
+import { useUserStore } from "../../../store/useUserStore";
 
 const useGetUserData = () => {
   const { user, handleUpdateUser } = useUserStore();

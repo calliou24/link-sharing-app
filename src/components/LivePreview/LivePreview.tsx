@@ -7,12 +7,12 @@ import LinkDataList from "./LinkDataList/LinkDataList";
 import ConfigurationLinkScreen from "../ConfigurationLinkScreen/ConfigurationLinkScreen";
 
 //context
-import { LinkConfigurationContext } from "../../context/LinkConfigurationContext/LinkConfigurationContext";
 import { ScreenStateContext } from "../../context/ScreensStateContext/ScreenStateContext";
 import ConfigurationLinkScreenContextProvider from "../../context/ConfigurationLinkScreenContext/ConfigurationLinkScreenContext";
+import { useLinksStore } from "../../store/useLinksStore";
 
 const LivePreview = () => {
-  const { linkToEdit } = useContext(LinkConfigurationContext);
+  const { linkToEdit } = useLinksStore();
   const { showConfigurationLinkScreen } = useContext(ScreenStateContext);
 
   return (
