@@ -4,6 +4,7 @@ import { UserType } from "../types/user";
 
 //constants
 import { BACKEND_URL, PROTECTED_ROUTE } from "./api_constants";
+import { config_middleware } from "./config_middleware";
 
 export async function api_getUser(
   id: number
@@ -15,7 +16,7 @@ export async function api_getUser(
     credentials: "include",
   };
 
-  const responseUser = await fetch(url, params);
+  const responseUser = await config_middleware({ url, params });
 
   return await responseUser.json();
 }
@@ -59,7 +60,7 @@ export async function api_updateUser({
     body: JSON.stringify(body),
   };
 
-  const responseUser = await fetch(url, params);
+  const responseUser = await config_middleware({ url, params });
 
   return await responseUser.json();
 }

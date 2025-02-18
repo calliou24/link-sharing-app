@@ -14,7 +14,7 @@ export const useHandleConfigurationScreen = ({
     setStep(newStep);
   }, []);
 
-  const handleGoback = useCallback(() => {
+  const handleGoBack = useCallback(() => {
     switch (step) {
       case StepsEnum.SETUP_LINK_SCREEN:
         handleClose();
@@ -33,6 +33,6 @@ export const useHandleConfigurationScreen = ({
   return {
     step,
     handleChangeStep,
-    handleGoback,
+    handleGoBack,
   };
 };

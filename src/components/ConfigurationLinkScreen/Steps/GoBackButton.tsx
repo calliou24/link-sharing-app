@@ -1,22 +1,16 @@
-import { useContext } from "react";
-
 //styles
 import { purpleGradientButton } from "../../../constants/styles";
-
-//context
-import { ConfigurationLinkScreenContext } from "../../../context/ConfigurationLinkScreenContext/ConfigurationLinkScreenContext";
 
 //component
 import { motion } from "framer-motion";
 
-const GoBackButton = () => {
-  const { handleGoback } = useContext(ConfigurationLinkScreenContext);
+const GoBackButton = ({ handleGoBack }: { handleGoBack: () => void }) => {
   return (
     <motion.button
       whileHover={{ width: "90px" }}
       transition={{ duration: 0.1 }}
       className={`fixed ${purpleGradientButton} h-15 w-15 cursor-poiner rounded-br-3xl  cursor-pointer flex items-center justify-center top-0 left-0 z-1`}
-      onClick={handleGoback}
+      onClick={handleGoBack}
     >
       <svg
         viewBox="0 0 448 512"

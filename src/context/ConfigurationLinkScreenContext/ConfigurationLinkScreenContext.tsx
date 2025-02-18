@@ -50,7 +50,7 @@ const ConfigurationLinkScreenContextProvider = ({
     setLinkConfiguration(defaultLinkConfiguration);
   }, []);
 
-  const { step, handleChangeStep, handleGoback } = useHandleConfigurationScreen(
+  const { step, handleChangeStep, handleGoBack } = useHandleConfigurationScreen(
     {
       handleClose: handleCloseAndClearConfigurationLinkScreen,
     }
@@ -92,7 +92,7 @@ const ConfigurationLinkScreenContextProvider = ({
         step,
         handleChangeStep,
         linkConfiguration,
-        handleGoback,
+        handleGoBack,
         handleUpdateLinkConfiguration,
         handleCloseAndClearConfigurationLinkScreen,
       }}

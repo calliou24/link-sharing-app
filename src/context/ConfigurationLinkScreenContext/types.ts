@@ -9,7 +9,7 @@ export type handleUpdateLinkConfigurationType = {
 export type ConfigurationLinkScreenContextType = {
   step: StepsEnum;
   handleChangeStep: (newStep: StepsEnum) => void;
-  handleGoback: () => void;
+  handleGoBack: () => void;
 
   isEditingMode: boolean;
 

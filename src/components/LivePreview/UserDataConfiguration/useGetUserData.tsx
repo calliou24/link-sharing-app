@@ -8,6 +8,7 @@ import { useUserStore } from "../../../store/store";
 
 //cookies
 import Cookies from "universal-cookie";
+import { api_logout } from "../../../api/api_logout";
 
 const useGetUserData = () => {
   const { user, handleUpdateUser } = useUserStore();
@@ -17,7 +18,10 @@ const useGetUserData = () => {
     const userId = cookies.get("userId");
 
     //TOOD: HANDLE LOGOUT
-    if (!userId) return;
+    if (!userId) {
+      await api_logout();
+      return;
+    }
 
     const getUserRequest = await api_getUser(userId);
 

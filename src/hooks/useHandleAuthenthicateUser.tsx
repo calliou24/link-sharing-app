@@ -1,17 +1,16 @@
-import { useMemo } from 'react';
+import { useMemo } from "react";
 
 //cookies
-import Cookies from 'universal-cookie';
-
+import Cookies from "universal-cookie";
 
 const useHandleAuthenthicateUser = () => {
-    const isAutenthicated = useMemo(() => { 
-        const cookies = new Cookies()
+  const isAutenthicated = useMemo(() => {
+    const cookies = new Cookies();
 
-        return Boolean(cookies.get('fe_token'));
-    },[])
-    
-    return isAutenthicated
-}
+    return Boolean(cookies.get("userId"));
+  }, []);
+
+  return isAutenthicated;
+};
 
 export default useHandleAuthenthicateUser;
