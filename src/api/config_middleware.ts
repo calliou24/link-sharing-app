@@ -13,9 +13,7 @@ export async function config_middleware({
   const cookies = new Cookies();
   if (response.status === 401) {
     await api_logout();
-
-    cookies.remove("user_id");
-
+    cookies.remove("userId");
     window.location.reload();
 
     return response;
