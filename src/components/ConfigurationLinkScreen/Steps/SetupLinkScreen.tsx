@@ -1,4 +1,4 @@
-import { useCallback, useContext } from "react";
+import { useContext } from "react";
 
 //types
 import { StepsEnum } from "../../../types/configuration-link";
@@ -10,10 +10,6 @@ import { purpleGradientButton } from "../../../constants/styles";
 const SetupLinkScreen = () => {
   const { linkConfiguration, handleUpdateLinkConfiguration, handleChangeStep } =
     useContext(ConfigurationLinkScreenContext);
-
-  const handleClickOnNext = useCallback(() => {
-    handleChangeStep(StepsEnum.ICON_TYPE_SCREEN);
-  }, []);
 
   return (
     <section className="flex flex-col items-center justify-center gap-10 min-h-screen">
@@ -50,7 +46,7 @@ const SetupLinkScreen = () => {
       <footer className=" flex justify-center gap-4 w-10/12 max-w-lg">
         <button
           className={`${purpleGradientButton} w-40 h-10 cursor-pointer font-semibold`}
-          onClick={handleClickOnNext}
+          onClick={() => handleChangeStep(StepsEnum.ICON_TYPE_SCREEN)}
         >
           Next
         </button>

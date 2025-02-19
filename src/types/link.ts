@@ -36,6 +36,7 @@ export type LinkType = {
 };
 
 export const linksIdentifiedWithTag: { [key: string]: LinkEnum[] } = {
+  custom: [LinkEnum.OTHER],
   social: [
     LinkEnum.INSTAGRAM,
     LinkEnum.X,

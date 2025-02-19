@@ -1,4 +1,4 @@
-import { useCallback, useContext } from "react";
+import { useContext } from "react";
 
 //styles
 import { purpleGradientButton } from "../../../constants/styles";
@@ -26,7 +26,7 @@ const LinkConfigurationPreview = () => {
   const { handleAddLink, linkToEdit, handleUpdateAllLinkData } =
     useLinksStore();
 
-  const handleUpdateOrCreateLink = useCallback(async () => {
+  const handleUpdateOrCreateLink = async () => {
     if (linkToEdit && linkToEdit?.id !== 0) {
       handleUpdateAllLinkData(linkConfiguration);
       handleCloseAndClearConfigurationLinkScreen();
@@ -42,7 +42,7 @@ const LinkConfigurationPreview = () => {
 
     handleAddLink(requestCreateUserLink);
     handleCloseAndClearConfigurationLinkScreen();
-  }, [linkConfiguration]);
+  };
 
   return (
     <section className="flex flex-col items-center justify-center gap-10 h-screen w-screen ">

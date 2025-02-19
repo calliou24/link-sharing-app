@@ -1,4 +1,4 @@
-import { useCallback, useContext } from "react";
+import { useContext } from "react";
 
 //icons
 import PencilIcon from "../../../assets/component-icons/PencilIcon";
@@ -18,13 +18,10 @@ const EditLink = ({ link }: EditLinkPropsType) => {
   const { handleSetEditLink } = useLinksStore();
   const { handleShowConfigurationLinkScreen } = useContext(ScreenStateContext);
 
-  const handleEditLink = useCallback(
-    (link: LinkType) => {
-      handleSetEditLink(link);
-      handleShowConfigurationLinkScreen();
-    },
-    [link]
-  );
+  const handleEditLink = (link: LinkType) => {
+    handleSetEditLink(link);
+    handleShowConfigurationLinkScreen();
+  };
 
   return (
     <div

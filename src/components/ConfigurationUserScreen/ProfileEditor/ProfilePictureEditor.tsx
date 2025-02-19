@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from "react";
+import { useMemo } from "react";
 
 //motion
 import { motion } from "framer-motion";
@@ -18,28 +18,27 @@ const ProfilePictureEditor = () => {
     return user.profilePicture;
   }, [user.profilePicture]);
 
-  const handleUploadImage = useCallback(
-    async (event: React.ChangeEvent<HTMLInputElement>) => {
-      const file = event.target.files?.[0];
+  const handleUploadImage = async (
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = event.target.files?.[0];
 
-      if (!(file instanceof Blob)) return;
+    if (!(file instanceof Blob)) return;
 
-      const b64File = await blobToBase64(file);
+    const b64File = await blobToBase64(file);
 
-      const updatePFPRequest = await api_updateUser({
-        id: user.id,
-        profilePicture: b64File,
-      });
+    const updatePFPRequest = await api_updateUser({
+      id: user.id,
+      profilePicture: b64File,
+    });
 
-      if ("success" in updatePFPRequest) return;
+    if ("success" in updatePFPRequest) return;
 
-      handleUpdateUser({
-        ...user,
-        profilePicture: b64File,
-      });
-    },
-    []
-  );
+    handleUpdateUser({
+      ...user,
+      profilePicture: b64File,
+    });
+  };
 
   return (
     <div className="relative w-42 h-42 rounded-full flex items-center justify-center bg-neutral-100">

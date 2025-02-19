@@ -1,4 +1,4 @@
-import { useCallback, useContext, useMemo } from "react";
+import { useContext, useMemo } from "react";
 
 //Types
 import { LinkEnum } from "../../../types/link";
@@ -9,11 +9,7 @@ import { motion } from "framer-motion";
 import RenderIconByType from "../RenderIconByType";
 
 //constants
-import {
-  SOCIAL_CATEGORIE_KEY,
-  STREAMING_CATEGORIE_KEY,
-  WORK_CATEGORIE_KEY,
-} from "../../../constants/categories";
+import { titleByCategorie } from "../../../constants/categories";
 
 //context
 import { ConfigurationLinkScreenContext } from "../../../context/ConfigurationLinkScreenContext/ConfigurationLinkScreenContext";
@@ -43,12 +39,6 @@ type LinksCategoriesListPropsType = {
   categorieType?: string;
 };
 
-const titleByCategorie: { [key: string]: string } = {
-  [SOCIAL_CATEGORIE_KEY]: "social",
-  [STREAMING_CATEGORIE_KEY]: "streaming",
-  [WORK_CATEGORIE_KEY]: "work",
-};
-
 const LinksCategoriesList = ({
   categorie,
   categorieType,
@@ -62,13 +52,13 @@ const LinksCategoriesList = ({
     return titleByCategorie[categorieType];
   }, [categorieType]);
 
-  const handleSelectLinkIconType = useCallback((type: LinkEnum) => {
+  const handleSelectLinkIconType = (type: LinkEnum) => {
     handleUpdateLinkConfiguration({
       property: "type",
       value: type,
     });
     handleChangeStep(StepsEnum.LINK_CONFIGURATION_PREVIEW);
-  }, []);
+  };
 
   return (
     <div>
