@@ -1,4 +1,4 @@
-import React, { useCallback, useContext, useEffect, useState } from "react";
+import React, { useCallback, useContext, useState } from "react";
 import { UserType } from "../../../types/user";
 import { api_updateUser } from "../../../api/api_users";
 import { useUserStore } from "../../../store/useUserStore";
@@ -8,9 +8,7 @@ const useHandleDetailsEditor = () => {
   const { handleUpdateUser, user } = useUserStore();
   const { handleCloseConfigurationUserScreen } = useContext(ScreenStateContext);
 
-  const [updatedUserData, setUpdatedUserData] = useState<UserType>(
-    {} as UserType
-  );
+  const [updatedUserData, setUpdatedUserData] = useState<UserType>(user);
 
   const handleChangeUserData = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -37,10 +35,6 @@ const useHandleDetailsEditor = () => {
     handleUpdateUser(updateUserDataRequest);
     handleCloseConfigurationUserScreen();
   }, [updatedUserData]);
-
-  useEffect(() => {
-    if (!updatedUserData.name && user.name) setUpdatedUserData(user);
-  }, [user]);
 
   return {
     updatedUserData,

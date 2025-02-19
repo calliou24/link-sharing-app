@@ -1,4 +1,4 @@
-import { useContext, useMemo } from "react";
+import { useContext } from "react";
 
 //components
 import SkeletonLoader from "../../SkeletonLoader/SkeletonLoader";
@@ -10,25 +10,21 @@ import { ScreenStateContext } from "../../../context/ScreensStateContext/ScreenS
 
 //components
 import ConfigurationUserScreen from "../../ConfigurationUserScreen/ConfigurationUserScreen";
-
-//api
-import useGetUserData from "./useGetUserData";
+import { useUserStore } from "../../../store/useUserStore";
 
 const UserDataConfiguration = () => {
   const { showConfigurationUserScreen } = useContext(ScreenStateContext);
-  const user = useGetUserData();
+  const { user, handleFetchUserData } = useUserStore();
 
-  const profilePicture = useMemo(() => {
-    return user.profilePicture;
-  }, [user.profilePicture]);
+  if (!user.id) handleFetchUserData();
 
   return (
     <div className="w-full flex flex-col items-center justify-center gap-4">
       {showConfigurationUserScreen && <ConfigurationUserScreen />}
 
-      {profilePicture ? (
+      {user.profilePicture ? (
         <img
-          src={profilePicture}
+          src={user.profilePicture}
           alt="profile-picture"
           className="w-38 h-38 rounded-full object-cover"
         />
