@@ -48,3 +48,53 @@ export async function api_createUserLink({
 
   return await responseCreateUserLink.json();
 }
+
+export async function api_deleteUserLink({
+  linkId,
+  userId,
+}: {
+  linkId: number;
+  userId: number;
+}): Promise<GenericResponse> {
+  const url =
+    BACKEND_URL + PROTECTED_ROUTE + "/user/" + userId + "/links/" + linkId;
+
+  const params: RequestInit = {
+    method: "DELETE",
+    credentials: "include",
+  };
+
+  const responseDeleteUserLink = await config_middleware({
+    url,
+    params,
+  });
+
+  return await responseDeleteUserLink.json();
+}
+
+export async function api_updateUserLinksOrder({
+  userId,
+  linksOrder,
+}: {
+  userId: number;
+  linksOrder: Array<{ linkId: number; number: number }>;
+}) {
+  const url =
+    BACKEND_URL + PROTECTED_ROUTE + "/user/" + userId + "/links/order";
+
+  const params: RequestInit = {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    credentials: "include",
+    body: JSON.stringify(linksOrder),
+  };
+
+  const responseUpdateUserLinksOrder = await config_middleware({
+    url,
+    params,
+  });
+
+  return await responseUpdateUserLinksOrder.json();
+}

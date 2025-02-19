@@ -29,6 +29,7 @@ export type LinkType = {
   id: number;
   title: string;
   // description: string,
+  number: number;
   url: string;
   type: LinkEnum;
   backgroundColor: string;
@@ -65,27 +66,3 @@ export const linksIdentifiedWithTag: { [key: string]: LinkEnum[] } = {
     LinkEnum.LINKEDIN,
   ],
 };
-
-export const customizableLinksHardData: LinkType[] = [
-  {
-    id: 1,
-    title: "Instagram",
-    url: "https://www.instagram.com/",
-    type: LinkEnum.INSTAGRAM,
-    backgroundColor: "rgba(255, 255, 255, 1)",
-  },
-  {
-    id: 2,
-    title: "Youtube",
-    url: "https://www.youtube.com/",
-    type: LinkEnum.YOUTUBE,
-    backgroundColor: "rgba(255, 255, 255, 1)",
-  },
-  {
-    id: 3,
-    title: "LinkedIn",
-    url: "https://www.linkedin.com/",
-    type: LinkEnum.LINKEDIN,
-    backgroundColor: "rgba(255, 255, 255, 1)",
-  },
-];

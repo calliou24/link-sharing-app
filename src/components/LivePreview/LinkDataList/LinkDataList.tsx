@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useMemo } from "react";
 //components
 import { Reorder } from "motion/react";
 
@@ -10,12 +11,20 @@ import PreviewedLinkConfiguration from "./PreviewedLinkConfiguration";
 import { LinkType } from "../../../types/link";
 
 //zustand
+import { useUserStore } from "../../../store/useUserStore";
 import { useLinksStore } from "../../../store/useLinksStore";
-import { useCallback, useEffect } from "react";
-import { api_getUserLinks } from "../../../api/api_links";
+
+//api
+import {
+  api_getUserLinks,
+  api_updateUserLinksOrder,
+} from "../../../api/api_links";
+
+//cookies
 import Cookies from "universal-cookie";
 
 const LinkDataList = () => {
+  const { user } = useUserStore();
   const { configurationLinks, handleUpdateConfigurationLinks } =
     useLinksStore();
 
@@ -26,8 +35,30 @@ const LinkDataList = () => {
 
     if ("success" in getUserLinksRequest) return;
 
-    handleUpdateConfigurationLinks(getUserLinksRequest);
+    const orderedLinkLinks = getUserLinksRequest.sort(
+      (a, b) => a.number - b.number
+    );
+
+    handleUpdateConfigurationLinks(orderedLinkLinks);
   }, []);
+
+  const handleUpdateUserLinksOrder = useCallback(
+    async (updatedLinklist: LinkType[]) => {
+      handleUpdateConfigurationLinks(updatedLinklist);
+      const linksOrder = updatedLinklist.map((link, index) => ({
+        linkId: link.id,
+        number: index + 1,
+      }));
+
+      if (!linksOrder) return;
+
+      await api_updateUserLinksOrder({
+        userId: user.id,
+        linksOrder,
+      });
+    },
+    [user.id]
+  );
 
   useEffect(() => {
     if (configurationLinks) handleGetUserLinks();
@@ -38,7 +69,7 @@ const LinkDataList = () => {
       as="ul"
       axis="y"
       values={configurationLinks}
-      onReorder={handleUpdateConfigurationLinks}
+      onReorder={handleUpdateUserLinksOrder}
       className="flex flex-col gap-4 items-center mt-6 w-full "
     >
       {configurationLinks.map((link: LinkType) => (
@@ -46,7 +77,7 @@ const LinkDataList = () => {
           className={
             "h-11 w-10/12 max-w-96 relative flex items-center gap-1 text-neutral-500 cursor-grab"
           }
-          key={link.id}
+          key={link.number}
           value={link}
           whileTap={{ cursor: "grabbing" }}
         >
