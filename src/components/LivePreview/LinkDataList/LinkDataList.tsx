@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo } from "react";
+import { useCallback } from "react";
 //components
 import { Reorder } from "motion/react";
 
@@ -15,32 +15,17 @@ import { useUserStore } from "../../../store/useUserStore";
 import { useLinksStore } from "../../../store/useLinksStore";
 
 //api
-import {
-  api_getUserLinks,
-  api_updateUserLinksOrder,
-} from "../../../api/api_links";
+import { api_updateUserLinksOrder } from "../../../api/api_links";
 
 //cookies
-import Cookies from "universal-cookie";
 
 const LinkDataList = () => {
   const { user } = useUserStore();
-  const { configurationLinks, handleUpdateConfigurationLinks } =
-    useLinksStore();
-
-  const handleGetUserLinks = useCallback(async () => {
-    const cookies = new Cookies();
-    const userId = cookies.get("userId");
-    const getUserLinksRequest = await api_getUserLinks(userId);
-
-    if ("success" in getUserLinksRequest) return;
-
-    const orderedLinkLinks = getUserLinksRequest.sort(
-      (a, b) => a.number - b.number
-    );
-
-    handleUpdateConfigurationLinks(orderedLinkLinks);
-  }, []);
+  const {
+    configurationLinks,
+    handleUpdateConfigurationLinks,
+    handleFetchUserLinks,
+  } = useLinksStore();
 
   const handleUpdateUserLinksOrder = useCallback(
     async (updatedLinklist: LinkType[]) => {
@@ -60,9 +45,7 @@ const LinkDataList = () => {
     [user.id]
   );
 
-  useEffect(() => {
-    if (configurationLinks) handleGetUserLinks();
-  }, []);
+  if (!configurationLinks.length) handleFetchUserLinks();
 
   return (
     <Reorder.Group

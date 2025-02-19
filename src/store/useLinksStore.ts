@@ -1,9 +1,18 @@
 import { create } from "zustand";
+
+//types
 import { LinkType } from "../types/link";
+
+//api
+import Cookies from "universal-cookie";
+
+//api
+import { api_getUserLinks } from "../api/api_links";
 
 type LinkStore = {
   configurationLinks: LinkType[];
   linkToEdit: LinkType | undefined;
+  handleFetchUserLinks: () => void;
   handleSetEditLink: (link: LinkType | undefined) => void;
   handleUpdateConfigurationLinks: (links: LinkType[]) => void;
   handleAddLink: (link: LinkType) => void;
@@ -14,6 +23,19 @@ type LinkStore = {
 export const useLinksStore = create<LinkStore>((set) => ({
   configurationLinks: [],
   linkToEdit: undefined,
+  handleFetchUserLinks: async () => {
+    const cookies = new Cookies();
+    const userId = cookies.get("userId");
+    const getUserLinksRequest = await api_getUserLinks(userId);
+
+    if ("success" in getUserLinksRequest) return;
+
+    const orderedLinkLinks = getUserLinksRequest.sort(
+      (a, b) => a.number - b.number
+    );
+
+    set({ configurationLinks: orderedLinkLinks });
+  },
   handleSetEditLink: (link: LinkType | undefined) => set({ linkToEdit: link }),
   handleUpdateConfigurationLinks: (configurationLinks: LinkType[]) =>
     set({ configurationLinks }),

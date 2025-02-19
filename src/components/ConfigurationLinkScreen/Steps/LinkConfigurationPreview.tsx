@@ -38,7 +38,9 @@ const LinkConfigurationPreview = () => {
       userId: user.id,
     });
 
-    handleAddLink(linkConfiguration);
+    if ("success" in requestCreateUserLink) return;
+
+    handleAddLink(requestCreateUserLink);
     handleCloseAndClearConfigurationLinkScreen();
   }, [linkConfiguration]);
 
