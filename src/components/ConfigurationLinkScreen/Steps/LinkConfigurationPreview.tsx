@@ -33,6 +33,7 @@ const LinkConfigurationPreview = () => {
       return;
     }
 
+    debugger;
     const requestCreateUserLink = await api_createUserLink({
       link: linkConfiguration,
       userId: user.id,
@@ -50,10 +51,12 @@ const LinkConfigurationPreview = () => {
         <RGBAColorPicker
           color={linkConfiguration.backgroundColor}
           onChange={(color) => {
-            handleUpdateLinkConfiguration({
-              property: "backgroundColor",
-              value: color,
-            });
+            handleUpdateLinkConfiguration([
+              {
+                property: "backgroundColor",
+                value: color,
+              },
+            ]);
           }}
         />
         <PreviewedLinkConfiguration link={linkConfiguration} />

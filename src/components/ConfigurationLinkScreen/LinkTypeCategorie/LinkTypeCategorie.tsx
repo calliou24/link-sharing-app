@@ -1,11 +1,10 @@
-import { useContext, useMemo } from "react";
+import { useCallback, useContext } from "react";
 
 //Types
 import { LinkEnum } from "../../../types/link";
 import { StepsEnum } from "../../../types/configuration-link";
 
 //Components
-import { motion } from "framer-motion";
 import RenderIconByType from "../RenderIconByType";
 
 //constants
@@ -14,13 +13,38 @@ import { titleByCategorie } from "../../../constants/categories";
 //context
 import { ConfigurationLinkScreenContext } from "../../../context/ConfigurationLinkScreenContext/ConfigurationLinkScreenContext";
 
-type LinkTypeCategoriePropsType = {
+//components
+import CustomIconTypeCategorie from "./CustomIconTypeCategorie";
+
+//styles
+import { bgGradientPurple } from "../../../constants/styles";
+
+const socialIconWrapperClassName =
+  "shadow-sm relative grid place-items-center cursor-pointer bg-neutral-100 rounded-lg w-full h-full";
+
+type CategoriePropsType = {
   linkType: LinkEnum;
 };
 
-const LinkTypeCategorie = ({ linkType }: LinkTypeCategoriePropsType) => {
+const LinkTypeCategorie = ({ linkType }: CategoriePropsType) => {
+  const { handleUpdateLinkConfiguration, handleChangeStep } = useContext(
+    ConfigurationLinkScreenContext
+  );
+
+  const handleSelectLinkIconType = () => {
+    handleUpdateLinkConfiguration([
+      {
+        property: "type",
+        value: linkType,
+      },
+    ]);
+    handleChangeStep(StepsEnum.LINK_CONFIGURATION_PREVIEW);
+  };
   return (
-    <motion.div className="relative grid place-items-center cursor-pointer bg-neutral-100 rounded-lg w-full h-full">
+    <div
+      className={socialIconWrapperClassName}
+      onClick={handleSelectLinkIconType}
+    >
       <RenderIconByType
         JSXElementProps={{
           className: "w-6/12 h-6/12",
@@ -30,7 +54,7 @@ const LinkTypeCategorie = ({ linkType }: LinkTypeCategoriePropsType) => {
       {/* <p className="absolute  bottom-[-30px] text-neutral-700 text-md">
         {linkType.toLowerCase()}
       </p> */}
-    </motion.div>
+    </div>
   );
 };
 
@@ -43,26 +67,15 @@ const LinksCategoriesList = ({
   categorie,
   categorieType,
 }: LinksCategoriesListPropsType) => {
-  const { linkConfiguration, handleChangeStep, handleUpdateLinkConfiguration } =
-    useContext(ConfigurationLinkScreenContext);
+  const { linkConfiguration } = useContext(ConfigurationLinkScreenContext);
 
-  const categorieTitle = useMemo(() => {
-    if (!categorieType) return titleByCategorie.SOCIAL_CATEGORIE_KEY;
-
-    return titleByCategorie[categorieType];
-  }, [categorieType]);
-
-  const handleSelectLinkIconType = (type: LinkEnum) => {
-    handleUpdateLinkConfiguration({
-      property: "type",
-      value: type,
-    });
-    handleChangeStep(StepsEnum.LINK_CONFIGURATION_PREVIEW);
-  };
+  const categorieTitle = !categorieType
+    ? titleByCategorie.SOCIAL_CATEGORIE_KEY
+    : titleByCategorie[categorieType];
 
   return (
     <div>
-      <div className="relative flex items-center justify-center">
+      <header className="relative flex items-center justify-center">
         <div
           className="absolute w-full bg-neutral-300"
           style={{ height: 1, top: "calc(50% + 2px)" }}
@@ -70,28 +83,36 @@ const LinksCategoriesList = ({
         <p className="w-fit text-center text-neutral-400 text-xl z-10 relative bg-white px-2">
           {categorieTitle}
         </p>
-      </div>
+      </header>
       <ul
         className="mt-5 grid gap-10 gap-y-12"
-        style={{ gridTemplateColumns: "repeat(auto-fill, minmax(100px, 1fr))" }}
+        style={{
+          gridTemplateColumns: "repeat(auto-fill, minmax(100px, 1fr))",
+        }}
       >
         {categorie.map((type, index: number) => {
           return (
             <li
               key={"social-app-categorie-item-" + index}
               className={`
-                flex flex-col gap-4 
+                flex flex-col items-center justify-center gap-4 
                 aspect-square
                 transition-all
                 hover:rotate-6
                 ${
                   type === linkConfiguration?.type
-                    ? "p-1 rotate-6 bg-gradient-to-r from-purple-500 via-purple-600 to-purple-700 rounded-lg shadow-purple-500/50 "
+                    ? "p-1 " + bgGradientPurple
                     : ""
-                }`}
-              onClick={() => handleSelectLinkIconType(type)}
+                }
+                cursor-pointer
+                rounded-lg 
+                `}
             >
-              <LinkTypeCategorie linkType={type} />
+              {type === LinkEnum.OTHER ? (
+                <CustomIconTypeCategorie linkType={type} />
+              ) : (
+                <LinkTypeCategorie linkType={type} />
+              )}
             </li>
           );
         })}

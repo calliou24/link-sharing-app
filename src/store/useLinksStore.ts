@@ -12,6 +12,8 @@ import { api_getUserLinks } from "../api/api_links";
 type LinkStore = {
   configurationLinks: LinkType[];
   linkToEdit: LinkType | undefined;
+  loadingUserLinks: boolean;
+  alreadyLoadeUserLinks: boolean;
   handleFetchUserLinks: () => void;
   handleSetEditLink: (link: LinkType | undefined) => void;
   handleUpdateConfigurationLinks: (links: LinkType[]) => void;
@@ -20,10 +22,17 @@ type LinkStore = {
   handleUpdateAllLinkData: (link: LinkType) => void;
 };
 
-export const useLinksStore = create<LinkStore>((set) => ({
+export const useLinksStore = create<LinkStore>((set, get) => ({
   configurationLinks: [],
   linkToEdit: undefined,
+  loadingUserLinks: false,
+  alreadyLoadeUserLinks: false,
   handleFetchUserLinks: async () => {
+    const { loadingUserLinks, alreadyLoadeUserLinks } = get();
+    if (loadingUserLinks || alreadyLoadeUserLinks) return;
+
+    set({ loadingUserLinks: true });
+
     const cookies = new Cookies();
     const userId = cookies.get("userId");
     const getUserLinksRequest = await api_getUserLinks(userId);
@@ -34,7 +43,11 @@ export const useLinksStore = create<LinkStore>((set) => ({
       (a, b) => a.number - b.number
     );
 
-    set({ configurationLinks: orderedLinkLinks });
+    set({
+      configurationLinks: orderedLinkLinks,
+      loadingUserLinks: false,
+      alreadyLoadeUserLinks: true,
+    });
   },
   handleSetEditLink: (link: LinkType | undefined) => set({ linkToEdit: link }),
   handleUpdateConfigurationLinks: (configurationLinks: LinkType[]) =>

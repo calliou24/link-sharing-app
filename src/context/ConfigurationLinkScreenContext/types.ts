@@ -1,10 +1,12 @@
 import { StepsEnum } from "../../types/configuration-link";
 import { LinkEnum, LinkType } from "../../types/link";
 
-export type handleUpdateLinkConfigurationType = {
+export type UpdateLinkConfigurationType = {
   property: string;
   value: string | LinkEnum;
 };
+
+export type UpdatedLinkValuesType = UpdateLinkConfigurationType[];
 
 export type ConfigurationLinkScreenContextType = {
   step: StepsEnum;
@@ -14,10 +16,7 @@ export type ConfigurationLinkScreenContextType = {
   isEditingMode: boolean;
 
   linkConfiguration: LinkType;
-  handleUpdateLinkConfiguration: ({
-    property,
-    value,
-  }: handleUpdateLinkConfigurationType) => void;
+  handleUpdateLinkConfiguration: ([]: UpdatedLinkValuesType) => void;
   handleCloseAndClearConfigurationLinkScreen: () => void;
 };
 

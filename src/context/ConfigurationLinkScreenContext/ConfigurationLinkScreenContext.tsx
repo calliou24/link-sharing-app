@@ -22,7 +22,7 @@ import { ScreenStateContext } from "../ScreensStateContext/ScreenStateContext";
 import {
   ConfigurationLinkScreenContextProviderPropsType,
   ConfigurationLinkScreenContextType,
-  handleUpdateLinkConfigurationType,
+  UpdatedLinkValuesType,
 } from "./types";
 import { useLinksStore } from "../../store/useLinksStore";
 
@@ -58,10 +58,12 @@ const ConfigurationLinkScreenContextProvider = ({
 
   const isEditingMode = useMemo(() => linkToEdit?.id !== 0, [linkToEdit]);
 
-  const handleUpdateLinkConfiguration = useCallback(
-    ({ property, value }: handleUpdateLinkConfigurationType) => {
-      const updatedLinkConfiguration = { ...linkConfiguration };
+  const handleUpdateLinkConfiguration = (
+    updatedLinkValues: UpdatedLinkValuesType
+  ) => {
+    const updatedLinkConfiguration = { ...linkConfiguration };
 
+    for (const { property, value } of updatedLinkValues) {
       switch (property) {
         case "title":
           updatedLinkConfiguration.title = value;
@@ -75,14 +77,16 @@ const ConfigurationLinkScreenContextProvider = ({
         case "backgroundColor":
           updatedLinkConfiguration.backgroundColor = value;
           break;
+        case "customIcon":
+          updatedLinkConfiguration.customIcon = value;
+          break;
         default:
           break;
       }
+    }
 
-      setLinkConfiguration(updatedLinkConfiguration);
-    },
-    [linkConfiguration]
-  );
+    setLinkConfiguration(updatedLinkConfiguration);
+  };
 
   return (
     <ConfigurationLinkScreenContext.Provider

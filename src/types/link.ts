@@ -33,6 +33,7 @@ export type LinkType = {
   url: string;
   type: LinkEnum;
   backgroundColor: string;
+  customIcon: string | null;
 };
 
 export const linksIdentifiedWithTag: { [key: string]: LinkEnum[] } = {

@@ -21,11 +21,14 @@ import { api_updateUserLinksOrder } from "../../../api/api_links";
 
 const LinkDataList = () => {
   const { user } = useUserStore();
+
   const {
     configurationLinks,
-    handleUpdateConfigurationLinks,
     handleFetchUserLinks,
+    handleUpdateConfigurationLinks,
   } = useLinksStore();
+
+  handleFetchUserLinks();
 
   const handleUpdateUserLinksOrder = useCallback(
     async (updatedLinklist: LinkType[]) => {
@@ -44,8 +47,6 @@ const LinkDataList = () => {
     },
     [user.id]
   );
-
-  if (!configurationLinks.length) handleFetchUserLinks();
 
   return (
     <Reorder.Group

@@ -19,7 +19,7 @@ const IconTypeScreen = () => {
 
       <article className="flex flex-col gap-15 w-10/12 max-w-3xl pb-20">
         <LinksCategoriesList
-          categorie={linksIdentifiedWithTag.other}
+          categorie={linksIdentifiedWithTag.custom}
           categorieType={CUSTOM_CATEGORIE_KEY}
         />
         <LinksCategoriesList

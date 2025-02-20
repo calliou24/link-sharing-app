@@ -21,10 +21,12 @@ const SetupLinkScreen = () => {
         <input
           value={linkConfiguration.title}
           onChange={(e) =>
-            handleUpdateLinkConfiguration({
-              property: "title",
-              value: e.target.value,
-            })
+            handleUpdateLinkConfiguration([
+              {
+                property: "title",
+                value: e.target.value,
+              },
+            ])
           }
           type="text"
           placeholder="Link Title"
@@ -33,10 +35,12 @@ const SetupLinkScreen = () => {
         <input
           value={linkConfiguration.url}
           onChange={(e) =>
-            handleUpdateLinkConfiguration({
-              property: "url",
-              value: e.target.value,
-            })
+            handleUpdateLinkConfiguration([
+              {
+                property: "url",
+                value: e.target.value,
+              },
+            ])
           }
           type="text"
           placeholder="Link URL"
