@@ -33,7 +33,7 @@ export async function api_createUserLink({
   const url = BACKEND_URL + PROTECTED_ROUTE + "/user/" + userId + "/links";
 
   const params: RequestInit = {
-    method: "PUT",
+    method: "POST",
     headers: {
       "Content-Type": "application/json",
     },
@@ -97,4 +97,31 @@ export async function api_updateUserLinksOrder({
   });
 
   return await responseUpdateUserLinksOrder.json();
+}
+
+export async function api_updateUserLink({
+  link,
+  userId,
+}: {
+  link: LinkType;
+  userId: number;
+}): Promise<GenericResponse | LinkType> {
+  const url =
+    BACKEND_URL + PROTECTED_ROUTE + "/user/" + userId + "/links/" + link.id;
+
+  const params: RequestInit = {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    credentials: "include",
+    body: JSON.stringify(link),
+  };
+
+  const responseUpdateUserLink = await config_middleware({
+    url,
+    params,
+  });
+
+  return await responseUpdateUserLink.json();
 }

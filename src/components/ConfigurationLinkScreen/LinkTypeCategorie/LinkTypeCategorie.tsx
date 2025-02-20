@@ -37,6 +37,10 @@ const LinkTypeCategorie = ({ linkType }: CategoriePropsType) => {
         property: "type",
         value: linkType,
       },
+      {
+        property: "customIcon",
+        value: "",
+      },
     ]);
     handleChangeStep(StepsEnum.LINK_CONFIGURATION_PREVIEW);
   };

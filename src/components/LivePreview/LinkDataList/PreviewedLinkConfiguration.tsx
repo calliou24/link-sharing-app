@@ -19,6 +19,7 @@ const PreviewedLinkConfiguration = ({ link }: { link: LinkType }) => {
       style={{ background: link?.backgroundColor }}
     >
       <RenderIconByType
+        customIcon={link?.customIcon}
         type={link?.type}
         JSXElementProps={{
           className: "w-6 h-6",

@@ -12,7 +12,7 @@ import PreviewedLinkConfiguration from "../../LivePreview/LinkDataList/Previewed
 
 //zustand
 import { useLinksStore } from "../../../store/useLinksStore";
-import { api_createUserLink } from "../../../api/api_links";
+import { api_createUserLink, api_updateUserLink } from "../../../api/api_links";
 import { useUserStore } from "../../../store/useUserStore";
 
 const LinkConfigurationPreview = () => {
@@ -28,12 +28,18 @@ const LinkConfigurationPreview = () => {
 
   const handleUpdateOrCreateLink = async () => {
     if (linkToEdit && linkToEdit?.id !== 0) {
-      handleUpdateAllLinkData(linkConfiguration);
+      const requestUpdateUserLink = await api_updateUserLink({
+        link: linkConfiguration,
+        userId: user.id,
+      });
+
+      if ("success" in requestUpdateUserLink) return;
+
+      handleUpdateAllLinkData(requestUpdateUserLink);
       handleCloseAndClearConfigurationLinkScreen();
       return;
     }
 
-    debugger;
     const requestCreateUserLink = await api_createUserLink({
       link: linkConfiguration,
       userId: user.id,

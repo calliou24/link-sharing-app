@@ -28,11 +28,13 @@ import DribbleIcon from "../../assets/component-icons/AppsIcons.tsx/DribbleIcon"
 type RenderIconByTypePropsType = {
   type: LinkEnum;
   JSXElementProps?: JSX.IntrinsicElements["svg"];
+  customIcon?: string | null;
 };
 
 const RenderIconByType = ({
   type,
   JSXElementProps,
+  customIcon,
 }: RenderIconByTypePropsType) => {
   switch (type) {
     case LinkEnum.INSTAGRAM:
@@ -81,6 +83,8 @@ const RenderIconByType = ({
       return <DribbleIcon {...JSXElementProps} />;
     // case LinkEnum.APPLE_MUSIC:
     //   return <AppleMusicIcon {...JSXElementProps} />;
+    case LinkEnum.OTHER:
+      return <img className="w-6 h-6" src={customIcon ?? ""} />;
     default:
       return <></>;
   }
