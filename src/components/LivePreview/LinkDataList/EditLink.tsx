@@ -1,14 +1,15 @@
-import { useContext } from "react";
-
 //icons
 import PencilIcon from "../../../assets/component-icons/PencilIcon";
 
 //context
-import { ScreenStateContext } from "../../../context/ScreensStateContext/ScreenStateContext";
 
 //types
 import { LinkType } from "../../../types/link";
+
+//zustand
 import { useLinksStore } from "../../../store/useLinksStore";
+import { useScreensStateStore } from "../../../store/useScreensStateStore";
+import { ScreenStateEnum } from "../../../types/screens";
 
 type EditLinkPropsType = {
   link: LinkType;
@@ -16,11 +17,12 @@ type EditLinkPropsType = {
 
 const EditLink = ({ link }: EditLinkPropsType) => {
   const { handleSetEditLink } = useLinksStore();
-  const { handleShowConfigurationLinkScreen } = useContext(ScreenStateContext);
+
+  const { handleShowScreen } = useScreensStateStore();
 
   const handleEditLink = (link: LinkType) => {
     handleSetEditLink(link);
-    handleShowConfigurationLinkScreen();
+    handleShowScreen(ScreenStateEnum.LINK_SCREEN_KEY);
   };
 
   return (

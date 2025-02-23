@@ -1,0 +1,5 @@
+export enum ScreenStateEnum {
+  LINK_SCREEN_KEY = "link-config-screen",
+  USER_SCREEN_KEY = "user-config-screen",
+  BACKGROUND_SCREEN_KEY = "background-config-screen",
+}

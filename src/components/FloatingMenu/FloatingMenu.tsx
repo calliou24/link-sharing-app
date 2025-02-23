@@ -1,5 +1,4 @@
 //react
-import { useContext } from "react";
 
 //components
 import { motion } from "framer-motion";
@@ -10,13 +9,14 @@ import { purpleGradientButton } from "../../constants/styles";
 //icons
 import PlusIcon from "../../assets/component-icons/PlusIcon";
 import ShareIcon from "../../assets/component-icons/ShareIcon";
-import SettingsIcon from "../../assets/component-icons/SettingsIcon";
 import ProfileCircle from "../../assets/component-icons/ProfileCircle";
-import LinkIcon from "../../assets/component-icons/LinkIcon";
+import ImageIcon from "../../assets/component-icons/ImageIcon";
 
 //context
-import { ScreenStateContext } from "../../context/ScreensStateContext/ScreenStateContext";
-import ImageIcon from "../../assets/component-icons/ImageIcon";
+import { useScreensStateStore } from "../../store/useScreensStateStore";
+
+//types
+import { ScreenStateEnum } from "../../types/screens";
 
 const VerticalDivider = () => {
   return (
@@ -30,10 +30,7 @@ const floatingMenuShadow =
 const iconClassName = "h-5 w-5 hover:text-purple-700 cursor-pointer";
 
 const FloatingMenu = () => {
-  const {
-    handleShowConfigurationLinkScreen,
-    handleShowConfigurationUserScreen,
-  } = useContext(ScreenStateContext);
+  const { handleShowScreen } = useScreensStateStore();
 
   return (
     <motion.div
@@ -42,7 +39,7 @@ const FloatingMenu = () => {
         cursor: "grab",
       }}
       whileTap={{ cursor: "grabbing" }}
-      className=" text-zinc-700  p-4 fixed h-11 shadow-sm bg-white rounded flex items-center justify-center z-300"
+      className=" text-zinc-700  p-4 fixed h-11 shadow-sm bg-white rounded flex items-center justify-center z-200"
       //initial position at center bottom of screen
       style={{
         bottom: "10%",
@@ -56,7 +53,7 @@ const FloatingMenu = () => {
       <ul className="flex items-center gap-4">
         <li className="relative flex items-center gap-2">
           <button
-            onClick={handleShowConfigurationLinkScreen}
+            onClick={() => handleShowScreen(ScreenStateEnum.LINK_SCREEN_KEY)}
             className={`relative ${purpleGradientButton} cursor-pointer w-8 h-8 text-white grid place-items-center relative z-10`}
           >
             <PlusIcon className="w-4 h-4" />
@@ -67,7 +64,7 @@ const FloatingMenu = () => {
         <li className="flex items-center gap-2">
           <ProfileCircle
             className={iconClassName}
-            onClick={handleShowConfigurationUserScreen}
+            onClick={() => handleShowScreen(ScreenStateEnum.USER_SCREEN_KEY)}
           />
         </li>
         <li className="flex items-center gap-2">

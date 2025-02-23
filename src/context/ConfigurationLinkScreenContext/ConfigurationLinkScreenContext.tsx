@@ -1,10 +1,4 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useMemo,
-  useState,
-} from "react";
+import { createContext, useCallback, useMemo, useState } from "react";
 
 //hooks
 import { useHandleConfigurationScreen } from "./useHandleConfigurationScreen";
@@ -16,7 +10,6 @@ import { LinkEnum, LinkType } from "../../types/link";
 import { handleGenerateDefaultLink } from "../../utils/link_functions";
 
 //other context
-import { ScreenStateContext } from "../ScreensStateContext/ScreenStateContext";
 
 //types
 import {
@@ -24,7 +17,10 @@ import {
   ConfigurationLinkScreenContextType,
   UpdatedLinkValuesType,
 } from "./types";
+
+//zustand
 import { useLinksStore } from "../../store/useLinksStore";
+import { useScreensStateStore } from "../../store/useScreensStateStore";
 
 const defaultLinkConfiguration: LinkType = handleGenerateDefaultLink();
 
@@ -42,10 +38,10 @@ const ConfigurationLinkScreenContextProvider = ({
   );
 
   const { handleSetEditLink } = useLinksStore();
-  const { handleCloseConfigurationLinkScreen } = useContext(ScreenStateContext);
+  const { handleCloseScreen } = useScreensStateStore();
 
   const handleCloseAndClearConfigurationLinkScreen = useCallback(() => {
-    handleCloseConfigurationLinkScreen();
+    handleCloseScreen();
     handleSetEditLink(undefined);
     setLinkConfiguration(defaultLinkConfiguration);
   }, []);

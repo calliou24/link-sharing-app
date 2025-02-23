@@ -2,7 +2,6 @@
 import { useRef } from "react";
 
 //context
-import ScreenStateContextProvider from "../../context/ScreensStateContext/ScreenStateContext";
 
 //components
 import FloatingMenu from "../FloatingMenu/FloatingMenu";
@@ -17,12 +16,10 @@ const ConfigurationLayout = () => {
       ref={containerRef}
       className="flex flex-col items-center justify-center gap-4 bg-white w-screen h-screen "
     >
-      <ScreenStateContextProvider>
-        <ConfigScreensContainer />
-        <UserDataConfiguration />
-        <LivePreview />
-        <FloatingMenu />
-      </ScreenStateContextProvider>
+      <ConfigScreensContainer />
+      <UserDataConfiguration />
+      <LivePreview />
+      <FloatingMenu />
     </section>
   );
 };

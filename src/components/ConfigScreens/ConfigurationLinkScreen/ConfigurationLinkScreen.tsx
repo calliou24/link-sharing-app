@@ -70,7 +70,7 @@ const ConfigurationLinkScreen = () => {
   const { handleGoBack } = useContext(ConfigurationLinkScreenContext);
 
   return createPortal(
-    <div className="fixed w-screen h-screen bg-white top-0 left-0 overflow-auto z-100">
+    <div className="fixed w-screen h-screen bg-white top-0 left-0 overflow-auto z-500">
       <GoBackButton handleGoBack={handleGoBack} />
 
       <AnimatePresence mode="wait">
