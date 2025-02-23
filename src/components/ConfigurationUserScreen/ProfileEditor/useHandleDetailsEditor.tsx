@@ -11,7 +11,7 @@ const useHandleDetailsEditor = () => {
   const [updatedUserData, setUpdatedUserData] = useState<UserType>(user);
 
   const handleChangeUserData = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => {
+    (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
       const { name, value } = e.target;
 
       setUpdatedUserData({

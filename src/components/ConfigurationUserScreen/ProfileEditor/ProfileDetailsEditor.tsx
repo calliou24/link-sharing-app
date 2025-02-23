@@ -1,17 +1,16 @@
 //styles
 import { purpleGradientButton } from "../../../constants/styles";
-import { useUserStore } from "../../../store/useUserStore";
+
+//type
 
 //zustand
 
 //hooks
 import useHandleDetailsEditor from "./useHandleDetailsEditor";
 
-const inputStyles = "text-center outline-none w-full";
+const inputStyles = "w-full outline-none rounded border border-neutral-200 p-2";
 
 const ProfileDetailsEditor = () => {
-  const { user } = useUserStore();
-
   const { updatedUserData, handleChangeUserData, handleUpdateUserUpdatedData } =
     useHandleDetailsEditor();
 
@@ -20,37 +19,39 @@ const ProfileDetailsEditor = () => {
       onSubmit={(e) => {
         e.preventDefault();
       }}
-      className="w-full flex flex-col items-center gap-4"
+      className="w-full flex items-center flex-col gap-4"
     >
       <input
-        className={`${inputStyles} text-5xl font-bold`}
-        defaultValue={user.name}
+        className={`${inputStyles}`}
         value={updatedUserData.name}
+        placeholder={"Name"}
         spellCheck={false}
-        name="name"
+        name={"name"}
         onChange={handleChangeUserData}
       />
       <input
-        className={`${inputStyles} text-neutral-600`}
-        defaultValue={user.email}
-        name="email"
+        className={`${inputStyles}`}
         value={updatedUserData.email}
+        placeholder={"Email"}
+        spellCheck={false}
+        name={"email"}
         onChange={handleChangeUserData}
       />
-      <input
-        className={`${inputStyles} text-neutral-600`}
-        defaultValue={user.bio}
-        name="bio"
+      <textarea
+        className={`${inputStyles} resize-none`}
         value={updatedUserData.bio}
+        placeholder={"Bio"}
+        spellCheck={false}
+        name={"bio"}
         onChange={handleChangeUserData}
+        rows={5}
       />
-
       <footer className="mt-5">
         <button
           className={`${purpleGradientButton} cursor-pointer font-semibold px-5 w-fit h-10`}
           onClick={handleUpdateUserUpdatedData}
         >
-          Save
+          Update Profile
         </button>
       </footer>
     </form>

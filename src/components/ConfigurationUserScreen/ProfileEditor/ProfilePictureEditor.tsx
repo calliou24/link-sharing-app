@@ -41,7 +41,7 @@ const ProfilePictureEditor = () => {
   };
 
   return (
-    <div className="relative w-42 h-42 rounded-full flex items-center justify-center bg-neutral-100">
+    <div className="relative w-38 h-38 flex items-center justify-center">
       <img
         src={currentUserProfilePicture}
         alt="profile-picture"
@@ -51,7 +51,7 @@ const ProfilePictureEditor = () => {
         initial={{ opacity: 0 }}
         transition={{ duration: 0.1 }}
         whileHover={{ opacity: 1 }}
-        className="absolute top-0 left-0 w-full h-full text-center flex items-center justify-center backdrop-blur-sm rounded-full cursor-pointer bg-neutral-100/10"
+        className="absolute top-0 left-0 w-full h-full text-center flex items-center justify-center backdrop-blur-sm rounded-full cursor-pointer bg-neutral-500/10"
       >
         <PencilIcon className="w-10 h-10 text-white" />
         <input
