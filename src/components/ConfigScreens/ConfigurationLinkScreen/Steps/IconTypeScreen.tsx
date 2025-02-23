@@ -2,7 +2,7 @@
 import LinksCategoriesList from "../LinkTypeCategorie/LinkTypeCategorie";
 
 //types
-import { linksIdentifiedWithTag } from "../../../types/link";
+import { linksIdentifiedWithTag } from "../../../../types/link";
 
 //constants
 import {
@@ -10,7 +10,7 @@ import {
   SOCIAL_CATEGORIE_KEY,
   STREAMING_CATEGORIE_KEY,
   WORK_CATEGORIE_KEY,
-} from "../../../constants/categories";
+} from "../../../../constants/categories";
 
 const IconTypeScreen = () => {
   return (

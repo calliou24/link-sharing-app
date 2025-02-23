@@ -1,11 +1,13 @@
 import { useContext } from "react";
 
 //types
-import { StepsEnum } from "../../../types/configuration-link";
+import { StepsEnum } from "../../../../types/configuration-link";
 
 //context
-import { ConfigurationLinkScreenContext } from "../../../context/ConfigurationLinkScreenContext/ConfigurationLinkScreenContext";
-import { purpleGradientButton } from "../../../constants/styles";
+import { ConfigurationLinkScreenContext } from "../../../../context/ConfigurationLinkScreenContext/ConfigurationLinkScreenContext";
+
+//styles
+import { purpleGradientButton } from "../../../../constants/styles";
 
 const SetupLinkScreen = () => {
   const { linkConfiguration, handleUpdateLinkConfiguration, handleChangeStep } =

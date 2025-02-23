@@ -1,20 +1,20 @@
 import { useContext } from "react";
 
 //context
-import { ConfigurationLinkScreenContext } from "../../../context/ConfigurationLinkScreenContext/ConfigurationLinkScreenContext";
+import { ConfigurationLinkScreenContext } from "../../../../context/ConfigurationLinkScreenContext/ConfigurationLinkScreenContext";
 
 //types
-import { LinkEnum } from "../../../types/link";
+import { LinkEnum } from "../../../../types/link";
+import { StepsEnum } from "../../../../types/configuration-link";
 
 //utils
-import { blobToBase64 } from "../../../utils/file";
+import { blobToBase64 } from "../../../../utils/file";
 
 //icons
-import UploadFileIcon from "../../../assets/component-icons/UploadFileIcon";
+import UploadFileIcon from "../../../../assets/component-icons/UploadFileIcon";
 
 //styles
-import { bgGradientPurple } from "../../../constants/styles";
-import { StepsEnum } from "../../../types/configuration-link";
+import { bgGradientPurple } from "../../../../constants/styles";
 
 type CategoriePropsType = {
   linkType: LinkEnum;

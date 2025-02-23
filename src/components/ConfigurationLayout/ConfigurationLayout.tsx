@@ -8,6 +8,7 @@ import ScreenStateContextProvider from "../../context/ScreensStateContext/Screen
 import FloatingMenu from "../FloatingMenu/FloatingMenu";
 import LivePreview from "../LivePreview/LivePreview";
 import UserDataConfiguration from "../LivePreview/UserDataConfiguration/UserDataConfiguration";
+import ConfigScreensContainer from "../ConfigScreens/ConfigScreensContainer";
 
 const ConfigurationLayout = () => {
   const containerRef = useRef(null);
@@ -17,6 +18,7 @@ const ConfigurationLayout = () => {
       className="flex flex-col items-center justify-center gap-4 bg-white w-screen h-screen "
     >
       <ScreenStateContextProvider>
+        <ConfigScreensContainer />
         <UserDataConfiguration />
         <LivePreview />
         <FloatingMenu />

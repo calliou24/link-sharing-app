@@ -56,7 +56,7 @@ const FloatingMenu = () => {
       <ul className="flex items-center gap-4">
         <li className="relative flex items-center gap-2">
           <button
-            onClick={() => handleShowConfigurationLinkScreen()}
+            onClick={handleShowConfigurationLinkScreen}
             className={`relative ${purpleGradientButton} cursor-pointer w-8 h-8 text-white grid place-items-center relative z-10`}
           >
             <PlusIcon className="w-4 h-4" />

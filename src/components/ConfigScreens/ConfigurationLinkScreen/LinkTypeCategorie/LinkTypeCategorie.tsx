@@ -1,23 +1,23 @@
-import { useCallback, useContext } from "react";
+import { useContext } from "react";
 
 //Types
-import { LinkEnum } from "../../../types/link";
-import { StepsEnum } from "../../../types/configuration-link";
+import { LinkEnum } from "../../../../types/link";
+import { StepsEnum } from "../../../../types/configuration-link";
 
 //Components
-import RenderIconByType from "../RenderIconByType";
+import RenderIconByType from "../../../RenderIconByType/RenderIconByType";
 
 //constants
-import { titleByCategorie } from "../../../constants/categories";
+import { titleByCategorie } from "../../../../constants/categories";
 
 //context
-import { ConfigurationLinkScreenContext } from "../../../context/ConfigurationLinkScreenContext/ConfigurationLinkScreenContext";
+import { ConfigurationLinkScreenContext } from "../../../../context/ConfigurationLinkScreenContext/ConfigurationLinkScreenContext";
 
 //components
 import CustomIconTypeCategorie from "./CustomIconTypeCategorie";
 
 //styles
-import { bgGradientPurple } from "../../../constants/styles";
+import { bgGradientPurple } from "../../../../constants/styles";
 
 const socialIconWrapperClassName =
   "shadow-sm relative grid place-items-center cursor-pointer bg-neutral-100 rounded-lg w-full h-full";

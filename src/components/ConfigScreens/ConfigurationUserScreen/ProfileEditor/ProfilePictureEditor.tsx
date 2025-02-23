@@ -4,12 +4,16 @@ import { useMemo } from "react";
 import { motion } from "framer-motion";
 
 //icons
-import PencilIcon from "../../../assets/component-icons/PencilIcon";
+import PencilIcon from "../../../../assets/component-icons/PencilIcon";
 
 //zustand
-import { blobToBase64 } from "../../../utils/file";
-import { api_updateUser } from "../../../api/api_users";
-import { useUserStore } from "../../../store/useUserStore";
+import { useUserStore } from "../../../../store/useUserStore";
+
+//utils
+import { blobToBase64 } from "../../../../utils/file";
+
+//api
+import { api_updateUser } from "../../../../api/api_users";
 
 const ProfilePictureEditor = () => {
   const { user, handleUpdateUser } = useUserStore();

@@ -10,7 +10,7 @@ import ProfilePictureEditor from "./ProfileEditor/ProfilePictureEditor";
 import ProfileDetailsEditor from "./ProfileEditor/ProfileDetailsEditor";
 
 //context
-import { ScreenStateContext } from "../../context/ScreensStateContext/ScreenStateContext";
+import { ScreenStateContext } from "../../../context/ScreensStateContext/ScreenStateContext";
 
 const ConfigurationUserScreen = () => {
   const { handleCloseConfigurationUserScreen } = useContext(ScreenStateContext);

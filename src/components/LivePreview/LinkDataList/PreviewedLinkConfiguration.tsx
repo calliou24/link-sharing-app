@@ -9,7 +9,7 @@ import { LinkType } from "../../../types/link";
 //context
 
 //components
-import RenderIconByType from "../../ConfigurationLinkScreen/RenderIconByType";
+import RenderIconByType from "../../RenderIconByType/RenderIconByType";
 import { getContrastColor } from "../../../utils/colours";
 
 const PreviewedLinkConfiguration = ({ link }: { link: LinkType }) => {

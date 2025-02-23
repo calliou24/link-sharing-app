@@ -1,5 +1,5 @@
 //styles
-import { purpleGradientButton } from "../../../constants/styles";
+import { purpleGradientButton } from "../../../../constants/styles";
 
 //type
 

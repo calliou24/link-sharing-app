@@ -1,8 +1,16 @@
 import React, { useCallback, useContext, useState } from "react";
-import { UserType } from "../../../types/user";
-import { api_updateUser } from "../../../api/api_users";
-import { useUserStore } from "../../../store/useUserStore";
-import { ScreenStateContext } from "../../../context/ScreensStateContext/ScreenStateContext";
+
+//types
+import { UserType } from "../../../../types/user";
+
+//api
+import { api_updateUser } from "../../../../api/api_users";
+
+//zustand
+import { useUserStore } from "../../../../store/useUserStore";
+
+//context
+import { ScreenStateContext } from "../../../../context/ScreensStateContext/ScreenStateContext";
 
 const useHandleDetailsEditor = () => {
   const { handleUpdateUser, user } = useUserStore();

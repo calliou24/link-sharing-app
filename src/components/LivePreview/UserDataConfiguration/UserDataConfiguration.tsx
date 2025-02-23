@@ -1,27 +1,20 @@
-import { useContext } from "react";
-
 //components
 import SkeletonLoader from "../../SkeletonLoader/SkeletonLoader";
 
 //zustand
 
 //context
-import { ScreenStateContext } from "../../../context/ScreensStateContext/ScreenStateContext";
 
 //components
-import ConfigurationUserScreen from "../../ConfigurationUserScreen/ConfigurationUserScreen";
 import { useUserStore } from "../../../store/useUserStore";
 
 const UserDataConfiguration = () => {
-  const { showConfigurationUserScreen } = useContext(ScreenStateContext);
   const { user, handleFetchUserData } = useUserStore();
 
   if (!user.id) handleFetchUserData();
 
   return (
     <div className="w-full flex flex-col items-center justify-center gap-4">
-      {showConfigurationUserScreen && <ConfigurationUserScreen />}
-
       {user.profilePicture ? (
         <img
           src={user.profilePicture}

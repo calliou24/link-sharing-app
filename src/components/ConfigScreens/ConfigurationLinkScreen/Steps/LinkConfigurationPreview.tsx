@@ -1,19 +1,24 @@
 import { useContext } from "react";
 
 //styles
-import { purpleGradientButton } from "../../../constants/styles";
+import { purpleGradientButton } from "../../../../constants/styles";
 
 //context
-import { ConfigurationLinkScreenContext } from "../../../context/ConfigurationLinkScreenContext/ConfigurationLinkScreenContext";
+import { ConfigurationLinkScreenContext } from "../../../../context/ConfigurationLinkScreenContext/ConfigurationLinkScreenContext";
 
 //components
-import RGBAColorPicker from "../../GenericComponents/RGBAColorPicker";
-import PreviewedLinkConfiguration from "../../LivePreview/LinkDataList/PreviewedLinkConfiguration";
+import RGBAColorPicker from "../../../GenericComponents/RGBAColorPicker";
+import PreviewedLinkConfiguration from "../../../LivePreview/LinkDataList/PreviewedLinkConfiguration";
 
 //zustand
-import { useLinksStore } from "../../../store/useLinksStore";
-import { api_createUserLink, api_updateUserLink } from "../../../api/api_links";
-import { useUserStore } from "../../../store/useUserStore";
+import { useLinksStore } from "../../../../store/useLinksStore";
+import { useUserStore } from "../../../../store/useUserStore";
+
+//api
+import {
+  api_createUserLink,
+  api_updateUserLink,
+} from "../../../../api/api_links";
 
 const LinkConfigurationPreview = () => {
   const {

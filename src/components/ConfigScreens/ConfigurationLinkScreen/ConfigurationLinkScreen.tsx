@@ -8,10 +8,10 @@ import SetupLinkScreen from "./Steps/SetupLinkScreen";
 import IconTypeScreen from "./Steps/IconTypeScreen";
 
 //context
-import { ConfigurationLinkScreenContext } from "../../context/ConfigurationLinkScreenContext/ConfigurationLinkScreenContext";
+import { ConfigurationLinkScreenContext } from "../../../context/ConfigurationLinkScreenContext/ConfigurationLinkScreenContext";
 
 //types
-import { StepsEnum } from "../../types/configuration-link";
+import { StepsEnum } from "../../../types/configuration-link";
 import LinkConfigurationPreview from "./Steps/LinkConfigurationPreview";
 
 // Animations for step transitions
