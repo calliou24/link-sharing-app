@@ -1,5 +1,4 @@
 //react
-import { useRef } from "react";
 
 //context
 
@@ -10,12 +9,20 @@ import UserDataConfiguration from "../LivePreview/UserDataConfiguration/UserData
 import ConfigScreensContainer from "../ConfigScreens/ConfigScreensContainer";
 
 const ConfigurationLayout = () => {
-  const containerRef = useRef(null);
   return (
-    <section
-      ref={containerRef}
-      className="flex flex-col items-center justify-center gap-4 bg-white w-screen h-screen "
-    >
+    <section className="flex flex-col items-center justify-center gap-4 bg-white w-screen h-screen">
+      {/* <div
+        className={`${
+          user.backgroundEffect === "blur" && "blur-xl"
+        } fixed top-0 left-0 w-full h-full`}
+        style={{
+          backgroundImage: `url(${bgb})`,
+          backgroundRepeat: "no-repeat",
+          backgroundPosition: "center",
+          backgroundSize: "cover",
+          transform: "scale(1.1)",
+        }}
+      /> */}
       <ConfigScreensContainer />
       <UserDataConfiguration />
       <LivePreview />

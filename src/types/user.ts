@@ -7,4 +7,7 @@ export type UserType = {
   bio: string;
   profilePicture: string;
   links?: LinkType[];
+  backgroundImage: string;
+  backgroundColor: string;
+  backgroundEffect: string;
 };

@@ -27,12 +27,18 @@ export async function api_updateUser({
   email,
   bio,
   profilePicture,
+  backgroundImage,
+  backgroundColor,
+  backgroundEffect,
 }: {
-  id?: number;
+  id: number;
   name?: string;
   email?: string;
   bio?: string;
   profilePicture?: string;
+  backgroundImage?: string;
+  backgroundColor?: string;
+  backgroundEffect?: string;
 }): Promise<GenericResponse | UserType> {
   const url = BACKEND_URL + PROTECTED_ROUTE + "/user/" + id;
 
@@ -49,6 +55,18 @@ export async function api_updateUser({
   }
   if (profilePicture) {
     body.profilePicture = profilePicture;
+  }
+
+  if (backgroundImage) {
+    body.backgroundImage = backgroundImage;
+  }
+
+  if (backgroundColor) {
+    body.backgroundColor = backgroundColor;
+  }
+
+  if (backgroundEffect) {
+    body.backgroundEffect = backgroundEffect;
   }
 
   const params: RequestInit = {

@@ -17,6 +17,8 @@ import { purpleGradientButton } from "../../../constants/styles";
 import SectionTitle from "../../SectionTitle/SectionTitle";
 import RGBAColorPicker from "../../GenericComponents/RGBAColorPicker";
 import { useState } from "react";
+import { api_updateUser } from "../../../api/api_users";
+import { useUserStore } from "../../../store/useUserStore";
 
 const backgroundImages = [bgImage1, bgImage2, bgImage3, bgImage4, bgImage5];
 const backgroundEffects = [
@@ -32,8 +34,24 @@ const backgroundEffects = [
 
 export default function ConfigurationBackgroundScreen() {
   const { handleCloseScreen } = useScreensStateStore();
+  const { handleUpdateUser, user } = useUserStore();
 
+  const [backgroundImage, setBackgroundImage] = useState<string>("");
   const [backgroundColor, setBackgroundColor] = useState<string>("");
+  const [backgroundEffect, setBackgroundEffect] = useState<string>("");
+
+  const handleUpdateBackground = async () => {
+    const requestUpdateUser = await api_updateUser({
+      id: user?.id,
+      backgroundColor,
+      backgroundEffect,
+      backgroundImage,
+    });
+
+    if ("success" in requestUpdateUser) return;
+
+    handleUpdateUser(requestUpdateUser);
+  };
 
   return (
     <section className="fixed top-0 left-0 w-full h-full z-500 bg-white grid place-items-center overflow-y-auto">
@@ -46,20 +64,23 @@ export default function ConfigurationBackgroundScreen() {
               <li
                 key={"effect_" + effect + "_" + index}
                 className="flex justify-between border border-neutral-300 p-4 rounded cursor-pointer"
+                onClick={() => {
+                  setBackgroundEffect(effect.name);
+                }}
               >
                 <p className="text-[#0e141b] text-sm font-medium leading-normal">
                   {effect.label}
                 </p>
                 <input
                   type="radio"
-                  className="h-5 w-5 border-2 border-[#d0dbe7] bg-transparent text-transparent checked:border-[#1980e6] focus:outline-none focus:ring-0 focus:ring-offset-0 checked:focus:border-[#1980e6]"
+                  className="cursor-pointer h-5 w-5 border-2 border-[#d0dbe7] bg-transparent text-transparent checked:border-[#1980e6] focus:outline-none focus:ring-0 focus:ring-offset-0 checked:focus:border-[#1980e6]"
                   name={effect.name}
+                  checked={backgroundEffect === effect.name}
                 />
               </li>
             );
           })}
         </ul>
-
         <ul
           className="w-full grid gap-5"
           style={{
@@ -94,6 +115,14 @@ export default function ConfigurationBackgroundScreen() {
             style={{ background: backgroundColor }}
           />
         </div>
+        <footer>
+          <button
+            onClick={handleUpdateBackground}
+            className={`${purpleGradientButton} py-2 p-4 cursor-pointer`}
+          >
+            Save
+          </button>
+        </footer>
       </article>
     </section>
   );

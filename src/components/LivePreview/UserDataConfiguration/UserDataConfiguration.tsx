@@ -14,12 +14,12 @@ const UserDataConfiguration = () => {
   if (!user.id) handleFetchUserData();
 
   return (
-    <div className="w-full flex flex-col items-center justify-center gap-4">
+    <div className="w-full flex flex-col items-center justify-center gap-4 relative z-100">
       {user.profilePicture ? (
         <img
           src={user.profilePicture}
           alt="profile-picture"
-          className="w-38 h-38 rounded-full object-cover"
+          className="w-45 rounded-full aspect-square rounded object-cover"
         />
       ) : (
         <SkeletonLoader className="w-38 h-38 rounded-full " />
