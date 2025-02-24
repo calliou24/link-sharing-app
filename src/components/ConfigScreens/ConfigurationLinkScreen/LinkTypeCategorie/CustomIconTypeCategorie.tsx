@@ -49,7 +49,7 @@ const CustomIconTypeCategorie = ({ linkType }: CategoriePropsType) => {
 
   return (
     <div
-      className={`${bgGradientPurple} w-full h-full flex items-center justify-center relative`}
+      className={`${bgGradientPurple} w-full h-full flex items-center justify-center relative rounded-lg`}
       // onClick={() => onSelectIcon(linkType)}
     >
       <input

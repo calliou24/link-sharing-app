@@ -70,7 +70,9 @@ const FloatingMenu = () => {
         <li className="flex items-center gap-2">
           <ImageIcon
             className={iconClassName}
-            // onClick={handleShowConfigurationUserScreen}
+            onClick={() =>
+              handleShowScreen(ScreenStateEnum.BACKGROUND_SCREEN_KEY)
+            }
           />
         </li>
         <li>
