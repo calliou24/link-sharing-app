@@ -1,56 +1,94 @@
+import { useState } from "react";
+
 //zustand
+import { useUserStore } from "../../../store/useUserStore";
 import { useScreensStateStore } from "../../../store/useScreensStateStore";
 
 //components
+import { motion } from "framer-motion";
 import GoBackButton from "../ConfigurationLinkScreen/Steps/GoBackButton";
+import BackgroundColors from "./BackgroundColors";
+import BackgroundImages from "./BackgroundImages";
+import BackgroundEffects from "./BackgroundEffects";
 
 //images
-import bgImage1 from "../../../assets/background-images/bg-image-1.png";
-import bgImage2 from "../../../assets/background-images/bg-image-2.png";
-import bgImage3 from "../../../assets/background-images/bg-image-3.png";
-import bgImage4 from "../../../assets/background-images/bg-image-4.png";
-import bgImage5 from "../../../assets/background-images/bg-image-5.png";
-import UploadFileIcon from "../../../assets/component-icons/UploadFileIcon";
 
 //styles
 import { purpleGradientButton } from "../../../constants/styles";
-import SectionTitle from "../../SectionTitle/SectionTitle";
-import RGBAColorPicker from "../../GenericComponents/RGBAColorPicker";
-import { useState } from "react";
-import { api_updateUser } from "../../../api/api_users";
-import { useUserStore } from "../../../store/useUserStore";
 
-const backgroundImages = [bgImage1, bgImage2, bgImage3, bgImage4, bgImage5];
-const backgroundEffects = [
-  {
-    label: "None",
-    name: "none",
-  },
-  {
-    label: "Blur",
-    name: "blur",
-  },
-];
+//api
+import { api_updateUser } from "../../../api/api_users";
+
+//utils
+import { blobToBase64 } from "../../../utils/file";
+
+//constants
+import { NONE_KEY } from "../../../constants/images";
+
+const IMAGE_TAB_KEY = "Image";
+const COLOR_TAB_KEY = "Color";
+const backgroundTabs = [IMAGE_TAB_KEY, COLOR_TAB_KEY];
 
 export default function ConfigurationBackgroundScreen() {
   const { handleCloseScreen } = useScreensStateStore();
   const { handleUpdateUser, user } = useUserStore();
 
-  const [backgroundImage, setBackgroundImage] = useState<string>("");
-  const [backgroundColor, setBackgroundColor] = useState<string>("");
-  const [backgroundEffect, setBackgroundEffect] = useState<string>("");
+  const [currentTab, setCurrentTab] = useState<string>(
+    user.backgroundColor != NONE_KEY ? COLOR_TAB_KEY : IMAGE_TAB_KEY
+  );
+
+  const [backgroundImage, setBackgroundImage] = useState<string>(
+    user.backgroundImage
+  );
+  const [backgroundColor, setBackgroundColor] = useState<string>(
+    user.backgroundColor
+  );
+  const [backgroundEffect, setBackgroundEffect] = useState<string>(
+    user.backgroundEffect
+  );
+
+  const handleUploadBackgroundFile = async (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+
+    if (!(file instanceof Blob)) return;
+
+    const b64File = await blobToBase64(file);
+
+    if (!b64File) return;
+
+    setBackgroundImage(b64File);
+  };
 
   const handleUpdateBackground = async () => {
+    let requestBody: {
+      backgroundImage?: string;
+      backgroundColor?: string;
+      backgroundEffect?: string;
+    } = {};
+
+    if (currentTab === COLOR_TAB_KEY && backgroundColor) {
+      requestBody.backgroundColor = backgroundColor;
+      requestBody.backgroundImage = NONE_KEY;
+    }
+
+    if (currentTab === IMAGE_TAB_KEY && backgroundEffect) {
+      requestBody.backgroundImage = backgroundImage;
+      requestBody.backgroundColor = NONE_KEY;
+    }
+
+    if (backgroundEffect) requestBody.backgroundEffect = backgroundEffect;
+
     const requestUpdateUser = await api_updateUser({
       id: user?.id,
-      backgroundColor,
-      backgroundEffect,
-      backgroundImage,
+      ...requestBody,
     });
 
     if ("success" in requestUpdateUser) return;
 
     handleUpdateUser(requestUpdateUser);
+    handleCloseScreen();
   };
 
   return (
@@ -58,63 +96,40 @@ export default function ConfigurationBackgroundScreen() {
       <GoBackButton handleGoBack={handleCloseScreen} />
       <article className="flex flex-col items-center justify-center gap-10 w-10/12 max-w-2xl mt-10 pb-10">
         <h1 className="font-bold text-3xl">Customize Background</h1>
-        <ul className="grid grid-cols-2 gap-5 w-full">
-          {backgroundEffects.map((effect, index) => {
+        <BackgroundEffects
+          backgroundEffect={backgroundEffect}
+          handleSelectEffect={(effect) => setBackgroundEffect(effect)}
+        />
+        <ul className="grid grid-cols-2 w-full">
+          {backgroundTabs.map((tab) => {
             return (
-              <li
-                key={"effect_" + effect + "_" + index}
-                className="flex justify-between border border-neutral-300 p-4 rounded cursor-pointer"
-                onClick={() => {
-                  setBackgroundEffect(effect.name);
-                }}
+              <motion.li
+                key={tab}
+                className={`rounded-tl rounded-tr transition-all hover:bg-neutral-50 border-b-2 border-neutral-200 ${
+                  currentTab === tab ? "border-purple-500" : ""
+                } cursor-pointer text-center py-2 font-semibold `}
+                onClick={() => setCurrentTab(tab)}
               >
-                <p className="text-[#0e141b] text-sm font-medium leading-normal">
-                  {effect.label}
-                </p>
-                <input
-                  type="radio"
-                  className="cursor-pointer h-5 w-5 border-2 border-[#d0dbe7] bg-transparent text-transparent checked:border-[#1980e6] focus:outline-none focus:ring-0 focus:ring-offset-0 checked:focus:border-[#1980e6]"
-                  name={effect.name}
-                  checked={backgroundEffect === effect.name}
-                />
-              </li>
+                {tab}
+              </motion.li>
             );
           })}
         </ul>
-        <ul
-          className="w-full grid gap-5"
-          style={{
-            gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
-          }}
-        >
-          <li
-            className={`${purpleGradientButton} aspect-3/2 w-full shadow cursor-pointer  flex flex-col items-center justify-center gap-2`}
-          >
-            <UploadFileIcon className="w-10 h-10" />
-            <p className="font-semibold">Upload an Image</p>
-          </li>
-          {backgroundImages.map((image, index) => {
-            return (
-              <li
-                key={index}
-                className="aspect-3/2 w-full shadow cursor-pointer"
-              >
-                <img src={image} className="rounded cover w-full h-full" />
-              </li>
-            );
-          })}
-        </ul>
-        <SectionTitle sectionTitle="or" />
-        <div className="grid grid-cols-2 w-full gap-5">
-          <RGBAColorPicker
-            color={backgroundColor}
-            onChange={(color) => setBackgroundColor(color)}
+        {currentTab === IMAGE_TAB_KEY && (
+          <BackgroundImages
+            handleUploadBackgroundFile={handleUploadBackgroundFile}
+            backgroundImage={backgroundImage}
+            handleSelectImagePreset={(tag) => setBackgroundImage(tag)}
           />
-          <div
-            className="rounded h-full w-full border border-neutral-300"
-            style={{ background: backgroundColor }}
+        )}
+        {currentTab === COLOR_TAB_KEY && (
+          <BackgroundColors
+            backgroundColor={backgroundColor}
+            onChange={(color) => {
+              setBackgroundColor(color);
+            }}
           />
-        </div>
+        )}
         <footer>
           <button
             onClick={handleUpdateBackground}
