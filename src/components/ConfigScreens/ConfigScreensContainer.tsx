@@ -10,6 +10,7 @@ import { useScreensStateStore } from "../../store/useScreensStateStore";
 //types
 import { ScreenStateEnum } from "../../types/screens";
 import ConfigurationBackgroundScreen from "./ConfigurationBackgroundScreen/ConfigurationBackgroundScreen";
+import ConfigurationLinkStyleScreen from "./ConfigurationLinkStyleScreen/ConfigurationLinkStyleScreen";
 
 export default function ConfigScreensContainer() {
   const { linkToEdit } = useLinksStore();
@@ -24,6 +25,10 @@ export default function ConfigScreensContainer() {
           </ConfigurationLinkScreenContextProvider>
         )}
 
+      {showScreenConfig &&
+        currentShownScreen === ScreenStateEnum.LINK_STYLE_SCREEN_KEY && (
+          <ConfigurationLinkStyleScreen />
+        )}
       {showScreenConfig &&
         currentShownScreen === ScreenStateEnum.USER_SCREEN_KEY && (
           <ConfigurationUserScreen />

@@ -17,6 +17,7 @@ import { useScreensStateStore } from "../../store/useScreensStateStore";
 
 //types
 import { ScreenStateEnum } from "../../types/screens";
+import LinkIcon from "../../assets/component-icons/LinkIcon";
 
 const VerticalDivider = () => {
   return (
@@ -43,15 +44,15 @@ const FloatingMenu = () => {
       //initial position at center bottom of screen
       style={{
         bottom: "10%",
-        left: "calc(50% - 115px)",
-        width: 230,
+        left: "calc(50% - 130px)",
+        width: 260,
         boxShadow: floatingMenuShadow,
       }}
       //   dragConstraints={containerRef}
       dragMomentum={false}
     >
       <ul className="flex items-center gap-4">
-        <li className="relative flex items-center gap-2">
+        <li className="relative flex items-center gap-1">
           <button
             onClick={() => handleShowScreen(ScreenStateEnum.LINK_SCREEN_KEY)}
             className={`relative ${purpleGradientButton} cursor-pointer w-8 h-8 text-white grid place-items-center relative rounded-full z-10`}
@@ -65,6 +66,14 @@ const FloatingMenu = () => {
           <ProfileCircle
             className={iconClassName}
             onClick={() => handleShowScreen(ScreenStateEnum.USER_SCREEN_KEY)}
+          />
+        </li>
+        <li className="flex items-center gap-2">
+          <LinkIcon
+            className={iconClassName}
+            onClick={() =>
+              handleShowScreen(ScreenStateEnum.LINK_STYLE_SCREEN_KEY)
+            }
           />
         </li>
         <li className="flex items-center gap-2">
