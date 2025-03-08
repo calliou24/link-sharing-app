@@ -42,17 +42,6 @@ const ProfileDetailsEditor = () => {
       />
 
       <InputWithLabel
-        inputProps={{
-          value: updatedUserData.email,
-
-          spellCheck: false,
-          name: "email",
-          onChange: handleChangeUserData,
-        }}
-        label={"Email"}
-      />
-
-      <InputWithLabel
         textAreaProps={{
           value: updatedUserData.bio,
           spellCheck: false,

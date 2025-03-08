@@ -14,6 +14,8 @@ import { ConfigurationLinkScreenContext } from "../../../context/ConfigurationLi
 import { StepsEnum } from "../../../types/configuration-link";
 import LinkConfigurationPreview from "./Steps/LinkConfigurationPreview";
 import Modal from "../../GenericComponents/Modal";
+import CloseIcon from "../../../assets/component-icons/CloseIcon";
+import { useScreensStateStore } from "../../../store/useScreensStateStore";
 
 const TransitonWrapper = ({
   keyValue,
@@ -21,14 +23,25 @@ const TransitonWrapper = ({
 }: {
   keyValue: StepsEnum;
   children: React.ReactNode;
-}) => (
-  <div
-    key={keyValue}
-    className="w-10/12 z-20 max-w-xl flex flex-col gap-4 items-center bg-white shadow-2xl rounded-xl p-5 relative"
-  >
-    {children}
-  </div>
-);
+}) => {
+  const { handleCloseScreen } = useScreensStateStore();
+  const { step, handleGoBack } = useContext(ConfigurationLinkScreenContext);
+  return (
+    <div
+      key={keyValue}
+      className="w-10/12 z-20 max-w-xl flex flex-col gap-4 items-center bg-white shadow-2xl rounded-xl p-5 relative"
+    >
+      <CloseIcon
+        onClick={handleCloseScreen}
+        className="w-5 h-5 absolute top-3 right-3 cursor-pointer text-neutral-500"
+      />
+      {step !== StepsEnum.SETUP_LINK_SCREEN && (
+        <GoBackButton handleGoBack={handleGoBack} />
+      )}
+      {children}
+    </div>
+  );
+};
 
 const ScreenByStep = () => {
   const { step } = useContext(ConfigurationLinkScreenContext);

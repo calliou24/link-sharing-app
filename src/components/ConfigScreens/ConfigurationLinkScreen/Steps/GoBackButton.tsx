@@ -7,9 +7,9 @@ import { motion } from "framer-motion";
 const GoBackButton = ({ handleGoBack }: { handleGoBack: () => void }) => {
   return (
     <motion.button
-      whileHover={{ width: "90px" }}
+      whileHover={{ width: "70px" }}
       transition={{ duration: 0.1 }}
-      className={`fixed ${purpleGradientButton} h-15 w-15 cursor-poiner rounded-br-3xl  cursor-pointer flex items-center justify-center top-0 left-0 z-1`}
+      className={`absolute ${purpleGradientButton} h-15 w-15 cursor-poiner rounded-br-3xl  cursor-pointer flex items-center justify-center top-0 left-0 z-1`}
       onClick={handleGoBack}
     >
       <svg

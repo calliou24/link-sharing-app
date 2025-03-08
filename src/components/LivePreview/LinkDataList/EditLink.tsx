@@ -27,10 +27,10 @@ const EditLink = ({ link }: EditLinkPropsType) => {
 
   return (
     <div
-      className="flex items-center justify-center text-purple-700"
+      className="flex items-center justify-center"
       onClick={() => handleEditLink(link)}
     >
-      <PencilIcon className="w-5 h-5 cursor-pointer " />
+      <PencilIcon className="w-5 h-5 cursor-pointer text-purple-700 " />
     </div>
   );
 };

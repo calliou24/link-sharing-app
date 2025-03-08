@@ -57,8 +57,8 @@ const LinkConfigurationPreview = () => {
   };
 
   return (
-    <section className="flex flex-col items-center justify-center gap-10 w-full ">
-      <article className="flex flex-col gap-4 w-full relative">
+    <section className="flex flex-col items-center justify-center gap-10 w-full mt-15 ">
+      <article className="flex flex-col items-center gap-4 w-full relative max-w-96">
         <RGBAColorPicker
           color={linkConfiguration.backgroundColor}
           onChange={(color) => {
@@ -72,12 +72,14 @@ const LinkConfigurationPreview = () => {
         />
         <PreviewedLinkConfiguration link={linkConfiguration} />
       </article>
-      <button
-        onClick={handleUpdateOrCreateLink}
-        className={`${purpleGradientButton} font-semibold w-40 h-10 cursor-pointer`}
-      >
-        Finish
-      </button>
+      <footer className="flex items-center gap-4 w-full">
+        <button
+          onClick={handleUpdateOrCreateLink}
+          className={`${purpleGradientButton} font-semibold w-full h-10 cursor-pointer rounded-full`}
+        >
+          Finish
+        </button>
+      </footer>
     </section>
   );
 };

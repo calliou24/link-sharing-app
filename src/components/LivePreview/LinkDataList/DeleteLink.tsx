@@ -1,8 +1,16 @@
-import TrashIcon from "../../../assets/component-icons/TrashIcon";
 import { useState } from "react";
+
+//icons
+import TrashIcon from "../../../assets/component-icons/TrashIcon";
+
+//styles
 import { purpleGradientButton } from "../../../constants/styles";
+
+//zustand
 import { useLinksStore } from "../../../store/useLinksStore";
 import { useUserStore } from "../../../store/useUserStore";
+
+//api
 import { api_deleteUserLink } from "../../../api/api_links";
 
 type DeleteLinkPropsType = {
@@ -32,10 +40,10 @@ const DeleteLink = ({ linkId }: DeleteLinkPropsType) => {
         className="w-5 h-5 cursor-pointer "
       />
       {showConfirmation && (
-        <div className="bg-white shadow-sm p-5 flex items-center justify-center gap-4 absolute top-[-5.5em] left-[-13rem] z-10">
+        <div className="bg-white shadow-sm p-5 flex items-center justify-center gap-2 rounded absolute top-[-5.5em] left-[-13rem] z-10">
           <button
             onClick={() => setShowConfirmation(false)}
-            className="bg-white border border-neutral-300 w-20 h-10 rounded cursor-pointer"
+            className="bg-white border border-neutral-300 px-5 min-w-20 h-10 rounded cursor-pointer flex items-center gap-1 "
           >
             Cancel
           </button>
@@ -43,7 +51,7 @@ const DeleteLink = ({ linkId }: DeleteLinkPropsType) => {
             onClick={() => {
               handleDeleteUserLink(linkId);
             }}
-            className={`${purpleGradientButton} w-20 h-10 cursor-pointer`}
+            className={`${purpleGradientButton} w-20 h-10 cursor-pointer `}
           >
             Confirm
           </button>
