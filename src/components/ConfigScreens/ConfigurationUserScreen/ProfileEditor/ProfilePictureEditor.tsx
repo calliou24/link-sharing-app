@@ -14,6 +14,7 @@ import { blobToBase64 } from "../../../../utils/file";
 
 //api
 import { api_updateUser } from "../../../../api/api_users";
+import PFPPlaceholder from "../../../../assets/component-icons/PFPPlaceholder";
 
 const ProfilePictureEditor = () => {
   const { user, handleUpdateUser } = useUserStore();
@@ -46,11 +47,17 @@ const ProfilePictureEditor = () => {
 
   return (
     <div className="relative w-38 h-38 flex items-center justify-center">
-      <img
-        src={currentUserProfilePicture}
-        alt="profile-picture"
-        className="w-full h-full rounded-full object-cover"
-      />
+      {currentUserProfilePicture ? (
+        <img
+          src={currentUserProfilePicture}
+          alt="profile-picture"
+          className="w-full h-full rounded-full object-cover text-center flex items-center justify-center"
+        />
+      ) : (
+        <div className="w-full h-full rounded-full object-cover text-center flex items-center justify-center overflow-hidden bg-neutral-50">
+          <PFPPlaceholder className="mt-6 w-full h-full text-neutral-300" />
+        </div>
+      )}
       <motion.div
         initial={{ opacity: 0 }}
         transition={{ duration: 0.1 }}

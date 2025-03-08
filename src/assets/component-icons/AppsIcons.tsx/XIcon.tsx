@@ -1,4 +1,4 @@
-const XIcopn = (JSXElementProps: JSX.IntrinsicElements["svg"]) => {
+const XIcon = (JSXElementProps: JSX.IntrinsicElements["svg"]) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -20,4 +20,4 @@ const XIcopn = (JSXElementProps: JSX.IntrinsicElements["svg"]) => {
   );
 };
 
-export default XIcopn;
+export default XIcon;
