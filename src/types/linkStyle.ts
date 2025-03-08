@@ -1,7 +1,7 @@
 export type LinkStyle = {
   linkEffect: string;
   linkRoundness: string;
-  linkSahdow: string;
+  linkShadow: string;
   linkTextAlign: string;
   linkIconAlign: string;
 };

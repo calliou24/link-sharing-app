@@ -8,7 +8,10 @@ import { StepsEnum } from "../../../../types/configuration-link";
 import RenderIconByType from "../../../RenderIconByType/RenderIconByType";
 
 //constants
-import { titleByCategorie } from "../../../../constants/categories";
+import {
+  CUSTOM_CATEGORIE_KEY,
+  titleByCategorie,
+} from "../../../../constants/categories";
 
 //context
 import { ConfigurationLinkScreenContext } from "../../../../context/ConfigurationLinkScreenContext/ConfigurationLinkScreenContext";
@@ -19,6 +22,8 @@ import CustomIconTypeCategorie from "./CustomIconTypeCategorie";
 //styles
 import { bgGradientPurple } from "../../../../constants/styles";
 import SectionTitle from "../../../SectionTitle/SectionTitle";
+import { NONE_KEY } from "../../../../constants/common";
+import CloseIcon from "../../../../assets/component-icons/CloseIcon";
 
 const socialIconWrapperClassName =
   "shadow-sm relative grid place-items-center cursor-pointer bg-neutral-100 rounded-lg w-full h-full";
@@ -45,6 +50,7 @@ const LinkTypeCategorie = ({ linkType }: CategoriePropsType) => {
     ]);
     handleChangeStep(StepsEnum.LINK_CONFIGURATION_PREVIEW);
   };
+
   return (
     <div
       className={socialIconWrapperClassName}
@@ -66,21 +72,39 @@ const LinkTypeCategorie = ({ linkType }: CategoriePropsType) => {
 type LinksCategoriesListPropsType = {
   categorie: LinkEnum[];
   categorieType?: string;
+  showCategorieTitle?: boolean;
 };
 
 const LinksCategoriesList = ({
   categorie,
   categorieType,
+  showCategorieTitle = true,
 }: LinksCategoriesListPropsType) => {
-  const { linkConfiguration } = useContext(ConfigurationLinkScreenContext);
+  const { linkConfiguration, handleUpdateLinkConfiguration, handleChangeStep } =
+    useContext(ConfigurationLinkScreenContext);
 
   const categorieTitle = !categorieType
     ? titleByCategorie.SOCIAL_CATEGORIE_KEY
     : titleByCategorie[categorieType];
 
+  const handleSelectNoIcon = () => {
+    handleUpdateLinkConfiguration([
+      {
+        property: "type",
+        value: LinkEnum.NONE,
+      },
+      {
+        property: "customIcon",
+        value: "",
+      },
+    ]);
+
+    handleChangeStep(StepsEnum.LINK_CONFIGURATION_PREVIEW);
+  };
+
   return (
     <div>
-      <SectionTitle sectionTitle={categorieTitle} />
+      {showCategorieTitle && <SectionTitle sectionTitle={categorieTitle} />}
       <ul
         className="mt-5 grid gap-10 gap-y-12"
         style={{
@@ -113,6 +137,32 @@ const LinksCategoriesList = ({
             </li>
           );
         })}
+        {categorieType === CUSTOM_CATEGORIE_KEY && (
+          <li
+            className={`
+                flex flex-col items-center justify-center gap-4 
+                aspect-square
+                transition-all
+                cursor-pointer
+                rounded-lg 
+                  ${
+                    linkConfiguration?.type === LinkEnum.NONE
+                      ? "p-1 " + bgGradientPurple
+                      : ""
+                  }
+                `}
+            onClick={handleSelectNoIcon}
+          >
+            <div
+              className={`${socialIconWrapperClassName} grid relative text-neutral-500`}
+            >
+              <CloseIcon className="w-6/12 h-6/12 " />
+              <p className="absolute  bottom-[-30px] text-neutral-700 text-md">
+                No Icon
+              </p>
+            </div>
+          </li>
+        )}
       </ul>
     </div>
   );

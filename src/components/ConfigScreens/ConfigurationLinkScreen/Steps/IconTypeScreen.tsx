@@ -24,6 +24,7 @@ const IconTypeScreen = () => {
         <LinksCategoriesList
           categorie={linksIdentifiedWithTag.custom}
           categorieType={CUSTOM_CATEGORIE_KEY}
+          showCategorieTitle={false}
         />
         <LinksCategoriesList
           categorie={linksIdentifiedWithTag.social}

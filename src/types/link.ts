@@ -23,6 +23,7 @@ export enum LinkEnum {
   APPLE_MUSIC = "APPLE_MUSIC",
   SOUNDCLOUD = "SOUNDCLOUD",
   OTHER = "OTHER",
+  NONE = "NONE",
 }
 
 export type LinkType = {
