@@ -13,13 +13,7 @@ import { ConfigurationLinkScreenContext } from "../../../context/ConfigurationLi
 //types
 import { StepsEnum } from "../../../types/configuration-link";
 import LinkConfigurationPreview from "./Steps/LinkConfigurationPreview";
-
-// Animations for step transitions
-const stepVariants = {
-  initial: { opacity: 0, x: 50 },
-  animate: { opacity: 1, x: 0, transition: { duration: 0.3 } },
-  exit: { opacity: 0, x: -50, transition: { duration: 0.3 } },
-};
+import Modal from "../../GenericComponents/Modal";
 
 const TransitonWrapper = ({
   keyValue,
@@ -28,15 +22,12 @@ const TransitonWrapper = ({
   keyValue: StepsEnum;
   children: React.ReactNode;
 }) => (
-  <motion.div
+  <div
     key={keyValue}
-    variants={stepVariants}
-    initial="initial"
-    animate="animate"
-    exit="exit"
+    className="w-10/12 z-20 max-w-xl flex flex-col gap-4 items-center bg-white shadow-2xl rounded-xl p-5 relative"
   >
     {children}
-  </motion.div>
+  </div>
 );
 
 const ScreenByStep = () => {
@@ -46,19 +37,19 @@ const ScreenByStep = () => {
     case StepsEnum.SETUP_LINK_SCREEN:
       return (
         <TransitonWrapper keyValue={step}>
-          <SetupLinkScreen />;
+          <SetupLinkScreen />
         </TransitonWrapper>
       );
     case StepsEnum.ICON_TYPE_SCREEN:
       return (
         <TransitonWrapper keyValue={step}>
-          <IconTypeScreen />;
+          <IconTypeScreen />
         </TransitonWrapper>
       );
     case StepsEnum.LINK_CONFIGURATION_PREVIEW:
       return (
         <TransitonWrapper keyValue={step}>
-          <LinkConfigurationPreview />;
+          <LinkConfigurationPreview />
         </TransitonWrapper>
       );
     default:
@@ -67,17 +58,12 @@ const ScreenByStep = () => {
 };
 
 const ConfigurationLinkScreen = () => {
-  const { handleGoBack } = useContext(ConfigurationLinkScreenContext);
-
-  return createPortal(
-    <div className="fixed w-screen h-screen bg-white top-0 left-0 overflow-auto z-500">
-      <GoBackButton handleGoBack={handleGoBack} />
-
+  return (
+    <Modal>
       <AnimatePresence mode="wait">
         <ScreenByStep />
       </AnimatePresence>
-    </div>,
-    document.body
+    </Modal>
   );
 };
 

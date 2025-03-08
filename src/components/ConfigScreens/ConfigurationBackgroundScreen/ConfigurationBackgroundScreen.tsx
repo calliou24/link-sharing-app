@@ -24,14 +24,18 @@ import { blobToBase64 } from "../../../utils/file";
 
 //constants
 import { NONE_KEY } from "../../../constants/images";
+import Modal from "../../GenericComponents/Modal";
+import CloseIcon from "../../../assets/component-icons/CloseIcon";
 
 const IMAGE_TAB_KEY = "Image";
 const COLOR_TAB_KEY = "Color";
-const backgroundTabs = [IMAGE_TAB_KEY, COLOR_TAB_KEY];
+const EFFECTS_TAB_KEY = "Effects";
+const backgroundTabs = [IMAGE_TAB_KEY, COLOR_TAB_KEY, EFFECTS_TAB_KEY];
 
 export default function ConfigurationBackgroundScreen() {
-  const { handleCloseScreen } = useScreensStateStore();
   const { handleUpdateUser, user } = useUserStore();
+
+  const { handleCloseScreen } = useScreensStateStore();
 
   const [currentTab, setCurrentTab] = useState<string>(
     user.backgroundColor != NONE_KEY ? COLOR_TAB_KEY : IMAGE_TAB_KEY
@@ -88,19 +92,16 @@ export default function ConfigurationBackgroundScreen() {
     if ("success" in requestUpdateUser) return;
 
     handleUpdateUser(requestUpdateUser);
-    handleCloseScreen();
   };
 
   return (
-    <section className="fixed top-0 left-0 w-full h-full z-500 bg-white grid place-items-center overflow-y-auto">
-      <GoBackButton handleGoBack={handleCloseScreen} />
-      <article className="flex flex-col items-center justify-center gap-10 w-10/12 max-w-2xl mt-10 pb-10">
-        <h1 className="font-bold text-3xl">Customize Background</h1>
-        <BackgroundEffects
-          backgroundEffect={backgroundEffect}
-          handleSelectEffect={(effect) => setBackgroundEffect(effect)}
+    <Modal>
+      <article className="w-10/12 z-20 max-w-md flex flex-col gap-4 items-center bg-white shadow-2xl rounded-xl p-5 relative">
+        <CloseIcon
+          onClick={handleCloseScreen}
+          className="w-5 h-5 absolute top-3 right-3 cursor-pointer text-neutral-500"
         />
-        <ul className="grid grid-cols-2 w-full">
+        <ul className="grid grid-cols-3 w-full mt-5">
           {backgroundTabs.map((tab) => {
             return (
               <motion.li
@@ -115,6 +116,12 @@ export default function ConfigurationBackgroundScreen() {
             );
           })}
         </ul>
+        {currentTab === EFFECTS_TAB_KEY && (
+          <BackgroundEffects
+            backgroundEffect={backgroundEffect}
+            handleSelectEffect={(effect) => setBackgroundEffect(effect)}
+          />
+        )}
         {currentTab === IMAGE_TAB_KEY && (
           <BackgroundImages
             handleUploadBackgroundFile={handleUploadBackgroundFile}
@@ -130,15 +137,15 @@ export default function ConfigurationBackgroundScreen() {
             }}
           />
         )}
-        <footer>
+        <footer className="w-full">
           <button
             onClick={handleUpdateBackground}
-            className={`${purpleGradientButton} py-2 p-4 cursor-pointer`}
+            className={`${purpleGradientButton} py-2 p-4 cursor-pointer w-full rounded-full`}
           >
             Save
           </button>
         </footer>
       </article>
-    </section>
+    </Modal>
   );
 }

@@ -57,8 +57,8 @@ const LinkConfigurationPreview = () => {
   };
 
   return (
-    <section className="flex flex-col items-center justify-center gap-10 h-screen w-screen ">
-      <article className="flex flex-col gap-4 w-10/12 max-w-96 relative">
+    <section className="flex flex-col items-center justify-center gap-10 w-full ">
+      <article className="flex flex-col gap-4 w-full relative">
         <RGBAColorPicker
           color={linkConfiguration.backgroundColor}
           onChange={(color) => {

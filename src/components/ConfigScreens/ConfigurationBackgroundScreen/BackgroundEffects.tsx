@@ -10,7 +10,7 @@ export default function BackgroundEffects({
   handleSelectEffect,
 }: BackgroundEffectsPropTypes) {
   return (
-    <ul className="grid grid-cols-2 gap-5 w-full">
+    <ul className="flex flex-col gap-5 w-full">
       {backgroundEffects.map((effect, index) => {
         return (
           <li

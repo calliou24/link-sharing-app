@@ -1,5 +1,6 @@
 //styles
 import { purpleGradientButton } from "../../../../constants/styles";
+import InputWithLabel from "../../../GenericComponents/InputWithLabel";
 
 //type
 
@@ -7,8 +8,6 @@ import { purpleGradientButton } from "../../../../constants/styles";
 
 //hooks
 import useHandleDetailsEditor from "./useHandleDetailsEditor";
-
-const inputStyles = "w-full outline-none rounded bg-neutral-50 p-2";
 
 const ProfileDetailsEditor = () => {
   const { updatedUserData, handleChangeUserData, handleUpdateUserUpdatedData } =
@@ -21,47 +20,53 @@ const ProfileDetailsEditor = () => {
       }}
       className="w-full flex items-center flex-col gap-4"
     >
-      <div className={`${inputStyles} grid gap-1`}>
-        <label className="text-neutral-400 text-xs">Name</label>
-        <input
-          className={`outline-none text-sm font-semibold`}
-          value={updatedUserData.name}
-          placeholder={""}
-          spellCheck={false}
-          name={"name"}
-          onChange={handleChangeUserData}
-        />
-      </div>
+      <InputWithLabel
+        inputProps={{
+          value: updatedUserData.name,
 
-      <div className={`${inputStyles} grid gap-1`}>
-        <label className="text-neutral-400 text-xs">Email</label>
-        <input
-          className={`outline-none text-sm font-semibold`}
-          value={updatedUserData.email}
-          placeholder={""}
-          spellCheck={false}
-          name={"email"}
-          onChange={handleChangeUserData}
-        />
-      </div>
+          spellCheck: false,
+          name: "name",
+          onChange: handleChangeUserData,
+        }}
+        label={"Name"}
+      />
+      <InputWithLabel
+        inputProps={{
+          value: updatedUserData.email,
 
-      <div className={`${inputStyles} grid gap-1`}>
-        <label className="text-neutral-400 text-xs">Bio</label>
+          spellCheck: false,
+          name: "email",
+          onChange: handleChangeUserData,
+        }}
+        label={"Email"}
+      />
 
-        <textarea
-          className={`outline-none text-sm font-semibold resize-none`}
-          value={updatedUserData.bio}
-          placeholder={""}
-          spellCheck={false}
-          name={"bio"}
-          onChange={handleChangeUserData}
-          rows={3}
-        />
-      </div>
+      <InputWithLabel
+        inputProps={{
+          value: updatedUserData.email,
 
-      <footer className="mt-5 w-full">
+          spellCheck: false,
+          name: "email",
+          onChange: handleChangeUserData,
+        }}
+        label={"Email"}
+      />
+
+      <InputWithLabel
+        textAreaProps={{
+          value: updatedUserData.bio,
+          spellCheck: false,
+          name: "bio",
+          onChange: handleChangeUserData,
+          rows: 4,
+        }}
+        label={"Bio"}
+        useTextArea={true}
+      />
+
+      <footer className="mt-2 w-full">
         <button
-          className={`${purpleGradientButton} cursor-pointer font-semibold px-5 w-full h-10`}
+          className={`${purpleGradientButton} cursor-pointer font-semibold px-5 w-full h-10 rounded-full`}
           onClick={handleUpdateUserUpdatedData}
         >
           Update Profile
