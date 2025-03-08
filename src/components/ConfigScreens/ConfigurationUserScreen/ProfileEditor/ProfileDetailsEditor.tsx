@@ -18,7 +18,7 @@ const ProfileDetailsEditor = () => {
       onSubmit={(e) => {
         e.preventDefault();
       }}
-      className="w-full flex items-center flex-col gap-4"
+      className="w-full flex items-center flex-col gap-4 mt-5"
     >
       <InputWithLabel
         inputProps={{

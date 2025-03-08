@@ -23,7 +23,7 @@ import { api_updateUser } from "../../../api/api_users";
 import { blobToBase64 } from "../../../utils/file";
 
 //constants
-import { NONE_KEY } from "../../../constants/images";
+import { NONE_KEY } from "../../../constants/common";
 import Modal from "../../GenericComponents/Modal";
 import CloseIcon from "../../../assets/component-icons/CloseIcon";
 

@@ -16,11 +16,13 @@ import { useLinksStore } from "../../../store/useLinksStore";
 
 //api
 import { api_updateUserLinksOrder } from "../../../api/api_links";
+import { userLinkStyleStore } from "../../../store/useLinkStyleStore,";
 
 //cookies
 
 const LinkDataList = () => {
   const { user } = useUserStore();
+  const { handleFetchUserLinkStyle } = userLinkStyleStore();
 
   const {
     configurationLinks,
@@ -29,6 +31,7 @@ const LinkDataList = () => {
   } = useLinksStore();
 
   handleFetchUserLinks();
+  handleFetchUserLinkStyle();
 
   const handleUpdateUserLinksOrder = useCallback(
     async (updatedLinklist: LinkType[]) => {

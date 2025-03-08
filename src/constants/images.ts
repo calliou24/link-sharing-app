@@ -4,7 +4,6 @@ import bgImage3 from "../assets/background-images/bg-image-3.png";
 import bgImage4 from "../assets/background-images/bg-image-4.png";
 import bgImage5 from "../assets/background-images/bg-image-5.png";
 
-export const NONE_KEY = "none";
 export const IMAGE_CITY_KEY = "city";
 export const IMAGE_FALLS_KEY = "fall";
 export const IMAGE_WINTER_KEY = "winter";

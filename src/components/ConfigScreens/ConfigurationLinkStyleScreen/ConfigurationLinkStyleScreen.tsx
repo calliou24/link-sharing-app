@@ -7,7 +7,9 @@ import SectionTitle from "../../SectionTitle/SectionTitle";
 import CloseIcon from "../../../assets/component-icons/CloseIcon";
 
 //zustand
+import { useUserStore } from "../../../store/useUserStore";
 import { useScreensStateStore } from "../../../store/useScreensStateStore";
+import { userLinkStyleStore } from "../../../store/useLinkStyleStore,";
 
 //styles
 import {
@@ -16,6 +18,7 @@ import {
 } from "../../../constants/styles";
 
 //constant
+import { NONE_KEY } from "../../../constants/common";
 import {
   iconAlignMenu,
   roundnessMenu,
@@ -23,17 +26,33 @@ import {
   textAlignMenu,
 } from "../../../constants/linkStyles";
 
+//api
+import { api_UpdateUserLinkStyle } from "../../../api/api_link_style";
+
 export default function ConfigurationLinkStyleScreen() {
   const { handleCloseScreen } = useScreensStateStore();
 
-  const [linkStyle, setLinkStyle] = useState({
-    linkRoundness: "",
-    linkShadow: "",
-    linkTextAlign: "",
-    linkIconAlign: "",
-  });
+  const { user } = useUserStore();
+  const { linkStyle: userLinkStyle, handleUpdateLinkStyle } =
+    userLinkStyleStore();
+
+  const [linkStyle, setLinkStyle] = useState(userLinkStyle);
 
   const { linkRoundness, linkShadow, linkTextAlign, linkIconAlign } = linkStyle;
+
+  const handleSaveLinkStyle = async () => {
+    const updatedLinkStyles = await api_UpdateUserLinkStyle({
+      userId: user.id,
+      linkStyleBody: {
+        linkRoundness,
+        linkShadow,
+        linkTextAlign,
+        linkIconAlign,
+      },
+    });
+
+    handleUpdateLinkStyle(updatedLinkStyles);
+  };
 
   return (
     <Modal>
@@ -43,6 +62,7 @@ export default function ConfigurationLinkStyleScreen() {
           className="w-5 h-5 absolute top-3 right-3 cursor-pointer text-neutral-500"
         />
 
+        <div className="mt-5" />
         <SectionTitle sectionTitle="Roundness" className="text-sm" />
         <ul className="grid grid-cols-3 gap-4">
           {roundnessMenu.map((roundness, index) => {
@@ -69,7 +89,7 @@ export default function ConfigurationLinkStyleScreen() {
           {shadowMenu.map((shadow) => {
             return (
               <li
-                className={`hover:scale-105 transition-all border border-neutral-200 cursor-pointer bg-white shadow h-10 w-30 ${shadow}  ${
+                className={`hover:scale-105 transition-all cursor-pointer bg-white shadow h-10 w-30 rounded ${shadow}  ${
                   shadow === linkShadow ? bgGradientPurple : ""
                 }`}
                 onClick={() =>
@@ -89,7 +109,7 @@ export default function ConfigurationLinkStyleScreen() {
           {textAlignMenu.map((align) => {
             return (
               <li
-                className={`hover:scale-105 transition-all border border-neutral-200 cursor-pointer bg-white shadow h-10 w-30 px-2 grid items-center gap-2 ${align} ${
+                className={`hover:scale-105 transition-all cursor-pointer bg-white shadow h-10 w-30 px-2 grid items-center gap-2 rounded ${align} ${
                   align === linkTextAlign
                     ? bgGradientPurple + " text-white "
                     : ""
@@ -112,7 +132,7 @@ export default function ConfigurationLinkStyleScreen() {
           {iconAlignMenu.map((align) => {
             return (
               <li
-                className={`hover:scale-105 transition-all border border-neutral-200 cursor-pointer bg-white shadow h-10 w-30 px-2 flex items-center gap-2 ${align} ${
+                className={`hover:scale-105 transition-all cursor-pointer bg-white shadow h-10 w-30 px-2 flex items-center gap-2 rounded ${align} ${
                   align === linkIconAlign
                     ? bgGradientPurple + " text-white "
                     : ""
@@ -124,7 +144,9 @@ export default function ConfigurationLinkStyleScreen() {
                   })
                 }
               >
-                <div className="w-6 h-6 bg-neutral-200 rounded" />
+                {align !== NONE_KEY && (
+                  <div className="w-6 h-6 bg-neutral-200 rounded" />
+                )}
               </li>
             );
           })}
@@ -132,6 +154,7 @@ export default function ConfigurationLinkStyleScreen() {
         <footer className="w-full mt-5">
           <button
             className={`${purpleGradientButton} w-full rounded-full h-10 cursor-pointer`}
+            onClick={handleSaveLinkStyle}
           >
             Save
           </button>
