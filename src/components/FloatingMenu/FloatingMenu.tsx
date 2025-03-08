@@ -39,7 +39,7 @@ const FloatingMenu = () => {
         cursor: "grab",
       }}
       whileTap={{ cursor: "grabbing" }}
-      className=" text-zinc-700  p-4 fixed h-11 shadow-sm bg-white rounded flex items-center justify-center z-200"
+      className=" text-zinc-700  p-4 fixed h-11 shadow-sm bg-white rounded-full flex items-center justify-center z-200"
       //initial position at center bottom of screen
       style={{
         bottom: "10%",
@@ -54,7 +54,7 @@ const FloatingMenu = () => {
         <li className="relative flex items-center gap-2">
           <button
             onClick={() => handleShowScreen(ScreenStateEnum.LINK_SCREEN_KEY)}
-            className={`relative ${purpleGradientButton} cursor-pointer w-8 h-8 text-white grid place-items-center relative z-10`}
+            className={`relative ${purpleGradientButton} cursor-pointer w-8 h-8 text-white grid place-items-center relative rounded-full z-10`}
           >
             <PlusIcon className="w-4 h-4" />
           </button>
