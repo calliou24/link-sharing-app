@@ -3,7 +3,6 @@
 //components
 // import GoBackButton from "../ConfigurationLinkScreen/Steps/GoBackButton";
 
-import ProfilePictureEditor from "./ProfileEditor/ProfilePictureEditor";
 import ProfileDetailsEditor from "./ProfileEditor/ProfileDetailsEditor";
 import Modal from "../../GenericComponents/Modal";
 import CloseIcon from "../../../assets/component-icons/CloseIcon";

@@ -46,7 +46,7 @@ const ProfilePictureEditor = () => {
   };
 
   return (
-    <div className="relative w-38 h-38 flex items-center justify-center">
+    <div className="relative w-45 h-45 flex items-center justify-center">
       {currentUserProfilePicture ? (
         <img
           src={currentUserProfilePicture}

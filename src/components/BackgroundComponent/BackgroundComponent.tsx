@@ -13,7 +13,7 @@ export default function BackgroundComponent() {
   );
 
   const backgroundClassName = `${
-    user.backgroundEffect === "blur" && "blur-xl"
+    user.backgroundEffect === "blur" && "blur-sm"
   } fixed top-0 left-0 w-full h-full scale-110`;
 
   if (backgroundPreset)

@@ -6,12 +6,13 @@ import { useScreensStateStore } from "../../../store/useScreensStateStore";
 
 //components
 import { motion } from "framer-motion";
-import GoBackButton from "../ConfigurationLinkScreen/Steps/GoBackButton";
 import BackgroundColors from "./BackgroundColors";
 import BackgroundImages from "./BackgroundImages";
 import BackgroundEffects from "./BackgroundEffects";
+import Modal from "../../GenericComponents/Modal";
 
-//images
+//icons
+import CloseIcon from "../../../assets/component-icons/CloseIcon";
 
 //styles
 import { purpleGradientButton } from "../../../constants/styles";
@@ -24,8 +25,6 @@ import { blobToBase64 } from "../../../utils/file";
 
 //constants
 import { NONE_KEY } from "../../../constants/common";
-import Modal from "../../GenericComponents/Modal";
-import CloseIcon from "../../../assets/component-icons/CloseIcon";
 
 const IMAGE_TAB_KEY = "Image";
 const COLOR_TAB_KEY = "Color";
