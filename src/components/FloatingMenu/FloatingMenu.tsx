@@ -85,7 +85,12 @@ const FloatingMenu = () => {
           />
         </li>
         <li>
-          <button className="flex items-center gap-1 hover:underline text-purple-500 cursor-pointer">
+          <button
+            onClick={() =>
+              handleShowScreen(ScreenStateEnum.LINK_PREVIEW_SCREEN_KEY)
+            }
+            className="flex items-center gap-1 hover:underline hover:text-purple-800 text-purple-500 cursor-pointer"
+          >
             <ShareIcon className={iconClassName} />
             Preview
           </button>

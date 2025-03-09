@@ -18,7 +18,7 @@ export default function InputWithLabel({
   return (
     <div
       {...containerProps}
-      className={`${inputStyles}  grid gap-1 ${containerProps?.className}`}
+      className={` ${inputStyles}  grid gap-1 ${containerProps?.className} `}
     >
       <label className="text-neutral-400 text-xs">{label}</label>
       {useTextArea ? (

@@ -128,3 +128,26 @@ export async function api_updateUserBackgroundStyles({
 
   return await responseUser.json();
 }
+
+export async function api_publishUser({
+  userId,
+  userName,
+}: {
+  userId: number;
+  userName: string;
+}): Promise<UserType | GenericResponse> {
+  const url =
+    BACKEND_URL + PROTECTED_ROUTE + "/user/" + userId + "/publish/" + userName;
+
+  const params: RequestInit = {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    credentials: "include",
+  };
+
+  const responseUser = await config_middleware({ url, params });
+
+  return await responseUser.json();
+}
