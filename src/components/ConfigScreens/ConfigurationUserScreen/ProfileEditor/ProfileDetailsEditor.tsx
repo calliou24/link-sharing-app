@@ -21,6 +21,9 @@ const ProfileDetailsEditor = () => {
       className="w-full flex items-center flex-col gap-4 mt-5"
     >
       <InputWithLabel
+        containerProps={{
+          className: "w-full",
+        }}
         inputProps={{
           value: updatedUserData.name,
 
@@ -31,6 +34,9 @@ const ProfileDetailsEditor = () => {
         label={"Name"}
       />
       <InputWithLabel
+        containerProps={{
+          className: "w-full",
+        }}
         inputProps={{
           value: updatedUserData.email,
 
@@ -42,6 +48,9 @@ const ProfileDetailsEditor = () => {
       />
 
       <InputWithLabel
+        containerProps={{
+          className: "w-full",
+        }}
         textAreaProps={{
           value: updatedUserData.bio,
           spellCheck: false,

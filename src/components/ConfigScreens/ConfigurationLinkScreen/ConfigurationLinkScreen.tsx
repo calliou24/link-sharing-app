@@ -35,9 +35,9 @@ const TransitonWrapper = ({
         onClick={handleCloseScreen}
         className="w-5 h-5 absolute top-3 right-3 cursor-pointer text-neutral-500"
       />
-      {step !== StepsEnum.SETUP_LINK_SCREEN && (
+      {/* {step !== StepsEnum.SETUP_LINK_SCREEN && (
         <GoBackButton handleGoBack={handleGoBack} />
-      )}
+      )} */}
       {children}
     </div>
   );

@@ -34,6 +34,8 @@ export type LinkType = {
   url: string;
   type: LinkEnum;
   backgroundColor: string;
+  textColor: string;
+  borderColor: string;
   customIcon: string | null;
 };
 

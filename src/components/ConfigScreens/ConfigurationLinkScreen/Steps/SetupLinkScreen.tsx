@@ -22,6 +22,9 @@ const SetupLinkScreen = () => {
         onSubmit={(e) => e.preventDefault()}
       >
         <InputWithLabel
+          containerProps={{
+            className: "w-full",
+          }}
           inputProps={{
             value: linkConfiguration.title,
             spellCheck: false,
@@ -38,6 +41,9 @@ const SetupLinkScreen = () => {
           label={"Link Title"}
         />
         <InputWithLabel
+          containerProps={{
+            className: "w-full",
+          }}
           inputProps={{
             value: linkConfiguration.url,
             spellCheck: false,

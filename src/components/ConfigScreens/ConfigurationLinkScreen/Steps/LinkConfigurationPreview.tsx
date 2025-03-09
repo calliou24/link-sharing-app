@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { useContext, useState } from "react";
 
 //styles
 import { purpleGradientButton } from "../../../../constants/styles";
@@ -7,7 +7,7 @@ import { purpleGradientButton } from "../../../../constants/styles";
 import { ConfigurationLinkScreenContext } from "../../../../context/ConfigurationLinkScreenContext/ConfigurationLinkScreenContext";
 
 //components
-import RGBAColorPicker from "../../../GenericComponents/RGBAColorPicker";
+import InputWithLabel from "../../../GenericComponents/InputWithLabel";
 import PreviewedLinkConfiguration from "../../../LivePreview/LinkDataList/PreviewedLinkConfiguration";
 
 //zustand
@@ -20,6 +20,29 @@ import {
   api_updateUserLink,
 } from "../../../../api/api_links";
 
+import ColorInput from "../../../GenericComponents/ColorInput";
+import { LinkType } from "../../../../types/link";
+
+type ColorInputsType = {
+  label: string;
+  name: keyof LinkType;
+};
+
+const colorInputs: ColorInputsType[] = [
+  {
+    label: "Background Color",
+    name: "backgroundColor",
+  },
+  {
+    label: "Text Color",
+    name: "textColor",
+  },
+  {
+    label: "Border Color",
+    name: "borderColor",
+  },
+];
+
 const LinkConfigurationPreview = () => {
   const {
     linkConfiguration,
@@ -30,6 +53,8 @@ const LinkConfigurationPreview = () => {
   const { user } = useUserStore();
   const { handleAddLink, linkToEdit, handleUpdateAllLinkData } =
     useLinksStore();
+
+  const [openedPicker, setOpenedPicker] = useState("");
 
   const handleUpdateOrCreateLink = async () => {
     if (linkToEdit && linkToEdit?.id !== 0) {
@@ -59,17 +84,26 @@ const LinkConfigurationPreview = () => {
   return (
     <section className="flex flex-col items-center justify-center gap-10 w-full mt-15 ">
       <article className="flex flex-col items-center gap-4 w-full relative max-w-96">
-        <RGBAColorPicker
-          color={linkConfiguration.backgroundColor}
-          onChange={(color) => {
-            handleUpdateLinkConfiguration([
-              {
-                property: "backgroundColor",
-                value: color,
-              },
-            ]);
-          }}
-        />
+        <ul className="w-full grid gap-3">
+          {colorInputs.map((input) => {
+            return (
+              <li className="w-full">
+                <ColorInput
+                  label={input.label}
+                  openPicker={input.name === openedPicker}
+                  handleOpenPicker={() => setOpenedPicker(input.name)}
+                  handleClosePicker={() => setOpenedPicker("")}
+                  onChange={(color) =>
+                    handleUpdateLinkConfiguration([
+                      { property: input.name, value: color },
+                    ])
+                  }
+                  value={linkConfiguration[input.name] as string}
+                />
+              </li>
+            );
+          })}
+        </ul>
         <PreviewedLinkConfiguration link={linkConfiguration} />
       </article>
       <footer className="flex items-center gap-4 w-full">

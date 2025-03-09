@@ -23,6 +23,7 @@ export async function api_UpdateUserLinkStyle({
   linkStyleBody: {
     linkEffect?: string;
     linkRoundness?: string;
+    linkBorder?: string;
     linkShadow?: string;
     linkTextAlign?: string;
     linkIconAlign?: string;
@@ -38,6 +39,10 @@ export async function api_UpdateUserLinkStyle({
   if (linkStyleBody.linkRoundness) {
     body.linkRoundness = linkStyleBody.linkRoundness;
   }
+  if (linkStyleBody.linkBorder) {
+    body.linkBorder = linkStyleBody.linkBorder;
+  }
+
   if (linkStyleBody.linkShadow) {
     body.linkShadow = linkStyleBody.linkShadow;
   }

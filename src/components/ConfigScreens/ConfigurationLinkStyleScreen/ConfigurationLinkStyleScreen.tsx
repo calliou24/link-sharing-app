@@ -20,6 +20,7 @@ import {
 //constant
 import { NONE_KEY } from "../../../constants/common";
 import {
+  borderMenu,
   iconAlignMenu,
   roundnessMenu,
   shadowMenu,
@@ -38,13 +39,20 @@ export default function ConfigurationLinkStyleScreen() {
 
   const [linkStyle, setLinkStyle] = useState(userLinkStyle);
 
-  const { linkRoundness, linkShadow, linkTextAlign, linkIconAlign } = linkStyle;
+  const {
+    linkRoundness,
+    linkShadow,
+    linkTextAlign,
+    linkIconAlign,
+    linkBorder,
+  } = linkStyle;
 
   const handleSaveLinkStyle = async () => {
     const updatedLinkStyles = await api_UpdateUserLinkStyle({
       userId: user.id,
       linkStyleBody: {
         linkRoundness,
+        linkBorder,
         linkShadow,
         linkTextAlign,
         linkIconAlign,
@@ -83,6 +91,25 @@ export default function ConfigurationLinkStyleScreen() {
           })}
         </ul>
 
+        <SectionTitle sectionTitle="Border" className="text-sm" />
+        <ul className="grid grid-cols-3 gap-4">
+          {borderMenu.map((border, index) => {
+            return (
+              <li
+                className={`hover:scale-105 transition-all cursor-pointer bg-neutral-100 h-10 w-30  rounded ${border} ${
+                  border === linkBorder ? bgGradientPurple : ""
+                } `}
+                key={index}
+                onClick={() =>
+                  setLinkStyle({
+                    ...linkStyle,
+                    linkBorder: border,
+                  })
+                }
+              />
+            );
+          })}
+        </ul>
         <SectionTitle sectionTitle="Shadow" className="text-sm" />
 
         <ul className="grid grid-cols-3 gap-4">

@@ -22,12 +22,11 @@ import {
 import { useLinksStore } from "../../store/useLinksStore";
 import { useScreensStateStore } from "../../store/useScreensStateStore";
 
-const defaultLinkConfiguration: LinkType = handleGenerateDefaultLink();
-
 export const ConfigurationLinkScreenContext =
   createContext<ConfigurationLinkScreenContextType>(
     {} as ConfigurationLinkScreenContextType
   );
+const defaultLinkConfiguration: LinkType = handleGenerateDefaultLink();
 
 const ConfigurationLinkScreenContextProvider = ({
   children,
@@ -72,6 +71,12 @@ const ConfigurationLinkScreenContextProvider = ({
           break;
         case "backgroundColor":
           updatedLinkConfiguration.backgroundColor = value;
+          break;
+        case "textColor":
+          updatedLinkConfiguration.textColor = value;
+          break;
+        case "borderColor":
+          updatedLinkConfiguration.borderColor = value;
           break;
         case "customIcon":
           updatedLinkConfiguration.customIcon = value;

@@ -1,20 +1,25 @@
 import React from "react";
 
-const inputStyles = "w-full outline-none rounded bg-neutral-50 p-2";
+const inputStyles = "outline-none rounded bg-neutral-100 p-2";
 
 export default function InputWithLabel({
   inputProps,
   textAreaProps,
+  containerProps,
   label = "",
   useTextArea = false,
 }: {
+  containerProps?: React.HTMLAttributes<HTMLDivElement>;
   inputProps?: React.InputHTMLAttributes<HTMLInputElement>;
   textAreaProps?: React.TextareaHTMLAttributes<HTMLTextAreaElement>;
   label: string;
   useTextArea?: boolean;
 }) {
   return (
-    <div className={`${inputStyles} grid gap-1`}>
+    <div
+      {...containerProps}
+      className={`${inputStyles}  grid gap-1 ${containerProps?.className}`}
+    >
       <label className="text-neutral-400 text-xs">{label}</label>
       {useTextArea ? (
         <textarea
