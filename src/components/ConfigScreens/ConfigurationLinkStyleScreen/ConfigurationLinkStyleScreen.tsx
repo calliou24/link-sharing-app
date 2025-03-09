@@ -159,7 +159,7 @@ export default function ConfigurationLinkStyleScreen() {
           {iconAlignMenu.map((align) => {
             return (
               <li
-                className={`hover:scale-105 transition-all cursor-pointer bg-white shadow h-10 w-30 px-2 flex items-center gap-2 rounded ${align} ${
+                className={`hover:scale-105 transition-all cursor-pointer bg-white shadow h-10 w-30 px-2 grid items-center gap-2 rounded ${
                   align === linkIconAlign
                     ? bgGradientPurple + " text-white "
                     : ""
@@ -172,7 +172,7 @@ export default function ConfigurationLinkStyleScreen() {
                 }
               >
                 {align !== NONE_KEY && (
-                  <div className="w-6 h-6 bg-neutral-200 rounded" />
+                  <div className={`w-6 h-6 bg-neutral-200 rounded ${align}`} />
                 )}
               </li>
             );

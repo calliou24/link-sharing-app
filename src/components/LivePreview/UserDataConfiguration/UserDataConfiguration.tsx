@@ -16,9 +16,14 @@ const UserDataConfiguration = () => {
   return (
     <div className="w-full flex flex-col items-center justify-center gap-4 relative z-100">
       <ProfilePictureEditor />
-      <h1 className="text-center text-5xl font-bold">{user?.name} </h1>
-      {user.email && <p className="text-neutral-600">{user.email}</p>}
-      {user.bio && <p className="text-neutral-600">{user.bio}</p>}
+      <h1
+        className="text-center text-5xl font-bold"
+        style={{ color: user.textColor }}
+      >
+        {user?.name}{" "}
+      </h1>
+      {user.email && <p style={{ color: user.textColor }}>{user.email}</p>}
+      {user.bio && <p style={{ color: user.textColor }}>{user.bio}</p>}
     </div>
   );
 };

@@ -50,6 +50,8 @@ export default function ConfigurationBackgroundScreen() {
     user.backgroundEffect
   );
 
+  const [textColor, setTextColor] = useState<string>(user.textColor);
+
   const handleUploadBackgroundFile = async (
     e: React.ChangeEvent<HTMLInputElement>
   ) => {
@@ -66,6 +68,7 @@ export default function ConfigurationBackgroundScreen() {
 
   const handleUpdateBackground = async () => {
     let requestBody: {
+      textColor?: string;
       backgroundImage?: string;
       backgroundColor?: string;
       backgroundEffect?: string;
@@ -82,6 +85,8 @@ export default function ConfigurationBackgroundScreen() {
     }
 
     if (backgroundEffect) requestBody.backgroundEffect = backgroundEffect;
+
+    if (textColor) requestBody.textColor = textColor;
 
     const requestUpdateUser = await api_updateUserBackgroundStyles({
       id: user?.id,
@@ -131,9 +136,11 @@ export default function ConfigurationBackgroundScreen() {
         {currentTab === COLOR_TAB_KEY && (
           <BackgroundColors
             backgroundColor={backgroundColor}
-            onChange={(color) => {
+            textColor={textColor}
+            onChangeBackground={(color) => {
               setBackgroundColor(color);
             }}
+            onChangeText={(color) => setTextColor(color)}
           />
         )}
         <footer className="w-full">

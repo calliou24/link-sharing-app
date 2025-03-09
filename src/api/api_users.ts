@@ -95,11 +95,13 @@ export async function api_updateUserProfilePicture({
 
 export async function api_updateUserBackgroundStyles({
   id,
+  textColor,
   backgroundImage,
   backgroundColor,
   backgroundEffect,
 }: {
   id: number;
+  textColor?: string;
   backgroundImage?: string;
   backgroundColor?: string;
   backgroundEffect?: string;
@@ -107,6 +109,7 @@ export async function api_updateUserBackgroundStyles({
   const url = BACKEND_URL + PROTECTED_ROUTE + "/user/" + id + "/background";
 
   const body = {
+    textColor,
     backgroundImage,
     backgroundColor,
     backgroundEffect,
