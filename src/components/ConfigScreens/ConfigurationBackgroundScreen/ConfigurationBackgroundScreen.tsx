@@ -18,7 +18,7 @@ import CloseIcon from "../../../assets/component-icons/CloseIcon";
 import { purpleGradientButton } from "../../../constants/styles";
 
 //api
-import { api_updateUser } from "../../../api/api_users";
+import { api_updateUserBackgroundStyles } from "../../../api/api_users";
 
 //utils
 import { blobToBase64 } from "../../../utils/file";
@@ -83,7 +83,7 @@ export default function ConfigurationBackgroundScreen() {
 
     if (backgroundEffect) requestBody.backgroundEffect = backgroundEffect;
 
-    const requestUpdateUser = await api_updateUser({
+    const requestUpdateUser = await api_updateUserBackgroundStyles({
       id: user?.id,
       ...requestBody,
     });

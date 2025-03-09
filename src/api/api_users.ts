@@ -42,32 +42,75 @@ export async function api_updateUser({
 }): Promise<GenericResponse | UserType> {
   const url = BACKEND_URL + PROTECTED_ROUTE + "/user/" + id;
 
-  const body: UserType = {} as UserType;
+  const body = {
+    name,
+    email,
+    bio,
+    profilePicture,
+    backgroundImage,
+    backgroundColor,
+    backgroundEffect,
+  };
 
-  if (name) {
-    body.name = name;
-  }
-  if (email) {
-    body.email = email;
-  }
-  if (bio) {
-    body.bio = bio;
-  }
-  if (profilePicture) {
-    body.profilePicture = profilePicture;
-  }
+  const params: RequestInit = {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    credentials: "include",
+    body: JSON.stringify(body),
+  };
 
-  if (backgroundImage) {
-    body.backgroundImage = backgroundImage;
-  }
+  const responseUser = await config_middleware({ url, params });
 
-  if (backgroundColor) {
-    body.backgroundColor = backgroundColor;
-  }
+  return await responseUser.json();
+}
 
-  if (backgroundEffect) {
-    body.backgroundEffect = backgroundEffect;
-  }
+export async function api_updateUserProfilePicture({
+  id,
+  profilePicture,
+}: {
+  id: number;
+  profilePicture?: string;
+}): Promise<GenericResponse | UserType> {
+  const url = BACKEND_URL + PROTECTED_ROUTE + "/user/" + id + "/pfp";
+
+  const body = {
+    profilePicture,
+  };
+
+  const params: RequestInit = {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    credentials: "include",
+    body: JSON.stringify(body),
+  };
+
+  const responseUser = await config_middleware({ url, params });
+
+  return await responseUser.json();
+}
+
+export async function api_updateUserBackgroundStyles({
+  id,
+  backgroundImage,
+  backgroundColor,
+  backgroundEffect,
+}: {
+  id: number;
+  backgroundImage?: string;
+  backgroundColor?: string;
+  backgroundEffect?: string;
+}): Promise<GenericResponse | UserType> {
+  const url = BACKEND_URL + PROTECTED_ROUTE + "/user/" + id + "/background";
+
+  const body = {
+    backgroundImage,
+    backgroundColor,
+    backgroundEffect,
+  };
 
   const params: RequestInit = {
     method: "PUT",

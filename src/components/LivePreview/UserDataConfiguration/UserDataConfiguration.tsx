@@ -1,5 +1,4 @@
 //components
-import SkeletonLoader from "../../SkeletonLoader/SkeletonLoader";
 
 //zustand
 
@@ -18,8 +17,8 @@ const UserDataConfiguration = () => {
     <div className="w-full flex flex-col items-center justify-center gap-4 relative z-100">
       <ProfilePictureEditor />
       <h1 className="text-center text-5xl font-bold">{user?.name} </h1>
-      <p className="text-neutral-600">{user?.email}</p>
-      <p className="text-neutral-600">{user.bio}</p>
+      {user.email && <p className="text-neutral-600">{user.email}</p>}
+      {user.bio && <p className="text-neutral-600">{user.bio}</p>}
     </div>
   );
 };

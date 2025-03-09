@@ -13,7 +13,7 @@ import { useUserStore } from "../../../../store/useUserStore";
 import { blobToBase64 } from "../../../../utils/file";
 
 //api
-import { api_updateUser } from "../../../../api/api_users";
+import { api_updateUserProfilePicture } from "../../../../api/api_users";
 import PFPPlaceholder from "../../../../assets/component-icons/PFPPlaceholder";
 
 const ProfilePictureEditor = () => {
@@ -32,7 +32,7 @@ const ProfilePictureEditor = () => {
 
     const b64File = await blobToBase64(file);
 
-    const updatePFPRequest = await api_updateUser({
+    const updatePFPRequest = await api_updateUserProfilePicture({
       id: user.id,
       profilePicture: b64File,
     });
