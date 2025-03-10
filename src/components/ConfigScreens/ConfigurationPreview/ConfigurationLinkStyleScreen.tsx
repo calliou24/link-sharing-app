@@ -17,6 +17,7 @@ import { useUserStore } from "../../../store/useUserStore";
 //components
 import InputWithLabel from "../../GenericComponents/InputWithLabel";
 import Modal from "../../GenericComponents/Modal";
+import toast from "react-hot-toast";
 
 export default function ConfigurationPreview() {
   const { user } = useUserStore();
@@ -25,12 +26,18 @@ export default function ConfigurationPreview() {
   const [userName, setUserName] = useState(user.userName);
 
   const handlePublishUser = async () => {
+    if (userName === user.userName) {
+      window.open(window.location.href + userName, "_blank");
+      return;
+    }
+
     const publisUserRequest = await api_publishUser({
       userId: user.id,
       userName,
     });
 
     if ("success" in publisUserRequest) {
+      toast.error(publisUserRequest.message);
       return;
     }
 
@@ -66,7 +73,7 @@ export default function ConfigurationPreview() {
             className={`${purpleGradientButton} px-2  w-full rounded-full h-10 cursor-pointer`}
             onClick={handlePublishUser}
           >
-            Publish
+            Preview
           </button>
         </form>
       </article>
