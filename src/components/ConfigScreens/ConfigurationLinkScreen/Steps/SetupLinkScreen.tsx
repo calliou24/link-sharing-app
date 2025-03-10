@@ -71,7 +71,7 @@ const SetupLinkScreen = () => {
       </form>
       <footer className=" flex justify-center gap-4 w-full">
         <button
-          className={`${purpleGradientButton} h-10 cursor-pointer font-semibold w-full rounded-full cursor-pointer`}
+          className={`${purpleGradientButton} h-10 font-semibold w-full rounded-full cursor-pointer`}
           onClick={() => handleValidateLinkData()}
         >
           Next
