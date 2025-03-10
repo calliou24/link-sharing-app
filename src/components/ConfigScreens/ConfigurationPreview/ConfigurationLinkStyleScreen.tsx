@@ -1,10 +1,20 @@
 //components
 import { useState } from "react";
+
+//api
 import { api_publishUser } from "../../../api/api_users";
+
+//icon
 import CloseIcon from "../../../assets/component-icons/CloseIcon";
+
+//styles
 import { purpleGradientButton } from "../../../constants/styles";
+
+//zustand
 import { useScreensStateStore } from "../../../store/useScreensStateStore";
 import { useUserStore } from "../../../store/useUserStore";
+
+//components
 import InputWithLabel from "../../GenericComponents/InputWithLabel";
 import Modal from "../../GenericComponents/Modal";
 
@@ -24,7 +34,7 @@ export default function ConfigurationPreview() {
       return;
     }
 
-    //do something
+    window.open(window.location.href + userName, "_blank");
   };
 
   return (
