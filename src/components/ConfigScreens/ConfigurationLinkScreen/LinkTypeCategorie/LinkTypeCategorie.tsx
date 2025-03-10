@@ -56,12 +56,7 @@ const LinkTypeCategorie = ({ linkType }: CategoriePropsType) => {
       className={socialIconWrapperClassName}
       onClick={handleSelectLinkIconType}
     >
-      <RenderIconByType
-        JSXElementProps={{
-          className: "w-6/12 h-6/12",
-        }}
-        type={linkType}
-      />
+      <RenderIconByType className={"w-6/12 h-6/12"} type={linkType} />
       {/* <p className="absolute  bottom-[-30px] text-neutral-700 text-md">
         {linkType.toLowerCase()}
       </p> */}

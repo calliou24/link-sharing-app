@@ -57,13 +57,16 @@ const LinkDataList = () => {
       axis="y"
       values={configurationLinks}
       onReorder={handleUpdateUserLinksOrder}
-      className="flex flex-col gap-4 items-center mt-6 w-full "
+      className="flex flex-col gap-7 items-center mt-6 w-full "
     >
       {configurationLinks.map((link: LinkType) => (
         <Reorder.Item
           className={
-            "h-11 w-10/12 max-w-96 relative flex items-center gap-1 text-neutral-500 cursor-grab"
+            "h-11 w-10/12 relative flex items-center text-neutral-500 cursor-grab"
           }
+          style={{
+            maxWidth: 500,
+          }}
           key={link.number}
           value={link}
           whileTap={{ cursor: "grabbing" }}

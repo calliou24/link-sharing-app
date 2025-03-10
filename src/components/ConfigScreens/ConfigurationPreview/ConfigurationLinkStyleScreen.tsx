@@ -12,7 +12,7 @@ export default function ConfigurationPreview() {
   const { user } = useUserStore();
   const { handleCloseScreen } = useScreensStateStore();
 
-  const [userName, setUserName] = useState("");
+  const [userName, setUserName] = useState(user.userName);
 
   const handlePublishUser = async () => {
     const publisUserRequest = await api_publishUser({

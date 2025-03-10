@@ -1,5 +1,3 @@
-import { useMemo } from "react";
-
 //motion
 import { motion } from "framer-motion";
 
@@ -19,9 +17,7 @@ import PFPPlaceholder from "../../../../assets/component-icons/PFPPlaceholder";
 const ProfilePictureEditor = () => {
   const { user, handleUpdateUser } = useUserStore();
 
-  const currentUserProfilePicture = useMemo(() => {
-    return user.profilePicture;
-  }, [user.profilePicture]);
+  const currentUserProfilePicture = user.profilePicture;
 
   const handleUploadImage = async (
     event: React.ChangeEvent<HTMLInputElement>
@@ -46,7 +42,7 @@ const ProfilePictureEditor = () => {
   };
 
   return (
-    <div className="relative w-45 h-45 flex items-center justify-center">
+    <div className="relative w-32 h-32 flex items-center justify-center">
       {currentUserProfilePicture ? (
         <img
           src={currentUserProfilePicture}

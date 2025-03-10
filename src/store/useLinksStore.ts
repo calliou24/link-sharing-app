@@ -8,13 +8,16 @@ import Cookies from "universal-cookie";
 
 //api
 import { api_getUserLinks } from "../api/api_links";
+import { api_getPublishedUserLinks } from "../api/published-endpoints/api_published_links";
 
 type LinkStore = {
   configurationLinks: LinkType[];
   linkToEdit: LinkType | undefined;
   loadingUserLinks: boolean;
   alreadyLoadeUserLinks: boolean;
+  publishedLinks: boolean;
   handleFetchUserLinks: () => void;
+  handleFetchUserLinksPublished: (userId: number) => void;
   handleSetEditLink: (link: LinkType | undefined) => void;
   handleUpdateConfigurationLinks: (links: LinkType[]) => void;
   handleAddLink: (link: LinkType) => void;
@@ -27,6 +30,7 @@ export const useLinksStore = create<LinkStore>((set, get) => ({
   linkToEdit: undefined,
   loadingUserLinks: false,
   alreadyLoadeUserLinks: false,
+  publishedLinks: false,
   handleFetchUserLinks: async () => {
     const { loadingUserLinks, alreadyLoadeUserLinks } = get();
     if (loadingUserLinks || alreadyLoadeUserLinks) return;
@@ -47,6 +51,27 @@ export const useLinksStore = create<LinkStore>((set, get) => ({
       configurationLinks: orderedLinkLinks,
       loadingUserLinks: false,
       alreadyLoadeUserLinks: true,
+    });
+  },
+  handleFetchUserLinksPublished: async (userId: number) => {
+    const { loadingUserLinks, alreadyLoadeUserLinks } = get();
+    if (loadingUserLinks || alreadyLoadeUserLinks) return;
+
+    set({ loadingUserLinks: true });
+
+    const getUserLinksRequest = await api_getPublishedUserLinks(userId);
+
+    if ("success" in getUserLinksRequest) return;
+
+    const orderedLinkLinks = getUserLinksRequest.sort(
+      (a, b) => a.number - b.number
+    );
+
+    set({
+      configurationLinks: orderedLinkLinks,
+      loadingUserLinks: false,
+      alreadyLoadeUserLinks: true,
+      publishedLinks: true,
     });
   },
   handleSetEditLink: (link: LinkType | undefined) => set({ linkToEdit: link }),

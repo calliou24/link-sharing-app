@@ -8,7 +8,6 @@ import LinkedinIcon from "../../assets/component-icons/AppsIcons.tsx/LinkedinIco
 import XSVG from "../../assets/component-icons/AppsIcons.tsx/XIcon";
 import OnlyFansIcon from "../../assets/component-icons/AppsIcons.tsx/OnlyFansIcon";
 import GithubIcon from "../../assets/component-icons/AppsIcons.tsx/GithubIcon";
-// import FacebookIcon from "../../assets/component-icons/AppsIcons.tsx/FacebookIcon";
 import TiktokIcon from "../../assets/component-icons/AppsIcons.tsx/TiktokIcon";
 import SnapchatIcon from "../../assets/component-icons/AppsIcons.tsx/SnapchatIcon";
 import DiscordIcon from "../../assets/component-icons/AppsIcons.tsx/DiscordIcon";
@@ -23,68 +22,69 @@ import KofiIcon from "../../assets/component-icons/AppsIcons.tsx/KofiIcon";
 import FanslyIcon from "../../assets/component-icons/AppsIcons.tsx/FanslyIcon";
 import KickIcon from "../../assets/component-icons/AppsIcons.tsx/KickIcon";
 import DribbleIcon from "../../assets/component-icons/AppsIcons.tsx/DribbleIcon";
-// import AppleMusicIcon from "../../assets/component-icons/AppsIcons.tsx/AppleMusicIcon";
+import FacebookIcon from "../../assets/component-icons/AppsIcons.tsx/FacebookIcon";
+import AppleMusicIcon from "../../assets/component-icons/AppsIcons.tsx/AppleMusicIcon";
 
 type RenderIconByTypePropsType = {
   type: LinkEnum;
-  JSXElementProps?: JSX.IntrinsicElements["svg"];
+  className: string;
   customIcon?: string | null;
 };
 
 const RenderIconByType = ({
   type,
-  JSXElementProps,
+  className = "",
   customIcon,
 }: RenderIconByTypePropsType) => {
   switch (type) {
     case LinkEnum.INSTAGRAM:
-      return <InstagramIcon {...JSXElementProps} />;
+      return <InstagramIcon className={className} />;
     case LinkEnum.YOUTUBE:
-      return <YoutubeIcon {...JSXElementProps} />;
+      return <YoutubeIcon className={className} />;
     case LinkEnum.LINKEDIN:
-      return <LinkedinIcon {...JSXElementProps} />;
+      return <LinkedinIcon className={className} />;
     case LinkEnum.X:
-      return <XSVG {...JSXElementProps} />;
+      return <XSVG className={className} />;
     case LinkEnum.ONLYFANS:
-      return <OnlyFansIcon {...JSXElementProps} />;
+      return <OnlyFansIcon className={className} />;
     case LinkEnum.GITHUB:
-      return <GithubIcon {...JSXElementProps} />;
-    // case LinkEnum.FACEBOOK:
-    //   return <FacebookIcon {...JSXElementProps} />;
+      return <GithubIcon className={className} />;
+    case LinkEnum.FACEBOOK:
+      return <FacebookIcon className={className} />;
     case LinkEnum.TIKTOK:
-      return <TiktokIcon {...JSXElementProps} />;
+      return <TiktokIcon className={className} />;
     case LinkEnum.SNAPCHAT:
-      return <SnapchatIcon {...JSXElementProps} />;
+      return <SnapchatIcon className={className} />;
     // case LinkType.REDDIT:
     //   return <RedditSVG />;
     case LinkEnum.DISCORD:
-      return <DiscordIcon {...JSXElementProps} />;
+      return <DiscordIcon className={className} />;
     case LinkEnum.TELEGRAM:
-      return <TelegramIcon {...JSXElementProps} />;
+      return <TelegramIcon className={className} />;
     case LinkEnum.WHATSAPP:
-      return <WhatsappIcon {...JSXElementProps} />;
+      return <WhatsappIcon className={className} />;
     case LinkEnum.PINTEREST:
-      return <PinterestIcon {...JSXElementProps} />;
+      return <PinterestIcon className={className} />;
     case LinkEnum.TWITCH:
-      return <TwitchIcon {...JSXElementProps} />;
+      return <TwitchIcon className={className} />;
     case LinkEnum.SPOTIFY:
-      return <SpotifyIcon {...JSXElementProps} />;
+      return <SpotifyIcon className={className} />;
     case LinkEnum.SOUNDCLOUD:
-      return <SoundcloudIcon {...JSXElementProps} />;
+      return <SoundcloudIcon className={className} />;
     case LinkEnum.PATREON:
-      return <PatreonIcon {...JSXElementProps} />;
+      return <PatreonIcon className={className} />;
     case LinkEnum.KOFI:
-      return <KofiIcon {...JSXElementProps} />;
+      return <KofiIcon className={className} />;
     case LinkEnum.FANSLY:
-      return <FanslyIcon {...JSXElementProps} />;
+      return <FanslyIcon className={className} />;
     case LinkEnum.KICK:
-      return <KickIcon {...JSXElementProps} />;
+      return <KickIcon className={className} />;
     case LinkEnum.DRIBBBLE:
-      return <DribbleIcon {...JSXElementProps} />;
-    // case LinkEnum.APPLE_MUSIC:
-    //   return <AppleMusicIcon {...JSXElementProps} />;
+      return <DribbleIcon className={className} />;
+    case LinkEnum.APPLE_MUSIC:
+      return <AppleMusicIcon className={className} />;
     case LinkEnum.OTHER:
-      return <img className="w-6 h-6" src={customIcon ?? ""} />;
+      return <img className={className} src={customIcon ?? ""} />;
     default:
       return <></>;
   }

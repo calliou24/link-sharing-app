@@ -5,6 +5,7 @@ export type UserType = {
   name: string;
   email: string;
   bio: string;
+  userName: string;
   profilePicture: string;
   links?: LinkType[];
   textColor: string;

@@ -18,6 +18,8 @@ import { useScreensStateStore } from "../../store/useScreensStateStore";
 //types
 import { ScreenStateEnum } from "../../types/screens";
 import LinkIcon from "../../assets/component-icons/LinkIcon";
+import { useLinksStore } from "../../store/useLinksStore";
+import { LinkType } from "../../types/link";
 
 const VerticalDivider = () => {
   return (
@@ -32,6 +34,7 @@ const iconClassName = "h-5 w-5 hover:text-purple-700 cursor-pointer";
 
 const FloatingMenu = () => {
   const { handleShowScreen } = useScreensStateStore();
+  const { handleSetEditLink } = useLinksStore();
 
   return (
     <motion.div
@@ -54,7 +57,10 @@ const FloatingMenu = () => {
       <ul className="flex items-center gap-4">
         <li className="relative flex items-center gap-1">
           <button
-            onClick={() => handleShowScreen(ScreenStateEnum.LINK_SCREEN_KEY)}
+            onClick={() => {
+              handleShowScreen(ScreenStateEnum.LINK_SCREEN_KEY);
+              handleSetEditLink({ id: 0 } as LinkType);
+            }}
             className={`relative ${purpleGradientButton} cursor-pointer w-8 h-8 text-white grid place-items-center relative rounded-full z-10`}
           >
             <PlusIcon className="w-4 h-4" />

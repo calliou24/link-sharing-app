@@ -17,7 +17,7 @@ const UserDataConfiguration = () => {
     <div className="w-full flex flex-col items-center justify-center gap-4 relative z-100">
       <ProfilePictureEditor />
       <h1
-        className="text-center text-5xl font-bold"
+        className="text-center text-3xl font-bold"
         style={{ color: user.textColor }}
       >
         {user?.name}{" "}

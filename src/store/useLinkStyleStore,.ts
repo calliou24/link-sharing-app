@@ -8,6 +8,7 @@ type UserLinkStyleStoreType = {
   loadingLinkStyle: boolean;
   alreadyLoadedLinkStyle: boolean;
   handleFetchUserLinkStyle: () => void;
+  handleFetchUserLinkStylePublished: (userId: number) => void;
   handleUpdateLinkStyle: (linkStyle: LinkStyle) => void;
 };
 
@@ -24,6 +25,20 @@ export const userLinkStyleStore = create<UserLinkStyleStoreType>(
 
       const cookies = new Cookies();
       const userId = cookies.get("userId");
+      const getLinksStyleRequest = await api_getUserLinkStyle(userId);
+
+      set({
+        linkStyle: getLinksStyleRequest,
+        loadingLinkStyle: false,
+        alreadyLoadedLinkStyle: true,
+      });
+    },
+    handleFetchUserLinkStylePublished: async (userId: number) => {
+      const { loadingLinkStyle, alreadyLoadedLinkStyle } = get();
+      if (loadingLinkStyle || alreadyLoadedLinkStyle) return;
+
+      set({ loadingLinkStyle: true });
+
       const getLinksStyleRequest = await api_getUserLinkStyle(userId);
 
       set({

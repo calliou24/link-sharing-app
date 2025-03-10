@@ -8,6 +8,7 @@ import { NONE_KEY } from "../../../constants/common";
 import { LinkEnum, LinkType } from "../../../types/link";
 
 //zustand
+import { useLinksStore } from "../../../store/useLinksStore";
 import { userLinkStyleStore } from "../../../store/useLinkStyleStore,";
 
 //components
@@ -17,6 +18,7 @@ import RenderIconByType from "../../RenderIconByType/RenderIconByType";
 
 const PreviewedLinkConfiguration = ({ link }: { link: LinkType }) => {
   const { linkStyle } = userLinkStyleStore();
+  const { publishedLinks } = useLinksStore();
 
   const linkTextAlign = linkStyle.linkTextAlign ? linkStyle.linkTextAlign : "";
   const linkIconAlign = linkStyle.linkIconAlign ? linkStyle.linkIconAlign : "";
@@ -25,36 +27,42 @@ const PreviewedLinkConfiguration = ({ link }: { link: LinkType }) => {
     link.type === LinkEnum.NONE || linkTextAlign.includes("center")
       ? {}
       : {
-          marginRight: linkIconAlign.includes("end") ? "2em" : "0px",
-          marginLeft: linkIconAlign.includes("start") ? "2em" : "0px",
+          marginRight: linkIconAlign.includes("end") ? "3em" : "0px",
+          marginLeft: linkIconAlign.includes("start") ? "3em" : "0px",
         };
 
   return (
     <motion.div
-      className={` h-13 w-full max-w-96 font-semibold grid items-center gap-2 px-3 z-10 ${linkStyle.linkRoundness} ${linkStyle.linkShadow} ${linkStyle.linkTextAlign} ${linkStyle.linkBorder}`}
+      className={`h-13 w-full font-semibold grid items-center gap-2 px-3 z-10 ${linkStyle.linkRoundness} ${linkStyle.linkShadow} ${linkStyle.linkTextAlign} ${linkStyle.linkBorder}`}
       style={{
-        background: link?.backgroundColor,
-        borderColor: link?.borderColor,
+        background: link.backgroundColor,
+        borderColor: link.borderColor,
       }}
     >
+      {publishedLinks && (
+        <a
+          className="absolute w-full h-full opacity-0 top-0 left-0"
+          href={link.url}
+          target="_blank"
+          rel="noreferrer noopener"
+        />
+      )}
       {linkStyle.linkIconAlign !== NONE_KEY && (
         <RenderIconByType
-          customIcon={link?.customIcon}
-          type={link?.type}
-          JSXElementProps={{
-            className: "w-6 h-6 absolute " + linkStyle.linkIconAlign,
-          }}
+          customIcon={link.customIcon}
+          type={link.type}
+          className={"w-10 h-10 absolute " + linkStyle.linkIconAlign}
         />
       )}
       <p
         className=" whitespace-nowrap"
         style={{
-          color: link?.textColor,
+          color: link.textColor,
           width: "calc(100% - 2em)",
           ...iconTextSeparations,
         }}
       >
-        {link?.title}
+        {link.title}
       </p>
     </motion.div>
   );

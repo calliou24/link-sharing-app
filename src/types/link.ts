@@ -44,7 +44,7 @@ export const linksIdentifiedWithTag: { [key: string]: LinkEnum[] } = {
   social: [
     LinkEnum.INSTAGRAM,
     LinkEnum.X,
-    // LinkType.FACEBOOK,
+    LinkEnum.FACEBOOK,
     LinkEnum.TIKTOK,
     LinkEnum.SNAPCHAT,
     LinkEnum.PINTEREST,

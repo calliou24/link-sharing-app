@@ -13,7 +13,7 @@ export default function BackgroundComponent() {
   );
 
   const backgroundClassName = `${
-    user.backgroundEffect === "blur" && "blur-sm"
+    user.backgroundEffect === "blur" && "blur-xl"
   } fixed top-0 left-0 w-full h-full scale-110`;
 
   if (backgroundPreset)
@@ -26,7 +26,11 @@ export default function BackgroundComponent() {
           backgroundPosition: "center",
           backgroundSize: "cover",
         }}
-      />
+      >
+        {user.backgroundEffect === "blur" && (
+          <div className="absolute w-full h-full top-0 left-0 bg-white/30 " />
+        )}
+      </div>
     );
 
   if (user.backgroundImage != NONE_KEY)
