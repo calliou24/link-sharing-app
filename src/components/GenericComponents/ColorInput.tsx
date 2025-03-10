@@ -59,6 +59,10 @@ export default function ColorInput({
         }}
         inputProps={{
           placeholder: "#000000",
+          value,
+          onChange: (e) => {
+            onChange(e.target.value);
+          },
         }}
         label={label}
       />

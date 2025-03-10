@@ -20,6 +20,7 @@ import { ScreenStateEnum } from "../../types/screens";
 import LinkIcon from "../../assets/component-icons/LinkIcon";
 import { useLinksStore } from "../../store/useLinksStore";
 import { LinkType } from "../../types/link";
+import { handleGenerateDefaultLink } from "../../utils/link_functions";
 
 const VerticalDivider = () => {
   return (
@@ -59,7 +60,7 @@ const FloatingMenu = () => {
           <button
             onClick={() => {
               handleShowScreen(ScreenStateEnum.LINK_SCREEN_KEY);
-              handleSetEditLink({ id: 0 } as LinkType);
+              handleSetEditLink(handleGenerateDefaultLink());
             }}
             className={`relative ${purpleGradientButton} cursor-pointer w-8 h-8 text-white grid place-items-center relative rounded-full z-10`}
           >

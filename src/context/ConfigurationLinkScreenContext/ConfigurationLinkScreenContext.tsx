@@ -26,8 +26,8 @@ export const ConfigurationLinkScreenContext =
   createContext<ConfigurationLinkScreenContextType>(
     {} as ConfigurationLinkScreenContextType
   );
-const defaultLinkConfiguration: LinkType = handleGenerateDefaultLink();
 
+const defaultLinkConfiguration: LinkType = handleGenerateDefaultLink();
 const ConfigurationLinkScreenContextProvider = ({
   children,
   linkToEdit,

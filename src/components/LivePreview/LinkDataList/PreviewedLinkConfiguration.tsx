@@ -51,7 +51,7 @@ const PreviewedLinkConfiguration = ({ link }: { link: LinkType }) => {
         <RenderIconByType
           customIcon={link.customIcon}
           type={link.type}
-          className={"w-10 h-10 ml-2 absolute " + linkStyle.linkIconAlign}
+          className={" ml-2 mr-2 w-10 h-10 absolute " + linkStyle.linkIconAlign}
         />
       )}
       <p
