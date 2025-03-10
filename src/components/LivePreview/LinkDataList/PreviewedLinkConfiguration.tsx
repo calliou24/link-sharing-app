@@ -27,8 +27,8 @@ const PreviewedLinkConfiguration = ({ link }: { link: LinkType }) => {
     link.type === LinkEnum.NONE || linkTextAlign.includes("center")
       ? {}
       : {
-          marginRight: linkIconAlign.includes("end") ? "3em" : "0px",
-          marginLeft: linkIconAlign.includes("start") ? "3em" : "0px",
+          marginRight: linkIconAlign.includes("end") ? "3.5em" : "0px",
+          marginLeft: linkIconAlign.includes("start") ? "3.5em" : "0px",
         };
 
   return (
@@ -51,7 +51,7 @@ const PreviewedLinkConfiguration = ({ link }: { link: LinkType }) => {
         <RenderIconByType
           customIcon={link.customIcon}
           type={link.type}
-          className={"w-10 h-10 absolute " + linkStyle.linkIconAlign}
+          className={"w-10 h-10 ml-2 absolute " + linkStyle.linkIconAlign}
         />
       )}
       <p

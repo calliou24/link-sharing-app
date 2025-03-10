@@ -69,10 +69,8 @@ export default function ConfigurationLinkStyleScreen() {
           onClick={handleCloseScreen}
           className="w-5 h-5 absolute top-3 right-3 cursor-pointer text-neutral-500"
         />
-
-        <div className="mt-5" />
-        <SectionTitle sectionTitle="Roundness" className="text-sm" />
-        <ul className="grid grid-cols-3 gap-4">
+        <p className="font-semibold mt-5 w-full">Roundness</p>
+        <ul className="grid grid-cols-3 gap-4 px-5">
           {roundnessMenu.map((roundness, index) => {
             return (
               <li
@@ -90,9 +88,8 @@ export default function ConfigurationLinkStyleScreen() {
             );
           })}
         </ul>
-
-        <SectionTitle sectionTitle="Border" className="text-sm" />
-        <ul className="grid grid-cols-3 gap-4">
+        <p className="font-semibold mt-5 w-full ">Border</p>
+        <ul className="grid grid-cols-3 gap-4 px-5">
           {borderMenu.map((border, index) => {
             return (
               <li
@@ -110,9 +107,8 @@ export default function ConfigurationLinkStyleScreen() {
             );
           })}
         </ul>
-        <SectionTitle sectionTitle="Shadow" className="text-sm" />
-
-        <ul className="grid grid-cols-3 gap-4">
+        <p className="font-semibold mt-5 w-full">Shadow</p>
+        <ul className="grid grid-cols-3 gap-4 px-5">
           {shadowMenu.map((shadow) => {
             return (
               <li
@@ -129,10 +125,8 @@ export default function ConfigurationLinkStyleScreen() {
             );
           })}
         </ul>
-
-        <SectionTitle sectionTitle="Text align" className="text-sm" />
-
-        <ul className="grid grid-cols-3 gap-4 font-semibold">
+        <p className="font-semibold mt-5 w-full">Text align</p>
+        <ul className="grid grid-cols-3 gap-4 font-semibold px-5">
           {textAlignMenu.map((align) => {
             return (
               <li
@@ -153,9 +147,8 @@ export default function ConfigurationLinkStyleScreen() {
             );
           })}
         </ul>
-
-        <SectionTitle sectionTitle="Icon align" className="text-sm" />
-        <ul className="grid grid-cols-3 gap-4 font-semibold">
+        <p className="font-semibold mt-5 w-full">Icon align</p>
+        <ul className="grid grid-cols-3 gap-4 font-semibold px-5">
           {iconAlignMenu.map((align) => {
             return (
               <li

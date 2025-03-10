@@ -9,10 +9,19 @@ import { ConfigurationLinkScreenContext } from "../../../../context/Configuratio
 //styles
 import { purpleGradientButton } from "../../../../constants/styles";
 import InputWithLabel from "../../../GenericComponents/InputWithLabel";
+import toast from "react-hot-toast";
 
 const SetupLinkScreen = () => {
   const { linkConfiguration, handleUpdateLinkConfiguration, handleChangeStep } =
     useContext(ConfigurationLinkScreenContext);
+
+  const handleValidateLinkData = () => {
+    if (!linkConfiguration.title || !linkConfiguration.url) {
+      return toast.error("Please fill all the fields");
+    }
+
+    handleChangeStep(StepsEnum.ICON_TYPE_SCREEN);
+  };
 
   return (
     <section className="flex flex-col items-center justify-center gap-5 w-full">
@@ -62,8 +71,8 @@ const SetupLinkScreen = () => {
       </form>
       <footer className=" flex justify-center gap-4 w-full">
         <button
-          className={`${purpleGradientButton} h-10 cursor-pointer font-semibold w-full rounded-full`}
-          onClick={() => handleChangeStep(StepsEnum.ICON_TYPE_SCREEN)}
+          className={`${purpleGradientButton} h-10 cursor-pointer font-semibold w-full rounded-full cursor-pointer`}
+          onClick={() => handleValidateLinkData()}
         >
           Next
         </button>
