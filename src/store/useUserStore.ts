@@ -54,7 +54,10 @@ export const useUserStore = create<UserStore>((set, get) => ({
 
     //TODO: HANDLE ERROR
     if ("success" in getUserRequest) {
-      return;
+      return set({
+        alreadyLoadedUser: true,
+        loadingUser: false,
+      });
     }
     set({
       user: getUserRequest,
