@@ -7,7 +7,6 @@ import { purpleGradientButton } from "../../../../constants/styles";
 import { ConfigurationLinkScreenContext } from "../../../../context/ConfigurationLinkScreenContext/ConfigurationLinkScreenContext";
 
 //components
-import InputWithLabel from "../../../GenericComponents/InputWithLabel";
 import PreviewedLinkConfiguration from "../../../LivePreview/LinkDataList/PreviewedLinkConfiguration";
 
 //zustand

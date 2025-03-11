@@ -22,7 +22,6 @@ import CustomIconTypeCategorie from "./CustomIconTypeCategorie";
 //styles
 import { bgGradientPurple } from "../../../../constants/styles";
 import SectionTitle from "../../../SectionTitle/SectionTitle";
-import { NONE_KEY } from "../../../../constants/common";
 import CloseIcon from "../../../../assets/component-icons/CloseIcon";
 
 const socialIconWrapperClassName =

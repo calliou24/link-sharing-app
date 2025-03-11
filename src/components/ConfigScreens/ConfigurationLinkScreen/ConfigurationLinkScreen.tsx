@@ -1,9 +1,7 @@
-import { createPortal } from "react-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import {  AnimatePresence } from "framer-motion";
 import { useContext } from "react";
 
 //components
-import GoBackButton from "./Steps/GoBackButton";
 import SetupLinkScreen from "./Steps/SetupLinkScreen";
 import IconTypeScreen from "./Steps/IconTypeScreen";
 
@@ -25,7 +23,6 @@ const TransitonWrapper = ({
   children: React.ReactNode;
 }) => {
   const { handleCloseScreen } = useScreensStateStore();
-  const { step, handleGoBack } = useContext(ConfigurationLinkScreenContext);
   return (
     <div
       key={keyValue}

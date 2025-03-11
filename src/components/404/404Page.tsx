@@ -1,6 +1,5 @@
 import { purpleGradientButton } from "../../constants/styles";
 
-import RightArrowIcon from "../../assets/generic/right-arrow.svg";
 
 export default function PageNotFound() {
   return (

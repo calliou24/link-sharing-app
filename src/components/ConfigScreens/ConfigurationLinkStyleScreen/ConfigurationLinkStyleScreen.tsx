@@ -1,7 +1,6 @@
 import { useState } from "react";
 //components
 import Modal from "../../GenericComponents/Modal";
-import SectionTitle from "../../SectionTitle/SectionTitle";
 
 //icons
 import CloseIcon from "../../../assets/component-icons/CloseIcon";

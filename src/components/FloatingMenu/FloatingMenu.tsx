@@ -19,7 +19,6 @@ import { useScreensStateStore } from "../../store/useScreensStateStore";
 import { ScreenStateEnum } from "../../types/screens";
 import LinkIcon from "../../assets/component-icons/LinkIcon";
 import { useLinksStore } from "../../store/useLinksStore";
-import { LinkType } from "../../types/link";
 import { handleGenerateDefaultLink } from "../../utils/link_functions";
 
 const VerticalDivider = () => {
