@@ -33,21 +33,12 @@ export default function BackgroundComponent() {
       </div>
     );
 
-  if (user.backgroundImage != NONE_KEY)
-    return (
-      <div className={backgroundClassName}>
-        <img
-          src={user.backgroundImage}
-          className="w-full h-full object-cover"
-        />
-      </div>
-    );
-
-  //background color
   return (
     <div
       className={backgroundClassName}
       style={{ background: user.backgroundColor }}
-    />
+    >
+      <img src={user.backgroundImage} className="w-full h-full object-cover" />
+    </div>
   );
 }

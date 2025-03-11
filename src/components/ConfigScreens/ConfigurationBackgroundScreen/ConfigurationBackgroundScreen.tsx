@@ -67,26 +67,12 @@ export default function ConfigurationBackgroundScreen() {
   };
 
   const handleUpdateBackground = async () => {
-    let requestBody: {
-      textColor?: string;
-      backgroundImage?: string;
-      backgroundColor?: string;
-      backgroundEffect?: string;
-    } = {};
-
-    if (currentTab === COLOR_TAB_KEY && backgroundColor) {
-      requestBody.backgroundColor = backgroundColor;
-      requestBody.backgroundImage = NONE_KEY;
-    }
-
-    if (currentTab === IMAGE_TAB_KEY && backgroundEffect) {
-      requestBody.backgroundImage = backgroundImage;
-      requestBody.backgroundColor = NONE_KEY;
-    }
-
-    if (backgroundEffect) requestBody.backgroundEffect = backgroundEffect;
-
-    if (textColor) requestBody.textColor = textColor;
+    let requestBody = {
+      backgroundColor,
+      backgroundImage,
+      backgroundEffect,
+      textColor,
+    };
 
     const requestUpdateUser = await api_updateUserBackgroundStyles({
       id: user?.id,
