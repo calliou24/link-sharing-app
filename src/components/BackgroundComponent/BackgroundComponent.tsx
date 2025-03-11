@@ -1,6 +1,5 @@
 //constants
 import { backgroundImages } from "../../constants/images";
-import { NONE_KEY } from "../../constants/common";
 
 //zustand
 import { useUserStore } from "../../store/useUserStore";

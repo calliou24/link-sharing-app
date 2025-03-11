@@ -13,6 +13,7 @@ import { userLinkStyleStore } from "../../../store/useLinkStyleStore,";
 
 //components
 import RenderIconByType from "../../RenderIconByType/RenderIconByType";
+import { isValidExternalHttpsLink } from "../../../utils/validations";
 
 //utils
 
@@ -31,6 +32,8 @@ const PreviewedLinkConfiguration = ({ link }: { link: LinkType }) => {
           marginLeft: linkIconAlign.includes("start") ? "3.5em" : "0px",
         };
 
+  const isValidUrl = link.url && isValidExternalHttpsLink(link.url);
+
   return (
     <motion.div
       className={`h-13 w-full font-semibold grid items-center gap-2 px-3 z-10 ${linkStyle.linkRoundness} ${linkStyle.linkShadow} ${linkStyle.linkTextAlign} ${linkStyle.linkBorder}`}
@@ -39,7 +42,7 @@ const PreviewedLinkConfiguration = ({ link }: { link: LinkType }) => {
         borderColor: link.borderColor,
       }}
     >
-      {publishedLinks && (
+      {publishedLinks && isValidUrl && (
         <a
           className="absolute w-full h-full opacity-0 top-0 left-0"
           href={link.url}

@@ -26,6 +26,11 @@ export default function ConfigurationPreview() {
   const [userName, setUserName] = useState(user.userName);
 
   const handlePublishUser = async () => {
+    if (!userName) {
+      toast.error("Please enter a username");
+      return;
+    }
+
     if (userName === user.userName) {
       window.open(window.location.href + userName, "_blank");
       return;
