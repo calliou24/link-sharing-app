@@ -13,7 +13,7 @@ export default function PublishedProfile() {
     useUserStore();
 
   if (!userName) {
-    return <></>;
+    return <PageNotFound />;
   }
 
   handleFetchUserDataByUserName(userName);
