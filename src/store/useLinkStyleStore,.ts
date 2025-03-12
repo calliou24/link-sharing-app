@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { LinkStyle } from "../types/linkStyle";
 import Cookies from "universal-cookie";
 import { api_getUserLinkStyle } from "../api/api_link_style";
+import { api_getPublishedUserLinkStyle } from "../api/published-endpoints/api_published_link_style";
 
 type UserLinkStyleStoreType = {
   linkStyle: LinkStyle;
@@ -39,7 +40,7 @@ export const userLinkStyleStore = create<UserLinkStyleStoreType>(
 
       set({ loadingLinkStyle: true });
 
-      const getLinksStyleRequest = await api_getUserLinkStyle(userId);
+      const getLinksStyleRequest = await api_getPublishedUserLinkStyle(userId);
 
       set({
         linkStyle: getLinksStyleRequest,
