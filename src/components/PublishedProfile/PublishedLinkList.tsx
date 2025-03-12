@@ -1,5 +1,5 @@
 //components
-import PreviewedLinkConfiguration from "../LivePreview/LinkDataList/PreviewedLinkConfiguration";
+// import PreviewedLinkConfiguration from "../LivePreview/LinkDataList/PreviewedLinkConfiguration";
 import { LinkType } from "../../types/link";
 import { useLinksStore } from "../../store/useLinksStore";
 import { useUserStore } from "../../store/useUserStore";
