@@ -4,8 +4,7 @@ import { Route, Routes } from "react-router";
 //components
 import { Toaster } from "react-hot-toast";
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
-// import PublishedProfile from "./components/PublishedProfile/PublishedProfile";
-import PageNotFound from "./components/404/404Page";
+import PublishedProfile from "./components/PublishedProfile/PublishedProfile";
 
 function App() {
   return (
@@ -13,8 +12,7 @@ function App() {
       <Toaster position="top-center" reverseOrder={false} />
       <Routes>
         <Route path="/" element={<ProtectedRoute />} />
-        {/* <Route path="/:userName" element={<PublishedProfile />} /> */}
-        <Route path="/:userName" element={<PageNotFound />} />
+        <Route path="/:userName" element={<PublishedProfile />} />
       </Routes>
     </>
   );
