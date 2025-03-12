@@ -36,7 +36,7 @@ const PublishedLinkList = () => {
           }}
           key={link.number}
         >
-          <PreviewedLinkConfiguration link={link} />
+          {/* <PreviewedLinkConfiguration link={link} /> */}
         </li>
       ))}
     </ul>

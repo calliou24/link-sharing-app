@@ -3,7 +3,7 @@ import { useUserStore } from "../../store/useUserStore";
 
 import BackgroundComponent from "../BackgroundComponent/BackgroundComponent";
 import UserData from "./UserData";
-// import PublishedLinkList from "./PublishedLinkList";
+import PublishedLinkList from "./PublishedLinkList";
 import PageNotFound from "../404/404Page";
 
 export default function PublishedProfile() {
@@ -26,7 +26,7 @@ export default function PublishedProfile() {
     <section className="flex flex-col items-center justify-center gap-4 bg-white w-screen h-screen">
       <BackgroundComponent />
       <UserData />
-      {/* {user.id && <PublishedLinkList />} */}
+      {user.id && <PublishedLinkList />}
     </section>
   );
 }
