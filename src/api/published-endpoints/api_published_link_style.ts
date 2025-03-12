@@ -1,5 +1,7 @@
 import { BACKEND_URL } from "../api_constants";
 
+import { LinkStyle } from "../../types/linkStyle";
+
 export async function api_getPublishedUserLinkStyle(
   userId: number
 ): Promise<LinkStyle> {
