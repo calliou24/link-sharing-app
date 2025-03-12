@@ -28,15 +28,15 @@ const PreviewedLinkConfiguration = ({ link }: { link: LinkType }) => {
     link.type === LinkEnum.NONE || linkTextAlign.includes("center")
       ? {}
       : {
-          marginRight: linkIconAlign.includes("end") ? "3.5em" : "0px",
-          marginLeft: linkIconAlign.includes("start") ? "3.5em" : "0px",
+          marginRight: linkIconAlign.includes("end") ? "3.2em" : "0px",
+          marginLeft: linkIconAlign.includes("start") ? "3.2em" : "0px",
         };
 
   const isValidUrl = link.url && isValidExternalHttpsLink(link.url);
 
   return (
     <motion.div
-      className={`h-13 w-full font-semibold grid items-center gap-2 px-3 z-10 ${linkStyle.linkRoundness} ${linkStyle.linkShadow} ${linkStyle.linkTextAlign} ${linkStyle.linkBorder}`}
+      className={`h-13 w-full font-semibold relative grid items-center gap-2 px-3 z-10 ${linkStyle.linkRoundness} ${linkStyle.linkShadow} ${linkStyle.linkTextAlign} ${linkStyle.linkBorder}`}
       style={{
         background: link.backgroundColor,
         borderColor: link.borderColor,
@@ -51,11 +51,13 @@ const PreviewedLinkConfiguration = ({ link }: { link: LinkType }) => {
         />
       )}
       {linkStyle.linkIconAlign !== NONE_KEY && (
-        <RenderIconByType
-          customIcon={link.customIcon}
-          type={link.type}
-          className={" ml-2 mr-2 w-10 h-10 absolute " + linkStyle.linkIconAlign}
-        />
+        <div className="absolute w-full h-full top-0 left-0  grid items-center">
+          <RenderIconByType
+            customIcon={link.customIcon}
+            type={link.type}
+            className={" ml-4 mr-4 w h-9  " + linkStyle.linkIconAlign}
+          />
+        </div>
       )}
       <p
         className=" whitespace-nowrap"
