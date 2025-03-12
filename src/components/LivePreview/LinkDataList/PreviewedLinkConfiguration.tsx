@@ -32,7 +32,8 @@ const PreviewedLinkConfiguration = ({ link }: { link: LinkType }) => {
           marginLeft: linkIconAlign.includes("start") ? "3.5em" : "0px",
         };
 
-  const isValidUrl = link.url && isValidExternalHttpsLink(link.url);
+  const isValidUrl = link.url;
+  // && isValidExternalHttpsLink(link.url);
 
   return (
     <motion.div
