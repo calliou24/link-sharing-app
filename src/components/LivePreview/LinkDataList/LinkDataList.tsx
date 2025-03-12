@@ -62,7 +62,7 @@ const LinkDataList = () => {
       {configurationLinks.map((link: LinkType) => (
         <Reorder.Item
           className={
-            "h-11 w-10/12 relative flex items-center text-neutral-500 cursor-grab"
+            "h-11 w-9/12 relative flex items-center text-neutral-500 cursor-grab"
           }
           style={{
             maxWidth: 500,
@@ -72,7 +72,7 @@ const LinkDataList = () => {
           whileTap={{ cursor: "grabbing" }}
         >
           <PreviewedLinkConfiguration link={link} />
-          <div className="absolute right-[-3em] flex items-center gap-1">
+          <div className="absolute right-[-2em] flex flex-col items-center gap-1 z-10">
             <EditLink link={link} />
             <DeleteLink linkId={link.id} />
           </div>

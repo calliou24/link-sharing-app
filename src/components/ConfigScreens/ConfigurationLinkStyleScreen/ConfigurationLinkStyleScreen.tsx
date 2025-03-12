@@ -59,120 +59,128 @@ export default function ConfigurationLinkStyleScreen() {
     });
 
     handleUpdateLinkStyle(updatedLinkStyles);
+    handleCloseScreen();
   };
 
   return (
     <Modal>
-      <article className="w-10/12 z-20 max-w-md flex flex-col gap-4 items-center bg-white shadow-2xl rounded-xl p-5 relative">
+      <article className="w-10/12 z-20 max-w-md flex flex-col items-center bg-white shadow-2xl rounded-xl p-5 relative max-h-[85vh]">
         <CloseIcon
           onClick={handleCloseScreen}
-          className="w-5 h-5 absolute top-3 right-3 cursor-pointer text-neutral-500"
+          className="w-5 h-5 absolute top-3 right-3 cursor-pointer text-neutral-500 "
         />
-        <p className="font-semibold mt-5 w-full">Roundness</p>
-        <ul className="grid grid-cols-3 gap-4 px-5">
-          {roundnessMenu.map((roundness, index) => {
-            return (
-              <li
-                className={`hover:scale-105 transition-all cursor-pointer bg-neutral-100 h-10 w-30 ${roundness} ${
-                  roundness === linkRoundness ? bgGradientPurple : ""
-                } `}
-                key={index}
-                onClick={() =>
-                  setLinkStyle({
-                    ...linkStyle,
-                    linkRoundness: roundness,
-                  })
-                }
-              />
-            );
-          })}
-        </ul>
-        <p className="font-semibold mt-5 w-full ">Border</p>
-        <ul className="grid grid-cols-3 gap-4 px-5">
-          {borderMenu.map((border, index) => {
-            return (
-              <li
-                className={`hover:scale-105 transition-all cursor-pointer bg-neutral-100 h-10 w-30  rounded ${border} ${
-                  border === linkBorder ? bgGradientPurple : ""
-                } `}
-                key={index}
-                onClick={() =>
-                  setLinkStyle({
-                    ...linkStyle,
-                    linkBorder: border,
-                  })
-                }
-              />
-            );
-          })}
-        </ul>
-        <p className="font-semibold mt-5 w-full">Shadow</p>
-        <ul className="grid grid-cols-3 gap-4 px-5">
-          {shadowMenu.map((shadow) => {
-            return (
-              <li
-                className={`hover:scale-105 transition-all cursor-pointer bg-white shadow h-10 w-30 rounded ${shadow}  ${
-                  shadow === linkShadow ? bgGradientPurple : ""
-                }`}
-                onClick={() =>
-                  setLinkStyle({
-                    ...linkStyle,
-                    linkShadow: shadow,
-                  })
-                }
-              />
-            );
-          })}
-        </ul>
-        <p className="font-semibold mt-5 w-full">Text align</p>
-        <ul className="grid grid-cols-3 gap-4 font-semibold px-5">
-          {textAlignMenu.map((align) => {
-            return (
-              <li
-                className={`hover:scale-105 transition-all cursor-pointer bg-white shadow h-10 w-30 px-2 grid items-center gap-2 rounded ${align} ${
-                  align === linkTextAlign
-                    ? bgGradientPurple + " text-white "
-                    : ""
-                }`}
-                onClick={() =>
-                  setLinkStyle({
-                    ...linkStyle,
-                    linkTextAlign: align,
-                  })
-                }
-              >
-                Align
-              </li>
-            );
-          })}
-        </ul>
-        <p className="font-semibold mt-5 w-full">Icon align</p>
-        <ul className="grid grid-cols-3 gap-4 font-semibold px-5">
-          {iconAlignMenu.map((align) => {
-            return (
-              <li
-                className={`hover:scale-105 transition-all cursor-pointer bg-white shadow h-10 w-30 px-2 grid items-center gap-2 rounded ${
-                  align === linkIconAlign
-                    ? bgGradientPurple + " text-white "
-                    : ""
-                }`}
-                onClick={() =>
-                  setLinkStyle({
-                    ...linkStyle,
-                    linkIconAlign: align,
-                  })
-                }
-              >
-                {align !== NONE_KEY && (
-                  <div className={`w-6 h-6 bg-neutral-200 rounded ${align}`} />
-                )}
-              </li>
-            );
-          })}
-        </ul>
-        <footer className="w-full mt-5">
+        <div
+          className="w-full overflow-auto flex flex-col gap-4 mt-5"
+          style={{ height: "calc(80%-2em)" }}
+        >
+          <p className="font-semibold mt-5 w-full">Roundness</p>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 px-5 w-full ">
+            {roundnessMenu.map((roundness, index) => {
+              return (
+                <li
+                  className={`w-full hover:scale-105 transition-all cursor-pointer bg-neutral-100 h-10 ${roundness} ${
+                    roundness === linkRoundness ? bgGradientPurple : ""
+                  } `}
+                  key={index}
+                  onClick={() =>
+                    setLinkStyle({
+                      ...linkStyle,
+                      linkRoundness: roundness,
+                    })
+                  }
+                />
+              );
+            })}
+          </ul>
+          <p className="font-semibold mt-5 w-full ">Border</p>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 px-5 w-full">
+            {borderMenu.map((border, index) => {
+              return (
+                <li
+                  className={`w-full hover:scale-105 transition-all cursor-pointer bg-neutral-100 h-10  rounded ${border} ${
+                    border === linkBorder ? bgGradientPurple : ""
+                  } `}
+                  key={index}
+                  onClick={() =>
+                    setLinkStyle({
+                      ...linkStyle,
+                      linkBorder: border,
+                    })
+                  }
+                />
+              );
+            })}
+          </ul>
+          <p className="font-semibold mt-5 w-full">Shadow</p>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 px-5 w-full">
+            {shadowMenu.map((shadow) => {
+              return (
+                <li
+                  className={`w-full hover:scale-105 transition-all cursor-pointer bg-white shadow h-10 rounded ${shadow}  ${
+                    shadow === linkShadow ? bgGradientPurple : ""
+                  }`}
+                  onClick={() =>
+                    setLinkStyle({
+                      ...linkStyle,
+                      linkShadow: shadow,
+                    })
+                  }
+                />
+              );
+            })}
+          </ul>
+          <p className="font-semibold mt-5 w-full">Text align</p>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 font-semibold px-5 w-full">
+            {textAlignMenu.map((align) => {
+              return (
+                <li
+                  className={`w-full hover:scale-105 transition-all cursor-pointer bg-white shadow h-10 px-2 grid items-center gap-2 rounded ${align} ${
+                    align === linkTextAlign
+                      ? bgGradientPurple + " text-white "
+                      : ""
+                  }`}
+                  onClick={() =>
+                    setLinkStyle({
+                      ...linkStyle,
+                      linkTextAlign: align,
+                    })
+                  }
+                >
+                  Align
+                </li>
+              );
+            })}
+          </ul>
+          <p className="font-semibold mt-5 w-full">Icon align</p>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 font-semibold px-5 w-full">
+            {iconAlignMenu.map((align) => {
+              return (
+                <li
+                  className={`w-full hover:scale-105 transition-all cursor-pointer bg-white shadow h-10 px-2 grid items-center gap-2 rounded ${
+                    align === linkIconAlign
+                      ? bgGradientPurple + " text-white "
+                      : ""
+                  }`}
+                  onClick={() =>
+                    setLinkStyle({
+                      ...linkStyle,
+                      linkIconAlign: align,
+                    })
+                  }
+                >
+                  {align !== NONE_KEY && (
+                    <div
+                      className={`w-6 h-6 bg-neutral-200 rounded ${align}`}
+                    />
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+        <footer className="w-full mt-5" style={{ height: "20%" }}>
           <button
-            className={`${purpleGradientButton} w-full rounded-full h-10 cursor-pointer`}
+            className={`${purpleGradientButton} w-full rounded-full h-10 cursor-pointer font-semibold`}
             onClick={handleSaveLinkStyle}
           >
             Save

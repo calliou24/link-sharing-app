@@ -82,57 +82,64 @@ export default function ConfigurationBackgroundScreen() {
     if ("success" in requestUpdateUser) return;
 
     handleUpdateUser(requestUpdateUser);
+    handleCloseScreen();
   };
 
   return (
     <Modal>
-      <article className="w-10/12 z-20 max-w-md flex flex-col gap-4 items-center bg-white shadow-2xl rounded-xl p-5 relative">
+      <article className="w-10/12 z-20 max-w-md flex flex-col gap-4 items-center bg-white shadow-2xl rounded-xl p-5 relative max-h-[85vh]">
         <CloseIcon
           onClick={handleCloseScreen}
           className="w-5 h-5 absolute top-3 right-3 cursor-pointer text-neutral-500"
         />
-        <ul className="grid grid-cols-3 w-full mt-5">
-          {backgroundTabs.map((tab) => {
-            return (
-              <motion.li
-                key={tab}
-                className={`rounded-tl rounded-tr transition-all hover:bg-neutral-50 border-b-2 border-neutral-200 ${
-                  currentTab === tab ? "border-purple-500" : ""
-                } cursor-pointer text-center py-2 font-semibold `}
-                onClick={() => setCurrentTab(tab)}
-              >
-                {tab}
-              </motion.li>
-            );
-          })}
-        </ul>
-        {currentTab === EFFECTS_TAB_KEY && (
-          <BackgroundEffects
-            backgroundEffect={backgroundEffect}
-            handleSelectEffect={(effect) => setBackgroundEffect(effect)}
-          />
-        )}
-        {currentTab === IMAGE_TAB_KEY && (
-          <BackgroundImages
-            handleUploadBackgroundFile={handleUploadBackgroundFile}
-            backgroundImage={backgroundImage}
-            handleSelectImagePreset={(tag) => setBackgroundImage(tag)}
-          />
-        )}
-        {currentTab === COLOR_TAB_KEY && (
-          <BackgroundColors
-            backgroundColor={backgroundColor}
-            textColor={textColor}
-            onChangeBackground={(color) => {
-              setBackgroundColor(color);
-            }}
-            onChangeText={(color) => setTextColor(color)}
-          />
-        )}
+        <div
+          className="w-full overflow-auto flex flex-col gap-4 items-center mt-5 px-2"
+          style={{ height: "calc(80%-2em)" }}
+        >
+          <ul className="grid grid-cols-3 w-full  z-10 bg-white ">
+            {backgroundTabs.map((tab) => {
+              return (
+                <motion.li
+                  key={tab}
+                  className={`rounded-tl rounded-tr transition-all hover:bg-neutral-50 border-b-2 border-neutral-200 ${
+                    currentTab === tab ? "border-purple-500" : ""
+                  } cursor-pointer text-center py-2 font-semibold `}
+                  onClick={() => setCurrentTab(tab)}
+                >
+                  {tab}
+                </motion.li>
+              );
+            })}
+          </ul>
+          {currentTab === EFFECTS_TAB_KEY && (
+            <BackgroundEffects
+              backgroundEffect={backgroundEffect}
+              handleSelectEffect={(effect) => setBackgroundEffect(effect)}
+            />
+          )}
+          {currentTab === IMAGE_TAB_KEY && (
+            <BackgroundImages
+              handleUploadBackgroundFile={handleUploadBackgroundFile}
+              backgroundImage={backgroundImage}
+              handleSelectImagePreset={(tag) => setBackgroundImage(tag)}
+            />
+          )}
+          {currentTab === COLOR_TAB_KEY && (
+            <BackgroundColors
+              backgroundColor={backgroundColor}
+              textColor={textColor}
+              onChangeBackground={(color) => {
+                setBackgroundColor(color);
+              }}
+              onChangeText={(color) => setTextColor(color)}
+            />
+          )}
+        </div>
+
         <footer className="w-full">
           <button
             onClick={handleUpdateBackground}
-            className={`${purpleGradientButton} py-2 p-4 cursor-pointer w-full rounded-full`}
+            className={`${purpleGradientButton} py-2 p-4 cursor-pointer w-full rounded-full font-semibold`}
           >
             Save
           </button>

@@ -14,7 +14,7 @@ const UserDataConfiguration = () => {
   if (!user.id) handleFetchUserData();
 
   return (
-    <div className="w-full flex flex-col items-center justify-center gap-4 relative z-100">
+    <div className="w-10/12 flex flex-col items-center justify-center gap-4 relative z-40">
       <ProfilePictureEditor />
       <h1
         className="text-center text-3xl font-bold"
@@ -22,8 +22,16 @@ const UserDataConfiguration = () => {
       >
         {user?.name}{" "}
       </h1>
-      {user.email && <p style={{ color: user.textColor }}>{user.email}</p>}
-      {user.bio && <p style={{ color: user.textColor }}>{user.bio}</p>}
+      {user.email && (
+        <p className="text-center" style={{ color: user.textColor }}>
+          {user.email}
+        </p>
+      )}
+      {user.bio && (
+        <p className="text-center" style={{ color: user.textColor }}>
+          {user.bio}
+        </p>
+      )}
     </div>
   );
 };

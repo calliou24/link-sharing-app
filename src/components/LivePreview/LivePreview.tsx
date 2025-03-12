@@ -7,7 +7,7 @@ import LinkDataList from "./LinkDataList/LinkDataList";
 
 const LivePreview = () => {
   return (
-    <article className="flex flex-col justify-center gap-4 w-full">
+    <article className="flex flex-col justify-center gap-4 w-full relative z-100">
       <LinkDataList />
     </article>
   );

@@ -1,3 +1,4 @@
+import { useRef } from "react";
 //components
 import InputWithLabel from "./InputWithLabel";
 import { HexAlphaColorPicker } from "react-colorful";
@@ -21,6 +22,12 @@ export default function ColorInput({
   handleClosePicker?: () => void;
   handleOpenPicker?: () => void;
 }) {
+  const colorInputRef = useRef<HTMLDivElement | null>(null);
+
+  const colorInputBoundingClient = colorInputRef.current
+    ? colorInputRef.current.getBoundingClientRect()
+    : { top: 0, left: 0 };
+
   return (
     <div
       {...containerProps}
@@ -35,9 +42,16 @@ export default function ColorInput({
           if (openPicker) handleClosePicker();
           else handleOpenPicker();
         }}
+        ref={colorInputRef}
       />
       {openPicker && (
-        <div className="absolute top-5 left-5 ">
+        <div
+          className="fixed z-100"
+          style={{
+            top: colorInputBoundingClient?.top + 32,
+            left: colorInputBoundingClient?.left + 32,
+          }}
+        >
           <OutsideClickHandler
             onOutsideClick={() => {
               handleClosePicker();

@@ -24,10 +24,9 @@ export default function BackgroundImages({
   const useBase64 = isBase64(backgroundImage);
   return (
     <ul
-      className="w-full grid gap-5"
+      className="w-full grid gap-5 h-full"
       style={{
         gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))",
-        minHeight: 320,
       }}
     >
       <li
