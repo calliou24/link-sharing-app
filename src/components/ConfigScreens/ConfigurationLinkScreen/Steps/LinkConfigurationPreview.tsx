@@ -21,6 +21,7 @@ import {
 
 import ColorInput from "../../../GenericComponents/ColorInput";
 import { LinkType } from "../../../../types/link";
+import Loader from "../../../Loader/Loader";
 
 type ColorInputsType = {
   label: string;
@@ -54,18 +55,23 @@ const LinkConfigurationPreview = () => {
     useLinksStore();
 
   const [openedPicker, setOpenedPicker] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const handleUpdateOrCreateLink = async () => {
+    if (loading) return;
+
+    setLoading(true);
     if (linkToEdit && linkToEdit?.id !== 0) {
       const requestUpdateUserLink = await api_updateUserLink({
         link: linkConfiguration,
         userId: user.id,
       });
 
-      if ("success" in requestUpdateUserLink) return;
+      if ("success" in requestUpdateUserLink) return setLoading(false);
 
       handleUpdateAllLinkData(requestUpdateUserLink);
       handleCloseAndClearConfigurationLinkScreen();
+      setLoading(false);
       return;
     }
 
@@ -74,10 +80,11 @@ const LinkConfigurationPreview = () => {
       userId: user.id,
     });
 
-    if ("success" in requestCreateUserLink) return;
+    if ("success" in requestCreateUserLink) return setLoading(false);
 
     handleAddLink(requestCreateUserLink);
     handleCloseAndClearConfigurationLinkScreen();
+    setLoading(false);
   };
 
   return (
@@ -108,9 +115,9 @@ const LinkConfigurationPreview = () => {
       <footer className="flex items-center gap-4 w-full">
         <button
           onClick={handleUpdateOrCreateLink}
-          className={`${purpleGradientButton} font-semibold w-full h-10 cursor-pointer rounded-full`}
+          className={`${purpleGradientButton} font-semibold flex items-center justify-center w-full h-10 cursor-pointer rounded-full`}
         >
-          Finish
+          {loading ? <Loader /> : "Finish"}
         </button>
       </footer>
     </section>

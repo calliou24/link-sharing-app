@@ -1,6 +1,7 @@
 //styles
 import { purpleGradientButton } from "../../../../constants/styles";
 import InputWithLabel from "../../../GenericComponents/InputWithLabel";
+import Loader from "../../../Loader/Loader";
 
 //type
 
@@ -10,8 +11,12 @@ import InputWithLabel from "../../../GenericComponents/InputWithLabel";
 import useHandleDetailsEditor from "./useHandleDetailsEditor";
 
 const ProfileDetailsEditor = () => {
-  const { updatedUserData, handleChangeUserData, handleUpdateUserUpdatedData } =
-    useHandleDetailsEditor();
+  const {
+    updatedUserData,
+    handleChangeUserData,
+    handleUpdateUserUpdatedData,
+    loading,
+  } = useHandleDetailsEditor();
 
   return (
     <form
@@ -64,10 +69,10 @@ const ProfileDetailsEditor = () => {
 
       <footer className="mt-2 w-full">
         <button
-          className={`${purpleGradientButton} cursor-pointer font-semibold px-5 w-full h-10 rounded-full`}
+          className={`${purpleGradientButton} cursor-pointer font-semibold px-5 w-full h-10 rounded-full flex items-center justify-center`}
           onClick={handleUpdateUserUpdatedData}
         >
-          Update Profile
+          {loading ? <Loader /> : "Update Profile"}
         </button>
       </footer>
     </form>

@@ -25,6 +25,7 @@ import { blobToBase64 } from "../../../utils/file";
 
 //constants
 import { NONE_KEY } from "../../../constants/common";
+import Loader from "../../Loader/Loader";
 
 const IMAGE_TAB_KEY = "Image";
 const COLOR_TAB_KEY = "Color";
@@ -51,6 +52,7 @@ export default function ConfigurationBackgroundScreen() {
   );
 
   const [textColor, setTextColor] = useState<string>(user.textColor);
+  const [loading, setLoading] = useState(false);
 
   const handleUploadBackgroundFile = async (
     e: React.ChangeEvent<HTMLInputElement>
@@ -67,6 +69,9 @@ export default function ConfigurationBackgroundScreen() {
   };
 
   const handleUpdateBackground = async () => {
+    if (loading) return;
+
+    setLoading(true);
     let requestBody = {
       backgroundColor,
       backgroundImage,
@@ -79,10 +84,11 @@ export default function ConfigurationBackgroundScreen() {
       ...requestBody,
     });
 
-    if ("success" in requestUpdateUser) return;
+    if ("success" in requestUpdateUser) return setLoading(false);
 
     handleUpdateUser(requestUpdateUser);
     handleCloseScreen();
+    setLoading(false);
   };
 
   return (
@@ -139,9 +145,9 @@ export default function ConfigurationBackgroundScreen() {
         <footer className="w-full">
           <button
             onClick={handleUpdateBackground}
-            className={`${purpleGradientButton} py-2 p-4 cursor-pointer w-full rounded-full font-semibold`}
+            className={`${purpleGradientButton} py-2 p-4 flex items-center justify-center cursor-pointer w-full rounded-full font-semibold`}
           >
-            Save
+            {loading ? <Loader /> : "Save"}
           </button>
         </footer>
       </article>

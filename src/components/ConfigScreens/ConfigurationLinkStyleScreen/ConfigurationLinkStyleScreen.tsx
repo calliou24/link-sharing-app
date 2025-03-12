@@ -28,6 +28,7 @@ import {
 
 //api
 import { api_UpdateUserLinkStyle } from "../../../api/api_link_style";
+import Loader from "../../Loader/Loader";
 
 export default function ConfigurationLinkStyleScreen() {
   const { handleCloseScreen } = useScreensStateStore();
@@ -37,6 +38,7 @@ export default function ConfigurationLinkStyleScreen() {
     userLinkStyleStore();
 
   const [linkStyle, setLinkStyle] = useState(userLinkStyle);
+  const [loading, setLoading] = useState(false);
 
   const {
     linkRoundness,
@@ -47,6 +49,9 @@ export default function ConfigurationLinkStyleScreen() {
   } = linkStyle;
 
   const handleSaveLinkStyle = async () => {
+    if (loading) return;
+
+    setLoading(true);
     const updatedLinkStyles = await api_UpdateUserLinkStyle({
       userId: user.id,
       linkStyleBody: {
@@ -60,6 +65,7 @@ export default function ConfigurationLinkStyleScreen() {
 
     handleUpdateLinkStyle(updatedLinkStyles);
     handleCloseScreen();
+    setLoading(false);
   };
 
   return (
@@ -180,10 +186,10 @@ export default function ConfigurationLinkStyleScreen() {
         </div>
         <footer className="w-full mt-5" style={{ height: "20%" }}>
           <button
-            className={`${purpleGradientButton} w-full rounded-full h-10 cursor-pointer font-semibold`}
+            className={`${purpleGradientButton} w-full flex items-center justify-center rounded-full h-10 cursor-pointer font-semibold`}
             onClick={handleSaveLinkStyle}
           >
-            Save
+            {loading ? <Loader /> : "Save"}
           </button>
         </footer>
       </article>

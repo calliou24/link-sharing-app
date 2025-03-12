@@ -13,6 +13,8 @@ import { useScreensStateStore } from "../../../../store/useScreensStateStore";
 //context
 
 const useHandleDetailsEditor = () => {
+  const [loading, setLoading] = useState(false);
+
   const { handleUpdateUser, user } = useUserStore();
   const { handleCloseScreen } = useScreensStateStore();
 
@@ -31,6 +33,9 @@ const useHandleDetailsEditor = () => {
   );
 
   const handleUpdateUserUpdatedData = useCallback(async () => {
+    if (loading) return;
+
+    setLoading(true);
     const updateUserDataRequest = await api_updateUser({
       id: user.id,
       name: updatedUserData.name,
@@ -38,13 +43,16 @@ const useHandleDetailsEditor = () => {
       bio: updatedUserData.bio,
     });
 
-    if ("success" in updateUserDataRequest) return;
+    if ("success" in updateUserDataRequest) return setLoading(false);
 
     handleUpdateUser(updateUserDataRequest);
     handleCloseScreen();
+
+    setLoading(false);
   }, [updatedUserData]);
 
   return {
+    loading,
     updatedUserData,
     handleChangeUserData,
     handleUpdateUserUpdatedData,

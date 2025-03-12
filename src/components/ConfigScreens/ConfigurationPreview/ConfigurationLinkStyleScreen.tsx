@@ -18,22 +18,27 @@ import { useUserStore } from "../../../store/useUserStore";
 import InputWithLabel from "../../GenericComponents/InputWithLabel";
 import Modal from "../../GenericComponents/Modal";
 import toast from "react-hot-toast";
+import Loader from "../../Loader/Loader";
 
 export default function ConfigurationPreview() {
   const { user } = useUserStore();
   const { handleCloseScreen } = useScreensStateStore();
 
   const [userName, setUserName] = useState(user.userName);
+  const [loading, setLoading] = useState(false);
 
   const handlePublishUser = async () => {
+    if (loading) return;
+
+    setLoading(true);
     if (!userName) {
       toast.error("Please enter a username");
-      return;
+      return setLoading(false);
     }
 
     if (userName === user.userName) {
       window.open(window.location.href + userName, "_blank");
-      return;
+      return setLoading(false);
     }
 
     const publisUserRequest = await api_publishUser({
@@ -43,10 +48,11 @@ export default function ConfigurationPreview() {
 
     if ("success" in publisUserRequest) {
       toast.error(publisUserRequest.message);
-      return;
+      return setLoading(false);
     }
 
     window.open(window.location.href + userName, "_blank");
+    setLoading(false);
   };
 
   return (
@@ -75,10 +81,10 @@ export default function ConfigurationPreview() {
             }}
           />
           <button
-            className={`${purpleGradientButton} px-2  w-full rounded-full h-10 cursor-pointer`}
+            className={`${purpleGradientButton} px-2 flex items-center justify-center w-full rounded-full h-10 cursor-pointer`}
             onClick={handlePublishUser}
           >
-            Preview
+            {loading ? <Loader /> : "Preview"}
           </button>
         </form>
       </article>
