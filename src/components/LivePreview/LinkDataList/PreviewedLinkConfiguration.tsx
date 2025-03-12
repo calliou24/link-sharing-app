@@ -13,7 +13,7 @@ import { userLinkStyleStore } from "../../../store/useLinkStyleStore,";
 
 //components
 import RenderIconByType from "../../RenderIconByType/RenderIconByType";
-import { isValidExternalHttpsLink } from "../../../utils/validations";
+// import { isValidExternalHttpsLink } from "../../../utils/validations";
 
 //utils
 
